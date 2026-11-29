@@ -17,6 +17,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - **`MNavigationDrawer`'s `side` defaults to `'start'`, `MBadge`'s `position` to `'top-end'` and `MMenu`'s `align` to `'end'`: the same as before left to right, mirrored right to left**
 
+### Fixed
+- A page with `dir="rtl"` was shifted sideways as a whole, with a horizontal scrollbar, as soon as the stylesheet loaded: `MListDetail`'s right-to-left pane offsets were applied to `<html>` instead of the panes
+
 ## [1.8.1] - 2026-11-28
 
 ### Fixed
