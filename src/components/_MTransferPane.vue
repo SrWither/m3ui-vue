@@ -244,10 +244,10 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
   transform: translateX(16px);
 }
 /* Right to left the panes swap sides, so items arrive from the other way */
-:global([dir='rtl']) .m3-tl-start-enter-from {
+.m3-tl-start-enter-from:dir(rtl) {
   transform: translateX(16px);
 }
-:global([dir='rtl']) .m3-tl-end-enter-from {
+.m3-tl-end-enter-from:dir(rtl) {
   transform: translateX(-16px);
 }
 .m3-tl-start-leave-to,

@@ -8,6 +8,8 @@ import MSwitch from '../components/MSwitch.vue'
 import MNavigationDrawer from '../components/MNavigationDrawer.vue'
 import { isRtl, logicalKey } from '../composables/_rtl'
 import { dropdownX } from '../composables/_popupPosition'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 
 let wrapper: VueWrapper | undefined
 afterEach(() => {
@@ -29,6 +31,16 @@ describe('right to left', () => {
     document.body.appendChild(outer)
     expect(isRtl(outer)).toBe(true)
     expect(isRtl(inner)).toBe(false)
+  })
+
+  it('never scopes a style under :global([dir=rtl]) with more selector after it', () => {
+    // Vue compiles `:global(x) .y` to a bare `x`: `:global([dir='rtl']) .item { transform }` moved the whole
+    // <html> of a right-to-left page. Use `.item:dir(rtl)` instead.
+    const dir = join(__dirname, '../components')
+    const offenders = readdirSync(dir)
+      .filter((f) => f.endsWith('.vue'))
+      .filter((f) => /:global\([^)]*\)\s*[^\s{,]/.test(readFileSync(join(dir, f), 'utf8')))
+    expect(offenders).toEqual([])
   })
 
   it('swaps the horizontal arrow keys only in RTL', () => {

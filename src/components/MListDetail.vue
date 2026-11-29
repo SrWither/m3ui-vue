@@ -98,10 +98,10 @@ const detailHidden = computed(() => !twoPane.value && !props.showDetail)
     opacity 0.2s linear 0.2s,
     visibility 0s 0.4s;
 }
-:global([dir='rtl']) .m3-ld-list-hidden {
+.m3-ld-list-hidden:dir(rtl) {
   transform: translateX(12%);
 }
-:global([dir='rtl']) .m3-ld-detail-hidden {
+.m3-ld-detail-hidden:dir(rtl) {
   transform: translateX(-100%);
 }
 @media (prefers-reduced-motion: reduce) {
