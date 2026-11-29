@@ -1,17 +1,17 @@
 # Graph Report - m3ui-vue  (2026-11-29)
 
 ## Corpus Check
-- 597 files · ~658,831 words
+- 597 files · ~659,147 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .css 3)
 
 ## Summary
-- 8643 nodes · 17018 edges · 371 communities (313 shown, 58 thin omitted)
+- 8643 nodes · 17020 edges · 371 communities (313 shown, 58 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 879 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e115d0a1`
+- Built from commit: `abf26764`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -395,13 +395,13 @@
 7. `ValidateOn` - 38 edges
 8. `peerDependenciesMeta` - 38 edges
 9. `Release 1.2.0` - 38 edges
-10. `isRtl()` - 37 edges
+10. `ValidationRule` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `complete()` --calls--> `done`  [INFERRED]
-  src/components/MContextMenu.vue → src/components/MTrackingTimeline.vue
 - `onEnter()` --calls--> `done`  [INFERRED]
   src/components/_MDrawerItemList.vue → src/components/MTrackingTimeline.vue
+- `complete()` --calls--> `done`  [INFERRED]
+  src/components/MContextMenu.vue → src/components/MTrackingTimeline.vue
 - `cells` --calls--> `push`  [INFERRED]
   src/components/MAnimatedNumber.vue → .github/workflows/publish.yml
 - `_carouselStrategy.ts keyline engine` --conceptually_related_to--> `Apache License 2.0 (Copyright 2021 Google LLC)`  [INFERRED]
@@ -410,8 +410,8 @@
   README.md → scripts/licenses/apache-2.0.txt
 
 ## Import Cycles
-- 2-file cycle: `src/components/MNotificationHost.vue -> src/composables/useNotification.ts -> src/components/MNotificationHost.vue`
 - 2-file cycle: `src/components/MSnackbar.vue -> src/composables/useToast.ts -> src/components/MSnackbar.vue`
+- 2-file cycle: `src/components/MNotificationHost.vue -> src/composables/useNotification.ts -> src/components/MNotificationHost.vue`
 
 ## Hyperedges (group relationships)
 - **Adaptive layouts sized by own window size class** — changelog_usewindowsizeclass, changelog_mnavigationsuite, changelog_mlistdetail, changelog_msupportingpane, changelog_viewportfromheaders [EXTRACTED 1.00]
@@ -1684,16 +1684,16 @@ Nodes (3): onNestedControl(), onPointerDown(), onPointerMove()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vue` connect `vue` to `vitest`, `MKanban Board`, `MContainerTransform.vue`, `Toolbar & Bottom App Bar`, `MWindow Desktop Windows`, `MDataTable`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `MTooltip & v-tooltip`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `MNavigationDrawer`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MListItem`, `MSlider Core`, `Code Editor (CodeMirror)`, `MScheduler`, `MShader Renderer`, `flow.ts`, `MMapLayers.vue`, `MMap Core (maplibre)`, `MGantt.vue`, `MMultiSelect`, `Layout Primitives (MBox/MText)`, `MDialog.vue`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MFab`, `MTimeline`, `MChart & Theme Tokens`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `MMenu`, `_ganttTime.ts`, `Fake Maplibre Map (tests)`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MNavigationRail`, `MMapIdentify.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MMenuItem`, `MScrollField`, `MSelect`, `MSimpleCarousel`, `MTopAppBar`, `Progress Bars & Page Progress`, `MCircleProgressBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MContextMenu`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `map.ts`, `_MPdfPage.vue`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MRating`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `FloorPlanContext`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `MTagInput.vue`, `MMaskField.vue`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `MScheme.vue`, `MListDetail.vue`, `MMapControl`, `MFormBuilder.vue`, `MTour`, `useLocale`, `MIconButton`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `shape-morph & v-sparkle`, `MTextField.vue`, `MSignaturePad`, `MDateRangePicker.vue`, `MSeatMap.vue`, `MSplitButton.vue`, `MButton.vue`, `MButtonGroup`, `MResourceTimeline.vue`, `MMapRoute.vue`, `validation.ts`, `Release 0.8.0`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `useNotification.ts`, `MPinInput`, `MFloorPlan.vue`, `MCalendar.vue`, `MMapGeoJson`, `MToggleButton`, `MSpreadsheet.vue`, `devDependencies`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `Markdown (markdown-it)`, `Terminal (xterm)`, `MColorPicker.vue`, `MDateRangePickerModal.vue`, `MMeterGroup.vue`, `MTabs.vue`, `vScrollElevation.ts`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MTimePicker.vue`, `_useFieldValidation.ts`, `_useSpring.ts`, `MProgressBar.vue`, `MQRCode`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `attrsFallthrough.test.ts`, `MChip.vue`, `MList.vue`, `MCommandPalette.vue`, `MSpotlightSearch.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MDatePickerModal.vue`, `drawGeometry.ts`, `MSwipeToDismiss.vue`, `MBottomAppBar.vue`, `MQRScanner.vue`, `plugin.ts`, `useThemeTokens.ts`, `MTypewriter.vue`, `MAvailabilityCalendar.vue`, `MGrid`, `usePdf.ts`, `MSearchField.vue`, `MPosKeypad.vue`, `MForm.vue`, `MCountdown.vue`, `useToast.ts`, `media.ts`, `MStepper.vue`, `MHotkeys.vue`, `MMasonry`, `MDatePicker.vue`, `MSlider Tests`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MCarousel.test.ts`, `MNotificationCenter.vue`, `phoneNumber.ts`, `MResponsive.vue`, `MVitalsChart.vue`, `MListItemNestedControl.test.ts`, `useScrollReveal.ts`, `MContainerTransform.test.ts`, `MSwitch.vue`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `MOrderTicket.vue`, `_useScrollLock.ts`, `MOrderBook.vue`, `MChart.test.ts`, `MReceipt.vue`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MSticky.vue`, `MBodyMap.vue`, `MMap.test.ts`, `MVirtualTable.vue`, `_MToolbarFab.vue`, `MTree.vue`, `_MDrawerItemList.vue`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MSwipeToDismiss.test.ts`, `MDrawLayers.vue`, `MFabMenu.vue`, `_useEscapeStack.ts`, `MDrawToolbar.vue`, `isoDate`, `MCountrySelect.vue`, `MAbsolute.vue`, `useLocale`, `MRelativeTime.vue`, `vLongPress.ts`, `vStateLayer.ts`, `ssr.test.ts`, `_MYearGrid.vue`, `MGantt.test.ts`, `MFlex.vue`, `MStack.vue`, `peerDependencies`, `MNotificationCenter.test.ts`, `MCronField.test.ts`, `useAutoGrow.test.ts`?**
-  _High betweenness centrality (0.443) - this node is a cross-community bridge._
+  _High betweenness centrality (0.463) - this node is a cross-community bridge._
 - **What connects `@vue/tsconfig/tsconfig.dom.json`, `@vue/tsconfig/tsconfig.dom.json`, `Color palettes` to the rest of the system?**
   _34 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `vitest` be split into smaller, more focused modules?**
   _Cohesion score 0.023303075464029266 - nodes in this community are weakly interconnected._
 - **Why does `useLocale()` connect `useLocale` to `MKanban Board`, `MWindow Desktop Windows`, `MDataTable`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MSlider Core`, `MScheduler`, `MMapLayers.vue`, `MMap Core (maplibre)`, `MGantt.vue`, `MMultiSelect`, `MDialog.vue`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MTimeline`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MSelect`, `MSimpleCarousel`, `MTopAppBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `map.ts`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `MTagInput.vue`, `MMaskField.vue`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `MFormBuilder.vue`, `MTour`, `useLocale`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `MTextField.vue`, `MDateRangePicker.vue`, `MSeatMap.vue`, `MSplitButton.vue`, `MResourceTimeline.vue`, `MMapRoute.vue`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `useNotification.ts`, `MFloorPlan.vue`, `MCalendar.vue`, `MSpreadsheet.vue`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `MColorPicker.vue`, `MDateRangePickerModal.vue`, `MMeterGroup.vue`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MTimePicker.vue`, `_useFieldValidation.ts`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `attrsFallthrough.test.ts`, `MChip.vue`, `MCommandPalette.vue`, `MSpotlightSearch.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MDatePickerModal.vue`, `MQRScanner.vue`, `MAvailabilityCalendar.vue`, `MSearchField.vue`, `MPosKeypad.vue`, `MCountdown.vue`, `useToast.ts`, `MDatePicker.vue`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MNotificationCenter.vue`, `MVitalsChart.vue`, `src/index.ts`, `MOrderBook.vue`, `MReceipt.vue`, `MMortgageCalculator.vue`, `MBodyMap.vue`, `MTree.vue`, `MDrawLayers.vue`, `_useEscapeStack.ts`, `MDrawToolbar.vue`, `MCountrySelect.vue`, `MRelativeTime.vue`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `MKanban Board` be split into smaller, more focused modules?**
   _Cohesion score 0.05328218243819267 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `vitest` to `MKanban Board`, `vue`, `MTooltip & v-tooltip`, `MTransferList`, `MNavigationDrawer`, `MDragDropList`, `MImageCropper.vue`, `flow.ts`, `MDialog.vue`, `_MColorPanel.vue`, `Fake Maplibre Map (tests)`, `MCreditCardInput.vue`, `flowFormats.ts`, `MMapMeasure.vue`, `Progress Bars & Page Progress`, `MDiffViewer.vue`, `useFireworks.ts`, `_MFilterGroup.vue`, `useLocale.ts`, `ganttSchedule.ts`, `MDashboardGrid.vue`, `MMaskField.vue`, `MScheme.vue`, `MListDetail.vue`, `MFormBuilder.vue`, `MTour`, `MAddressField.vue`, `shape-morph & v-sparkle`, `MTextField.vue`, `MSplitButton.vue`, `MMapRoute.vue`, `validation.ts`, `ganttFormats.ts`, `MAvatar & MChatBubble`, `devDependencies`, `MMentionField.vue`, `Terminal (xterm)`, `vScrollElevation.ts`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MQRCode`, `attrsFallthrough.test.ts`, `MList.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `spreadsheetFormula.ts`, `plugin.ts`, `pdfMock.ts`, `useThemeTokens.ts`, `MAvailabilityCalendar.vue`, `MSearchField.vue`, `useToast.ts`, `media.ts`, `MHotkeys.vue`, `MDatePicker.vue`, `MSlider Tests`, `MQuiz.vue`, `onPointerDown`, `MCarousel.test.ts`, `phoneNumber.ts`, `MVitalsChart.vue`, `MListItemNestedControl.test.ts`, `useReactions.ts`, `useScrollReveal.ts`, `MContainerTransform.test.ts`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `generate-emoji-data.mjs`, `MOrderBook.vue`, `MChart.test.ts`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MBodyMap.vue`, `MMap.test.ts`, `FakeRecorder`, `MTabs.test.ts`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MSwipeToDismiss.test.ts`, `isoDate`, `MRelativeTime.vue`, `viewportHints.ts`, `vLongPress.ts`, `vStateLayer.ts`, `ssr.test.ts`, `useConfetti.test.ts`, `MGantt.test.ts`, `MNotificationCenter.test.ts`, `MCronField.test.ts`, `useAutoGrow.test.ts`, `MScheduler.test.ts`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `MContainerTransform.vue` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
