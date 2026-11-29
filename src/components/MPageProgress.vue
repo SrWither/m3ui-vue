@@ -61,7 +61,7 @@ onUnmounted(() => {
     aria-valuemax="100"
   >
     <div
-      class="h-full rounded-r-full transition-[width] duration-200 ease-out"
+      class="h-full rounded-e-full transition-[width] duration-200 ease-out"
       :class="colorMap[color]"
       :style="{ width: `${progress}%` }"
     />

@@ -9,14 +9,14 @@ const fab = (props: Record<string, unknown>) => mount(MFab, { props: { icon: 'ed
 describe('MFab', () => {
   it('keeps the baseline extended FAB for the regular size', () => {
     const b = fab({ label: 'Compose' }).find('button')
-    expect(b.classes()).toEqual(expect.arrayContaining(['h-14', 'min-w-20', 'pl-4', 'pr-5']))
+    expect(b.classes()).toEqual(expect.arrayContaining(['h-14', 'min-w-20', 'ps-4', 'pe-5']))
     expect(b.find('span.whitespace-nowrap').classes()).toContain('text-label-large')
   })
 
   it.each([
-    ['small', 'h-14', 'text-title-medium', 'pl-2'],
-    ['medium', 'h-20', 'text-title-large', 'pl-3'],
-    ['large', 'h-24', 'text-headline-small', 'pl-4'],
+    ['small', 'h-14', 'text-title-medium', 'ps-2'],
+    ['medium', 'h-20', 'text-title-large', 'ps-3'],
+    ['large', 'h-24', 'text-headline-small', 'ps-4'],
   ])('sizes the %s extended FAB from ExtendedFab tokens', (size, height, text, gap) => {
     const b = fab({ label: 'Compose', size }).find('button')
     expect(b.classes()).toContain(height)
@@ -47,12 +47,12 @@ describe('MFab', () => {
     await nextTick()
     const b = w.find('button').element as HTMLElement
     // An inline start padding only where the class's isn't the centered one
-    expect(b.style.paddingLeft).toBe(size === 'large' ? lead : '')
+    expect(b.style.paddingInlineStart).toBe(size === 'large' ? lead : '')
   })
 
   it('renders collapsed on the server too, before any script runs', async () => {
     const large = await renderToString(createSSRApp({ render: () => h(MFab, { icon: 'edit', label: 'Compose', size: 'large', expanded: false }) }))
-    expect(large).toMatch(/<button[^>]*style="width:96px;min-width:0;padding-left:32px;"/)
+    expect(large).toMatch(/<button[^>]*style="width:96px;min-width:0;padding-inline-start:32px;"/)
     const html = await renderToString(createSSRApp({ render: () => h(MFab, { icon: 'edit', label: 'Compose', expanded: false }) }))
     expect(html).toMatch(/<button[^>]*style="width:56px;min-width:0;"/)
     expect(html).toMatch(/<span[^>]*style="display:none;opacity:0;"[^>]*>Compose<\/span>/)

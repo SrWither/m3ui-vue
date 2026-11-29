@@ -157,7 +157,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-0" @focusout="onFocusOut">
+  <div ref="rootEl" dir="ltr" class="flex flex-col gap-0" @focusout="onFocusOut">
     <MCodeEditor
       :model-value="rawText"
       language="json"

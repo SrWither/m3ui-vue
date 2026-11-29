@@ -13,7 +13,7 @@ import MIcon from './MIcon.vue'
 import MIconButton from './MIconButton.vue'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useDebounce } from '../composables/useDebounce'
-import { FIELD_PADDING_RIGHT, fieldLabelClasses, vOverflowTitle, type FieldRightInset } from '../composables/_fieldLayout'
+import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
 
 const props = withDefaults(
   defineProps<{
@@ -145,11 +145,11 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 // The label and the text both stop before the trailing controls
-const rightInset = computed<FieldRightInset>(() => (props.stepper ? 'right-24' : 'right-4'))
+const rightInset = computed<FieldEndInset>(() => (props.stepper ? 'end-24' : 'end-4'))
 
 const inputClasses = computed(() => {
-  const pl = props.leadingIcon ? 'pl-12' : 'pl-4'
-  const pr = FIELD_PADDING_RIGHT[rightInset.value]
+  const pl = props.leadingIcon ? 'ps-12' : 'ps-4'
+  const pr = FIELD_PADDING_END[rightInset.value]
   const base = [
     'peer block w-full text-body-large text-on-surface outline-none placeholder:text-transparent',
     'transition-[border-color,border-width] duration-150',
@@ -214,7 +214,7 @@ defineExpose({
     >
       <div
         v-if="leadingIcon"
-        class="pointer-events-none absolute left-3.5"
+        class="pointer-events-none absolute start-3.5"
         :class="[
           variant === 'filled' ? 'top-4.5' : 'top-4',
           isDisabled ? 'text-on-surface/38' : 'text-on-surface-variant',
@@ -246,7 +246,7 @@ defineExpose({
         {{ label }}<span v-if="required" class="text-error">&nbsp;*</span>
       </label>
 
-      <div v-if="stepper" class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+      <div v-if="stepper" class="absolute end-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
         <MIconButton icon="remove" label="Decrease" :size="32" :disabled="isDisabled || (min !== undefined && (modelValue ?? 0) <= min)" @click="decrement" />
         <MIconButton icon="add" label="Increase" :size="32" :disabled="isDisabled || (max !== undefined && (modelValue ?? 0) >= max)" @click="increment" />
       </div>

@@ -78,10 +78,10 @@ const bubbleClasses = computed(() => {
   if (isRight.value) {
     const c = colorMap[props.color]!
     classes.push(c.bg, c.text)
-    if (props.tail) classes.push('rounded-br-sm')
+    if (props.tail) classes.push('rounded-ee-sm')
   } else {
     classes.push('bg-surface-container-high', 'text-on-surface')
-    if (props.tail) classes.push('rounded-bl-sm')
+    if (props.tail) classes.push('rounded-es-sm')
   }
 
   return classes
@@ -114,7 +114,7 @@ const typingLabel = computed(() => (props.typing === 'audio' ? t.chatRecordingAu
     />
 
     <div class="w-fit" :style="{ maxWidth: maxWidth }">
-      <p v-if="sender && !isRight" class="text-label-small font-medium text-on-surface-variant mb-0.5 ml-1">
+      <p v-if="sender && !isRight" class="text-label-small font-medium text-on-surface-variant mb-0.5 ms-1">
         {{ sender }}
       </p>
 

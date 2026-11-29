@@ -1,6 +1,7 @@
 import { onBeforeUnmount } from 'vue'
 import { motionSprings, type SpringSpec } from './motion'
 import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from './_springAnimation'
+import { isRtl } from './_rtl'
 
 /*
  * Internal (not exported from index.ts): enter/exit/drag motion for modal sheets
@@ -24,6 +25,9 @@ import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from './_sp
  * DISMISS_DISTANCE (or halfway to the next anchor, if closer) to the anchor nearest where it was
  * dropped on that side, else back to the one it started from; off-screen (1) is always the last
  * one and dismisses.
+ *
+ * On x, a right-to-left page puts the sheet at the left edge (its root is `justify-end`): `dir` is -1 there, so
+ * the panel slides out to the left and drags are read mirrored.
  */
 
 const DEFAULT_SPATIAL = motionSprings.standard.defaultSpatial
@@ -65,8 +69,10 @@ export function useSheetMotion(axis: 'x' | 'y', onDismiss: () => void, opts: She
   let size = 1
   let lastMove = { at: 0, pos: 0 }
   let dragVelocity = 0
+  // 1, or -1 for a sheet on x in a right-to-left page (read when it binds its elements)
+  let dir = 1
 
-  const translate = (f: number) => (axis === 'y' ? `translateY(${f * 100}%)` : `translateX(${f * 100}%)`)
+  const translate = (f: number) => (axis === 'y' ? `translateY(${f * 100}%)` : `translateX(${f * dir * 100}%)`)
 
   function write() {
     if (panel) panel.style.transform = translate(offset)
@@ -140,6 +146,7 @@ export function useSheetMotion(axis: 'x' | 'y', onDismiss: () => void, opts: She
   function bind(el: Element) {
     panel = el.querySelector<HTMLElement>('[data-sheet-panel]')
     scrim = el.querySelector<HTMLElement>('[data-sheet-scrim]')
+    dir = axis === 'x' && isRtl(panel ?? el) ? -1 : 1
   }
 
   function onEnter(el: Element, done: () => void) {
@@ -174,7 +181,7 @@ export function useSheetMotion(axis: 'x' | 'y', onDismiss: () => void, opts: She
     stopOffset()
     dragging = true
     size = (panel ? (axis === 'y' ? panel.offsetHeight : panel.offsetWidth) : 0) || 1
-    dragStart0 = pos
+    dragStart0 = pos * dir
     dragOrigin = offset * size
     dragVelocity = 0
     lastMove = { at: performance.now(), pos: dragOrigin }
@@ -185,7 +192,7 @@ export function useSheetMotion(axis: 'x' | 'y', onDismiss: () => void, opts: She
   function dragMove(pos: number): number {
     if (!dragging) return 0
     const now = performance.now()
-    const raw = dragOrigin + pos - dragStart0
+    const raw = dragOrigin + pos * dir - dragStart0
     const p = Math.max(0, raw)
     const dt = (now - lastMove.at) / 1000
     if (dt > 0) dragVelocity = (p - lastMove.pos) / dt

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * A panel that slides in from the right edge of the screen. Supports drag-to-dismiss from its left edge, or
+ * A panel that slides in from the end edge of the screen (the right, or the left in a right-to-left page).
+ * Supports drag-to-dismiss from its inner edge, or
  * tapping the scrim.
  *
  * @slot header Replaces the default title text entirely — the close button stays
@@ -48,7 +49,7 @@ const motion = useSheetMotion('x', close)
         >
           <!-- Drag edge -->
           <div
-            class="absolute top-0 left-0 h-full w-3 cursor-ew-resize touch-none"
+            class="absolute top-0 start-0 h-full w-3 cursor-ew-resize touch-none"
             @pointerdown="motion.onDragStart"
             @pointermove="motion.onDragMove"
             @pointerup="motion.onDragEnd"

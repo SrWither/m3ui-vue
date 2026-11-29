@@ -254,14 +254,14 @@ defineExpose({
 
     <!-- Edit: palette, fields, inspector -->
     <div v-if="view === 'edit'" class="grid min-h-0 flex-1 grid-cols-1 @3xl:grid-cols-[13rem_1fr_19rem]">
-      <section class="border-b border-outline-variant p-3 @3xl:border-r @3xl:border-b-0" :aria-label="locale.formBuilderAddField">
+      <section class="border-b border-outline-variant p-3 @3xl:border-e @3xl:border-b-0" :aria-label="locale.formBuilderAddField">
         <h3 class="mb-2 px-1 text-title-small text-on-surface-variant">{{ locale.formBuilderAddField }}</h3>
         <div class="flex flex-wrap gap-1 @3xl:flex-col @3xl:flex-nowrap">
           <button
             v-for="t in palette"
             :key="t.type"
             type="button"
-            class="flex items-center gap-2 rounded-full px-3 py-1.5 text-left text-label-large text-on-surface-variant transition-colors hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-primary @3xl:rounded-lg"
+            class="flex items-center gap-2 rounded-full px-3 py-1.5 text-start text-label-large text-on-surface-variant transition-colors hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-primary @3xl:rounded-lg"
             :data-type="t.type"
             @click="add(t.type)"
           >
@@ -308,7 +308,7 @@ defineExpose({
         </MDragDropList>
       </section>
 
-      <section class="flex flex-col gap-4 border-t border-outline-variant p-4 @3xl:border-t-0 @3xl:border-l">
+      <section class="flex flex-col gap-4 border-t border-outline-variant p-4 @3xl:border-t-0 @3xl:border-s">
         <template v-if="selected">
           <h3 class="flex items-center gap-2 text-title-small text-on-surface-variant">
             <MIcon :name="typeInfo(selected.field.type).icon" :size="20" /> {{ typeName(selected.field.type) }}

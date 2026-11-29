@@ -75,7 +75,7 @@ const config = {
     <button
       v-if="closeable"
       type="button"
-      class="-mr-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-on-surface/8"
+      class="-me-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-on-surface/8"
       :aria-label="closeAriaLabel ?? locale.close"
       @click="emit('close')"
     >

@@ -115,7 +115,7 @@ defineExpose({
     <button
       v-if="clearable && modelValue && !disabled"
       type="button"
-      class="-mr-1 flex shrink-0 cursor-pointer rounded-full p-1 text-on-surface-variant hover:bg-on-surface/8"
+      class="-me-1 flex shrink-0 cursor-pointer rounded-full p-1 text-on-surface-variant hover:bg-on-surface/8"
       :aria-label="locale.clearSearch"
       @click="clear"
     >

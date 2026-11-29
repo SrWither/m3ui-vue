@@ -147,10 +147,10 @@ const leadingIconClass = computed(() => {
 // avatar, 8dp next to an icon, 12dp (4 + the label's 8) otherwise
 const typedPadding = computed(() => {
   if (props.type === 'input') {
-    return [hasAvatar.value ? 'pl-1' : props.icon ? 'pl-2' : 'pl-3', hasTrailing.value ? 'pr-2' : 'pr-3']
+    return [hasAvatar.value ? 'ps-1' : props.icon ? 'ps-2' : 'ps-3', hasTrailing.value ? 'pe-2' : 'pe-3']
   }
   // A filter chip's sliding check carries its own spacing (see checkEl), so its padding stays put
-  return [props.icon || slidingCheck.value ? 'pl-2' : 'pl-4', hasTrailing.value ? 'pr-2' : 'pr-4']
+  return [props.icon || slidingCheck.value ? 'ps-2' : 'ps-4', hasTrailing.value ? 'pe-2' : 'pe-4']
 })
 
 const pressed = ref(false)
@@ -214,8 +214,8 @@ const interactiveClasses =
         <slot name="avatar" />
       </span>
       <MIcon v-else-if="icon" :name="icon" :size="18" :filled="type === 'filter' && selected" class="shrink-0" :class="leadingIconClass" />
-      <!-- -mr-2 cancels the gap while the check is closed -->
-      <span v-else-if="slidingCheck" ref="checkEl" class="-mr-2 flex shrink-0 overflow-hidden" style="width: 8px; opacity: 0" aria-hidden="true">
+      <!-- -me-2 cancels the gap while the check is closed -->
+      <span v-else-if="slidingCheck" ref="checkEl" class="-me-2 flex shrink-0 overflow-hidden" style="width: 8px; opacity: 0" aria-hidden="true">
         <MIcon name="check" :size="18" class="shrink-0" :class="leadingIconClass" />
       </span>
       <span class="whitespace-nowrap"><slot /></span>
@@ -224,7 +224,7 @@ const interactiveClasses =
     <button
       v-if="type === 'input' && removable"
       type="button"
-      class="relative -ml-1 mr-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+      class="relative -ms-1 me-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
       :class="disabled ? 'cursor-not-allowed' : 'cursor-pointer'"
       :aria-label="locale.remove"
       :disabled="disabled"
@@ -254,7 +254,7 @@ const interactiveClasses =
     <button
       v-if="removable"
       type="button"
-      class="-mr-1 ml-0.5 inline-flex items-center justify-center rounded-full hover:bg-on-surface/12"
+      class="-me-1 ms-0.5 inline-flex items-center justify-center rounded-full hover:bg-on-surface/12"
       :aria-label="locale.remove"
       :disabled="disabled"
       @click.stop="emit('remove')"

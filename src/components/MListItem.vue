@@ -186,7 +186,7 @@ const minHeightClass = computed(() => {
 })
 
 const containerClasses = computed(() => [
-  'mli-row relative flex w-full items-center gap-4 text-left',
+  'mli-row relative flex w-full items-center gap-4 text-start',
   // Corner radius: a pill in nav lists, otherwise sprung by expressiveRadii below
   isSegmented.value ? 'bg-surface-container px-4' : isNav.value ? 'rounded-full px-4' : 'px-4',
   isDense.value
@@ -272,7 +272,7 @@ const stateLayerOpacity = computed(() => {
   return pressed.value ? 0.12 : hovered.value ? 0.08 : 0
 })
 const indentStyle = computed(() =>
-  props.indent === undefined ? undefined : { paddingLeft: typeof props.indent === 'number' ? `${props.indent}px` : props.indent },
+  props.indent === undefined ? undefined : { paddingInlineStart: typeof props.indent === 'number' ? `${props.indent}px` : props.indent },
 )
 function onFocus(e: FocusEvent) { focused.value = (e.currentTarget as Element).matches(':focus-visible') }
 function onBlur() { focused.value = false }
@@ -425,8 +425,8 @@ function handleTrailingToggle() {
       <!-- Divider -->
       <div
         v-if="hasDivider"
-        class="absolute top-0 right-0 h-px bg-outline-variant"
-        :class="hasDivider === 'inset' ? 'left-16' : 'left-0'"
+        class="absolute top-0 end-0 h-px bg-outline-variant"
+        :class="hasDivider === 'inset' ? 'start-16' : 'start-0'"
       />
 
       <!-- Leading -->
@@ -499,7 +499,7 @@ function handleTrailingToggle() {
 .mli-expand-body {
   min-height: 0;
   overflow: hidden;
-  padding-left: 2rem;
+  padding-inline-start: 2rem;
 }
 
 .mli-expand-enter-active {

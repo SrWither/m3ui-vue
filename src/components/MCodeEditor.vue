@@ -269,7 +269,7 @@ defineExpose({
 </script>
 
 <template>
-  <div
+  <div dir="ltr"
     ref="rootEl"
     v-bind="$attrs"
     class="flex flex-col overflow-hidden rounded-lg border"

@@ -152,10 +152,10 @@ const eventColor: Record<string, string> = {
       <div
         v-for="(day, i) in calendarDays"
         :key="i"
-        class="flex min-h-[80px] cursor-pointer flex-col border-b border-r border-outline-variant/50 p-1.5 transition-colors hover:bg-on-surface/3"
+        class="flex min-h-[80px] cursor-pointer flex-col border-b border-e border-outline-variant/50 p-1.5 transition-colors hover:bg-on-surface/3"
         :class="[
           !day.current ? 'bg-surface-container-lowest/50' : 'bg-surface',
-          (i + 1) % 7 === 0 ? 'border-r-0' : '',
+          (i + 1) % 7 === 0 ? 'border-e-0' : '',
           i >= 35 ? 'border-b-0' : '',
         ]"
         @click="emit('dateClick', day.iso)"
@@ -180,7 +180,7 @@ const eventColor: Record<string, string> = {
             v-for="ev in day.events.slice(0, 2)"
             :key="ev.id"
             type="button"
-            class="flex w-full cursor-pointer items-center gap-1 truncate rounded px-1 py-0.5 text-left text-label-small transition-opacity hover:opacity-80"
+            class="flex w-full cursor-pointer items-center gap-1 truncate rounded px-1 py-0.5 text-start text-label-small transition-opacity hover:opacity-80"
             :class="eventColor[ev.color ?? 'primary']"
             @click.stop="emit('eventClick', ev)"
           >

@@ -32,13 +32,13 @@ describe('long content in narrow fields', () => {
 
   it('MSelect reserves room for the clear button as well as the arrow', () => {
     const plain = mount(MSelect, { props: { modelValue: 'x', label: 'Estado', options } })
-    expect(cls(plain.find('[role="combobox"]').element)).toContain('pr-10')
+    expect(cls(plain.find('[role="combobox"]').element)).toContain('pe-10')
     const clearable = mount(MSelect, { props: { modelValue: 'x', label: 'Estado', options, clearable: true } })
     const trigger = clearable.find('[role="combobox"]')
-    expect(cls(trigger.element)).toContain('pr-16')
-    expect(cls(trigger.element)).not.toContain('pr-10')
+    expect(cls(trigger.element)).toContain('pe-16')
+    expect(cls(trigger.element)).not.toContain('pe-10')
     // The floated label stops there too (filled: it sits in the same row as the clear button)
-    expect(cls(clearable.find('label').element)).toContain('right-16')
+    expect(cls(clearable.find('label').element)).toContain('end-16')
   })
 
   it('MSelect puts the whole value in a title only when it is cut', async () => {
@@ -55,13 +55,13 @@ describe('long content in narrow fields', () => {
 
   it('MTextField: the label stops before a trailing button, and the outlined floated label before the corner', () => {
     const w = mount(MTextField, { props: { modelValue: '', label: 'Etiqueta larga', clearable: true } })
-    expect(cls(w.find('label').element)).toContain('right-12')
-    expect(cls(w.find('input').element)).toContain('pr-12')
+    expect(cls(w.find('label').element)).toContain('end-12')
+    expect(cls(w.find('input').element)).toContain('pe-12')
 
     const icon = mount(MTextField, { props: { modelValue: '', label: 'Etiqueta', variant: 'outlined', leadingIcon: 'search' } })
     const label = cls(icon.find('label').element)
-    expect(label).toContain('left-11')
-    // left-11 (44px) + 12px from the far corner
+    expect(label).toContain('start-11')
+    // start-11 (44px) + 12px from the far corner
     expect(label).toContain('peer-focus:max-w-[calc(100%-3.5rem)]')
     expect(label).not.toContain('peer-focus:max-w-[calc(100%-1.5rem)]')
   })
@@ -77,7 +77,7 @@ describe('long content in narrow fields', () => {
 
   it('MAutocomplete reserves room for the clear button', () => {
     const w = mount(MAutocomplete, { props: { modelValue: 'x', label: 'Estado', options, clearable: true } })
-    expect(cls(w.find('input').element)).toContain('pr-16')
+    expect(cls(w.find('input').element)).toContain('pe-16')
   })
 
   it('chip fields cut a long chip instead of overflowing the field', () => {

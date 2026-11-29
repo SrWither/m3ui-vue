@@ -12,6 +12,7 @@ import { useFieldBg } from '../composables/useFieldBg'
 import { useLocale } from '../composables/useLocale'
 import { useFollowAnchor } from '../composables/_useFollowAnchor'
 import { POPUP_MARGIN, dropdownX, fitPopup } from '../composables/_popupPosition'
+import { isRtl } from '../composables/_rtl'
 import { OUTLINED_FLOATED_LABEL, vOverflowTitle } from '../composables/_fieldLayout'
 
 const props = withDefaults(defineProps<{
@@ -144,7 +145,7 @@ function placeDrop(el: Element) {
   const panel = el as HTMLElement
   const w = panel.offsetWidth
   const h = panel.offsetHeight
-  const left = dropdownX(anchorRect, w, window.innerWidth, 'start')
+  const left = dropdownX(anchorRect, w, window.innerWidth, 'start', undefined, isRtl())
   const top = fitPopup([anchorRect.bottom + 4, anchorRect.top - 4 - h], h, window.innerHeight)
   dropPos.value = { ...dropPos.value, left: `${left}px`, top: `${top}px` }
   panel.style.left = `${left}px`
@@ -205,7 +206,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         :aria-invalid="hasError || undefined"
         :aria-describedby="errorMessage || hint ? messageId : undefined"
         type="button"
-        class="flex h-14 w-full items-center gap-2 rounded-xs border bg-transparent px-4 text-left text-body-large transition-[border-color,border-width] duration-150"
+        class="flex h-14 w-full items-center gap-2 rounded-xs border bg-transparent px-4 text-start text-body-large transition-[border-color,border-width] duration-150"
         :class="[
           isDisabled ? 'pointer-events-none cursor-not-allowed border-on-surface/12' : 'cursor-pointer',
           !isDisabled && (open

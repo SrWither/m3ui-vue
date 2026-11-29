@@ -319,7 +319,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
         <button
           v-if="showOriginal"
           type="button"
-          class="m3-cp-swatch flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-l-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="m3-cp-swatch flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-s-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :style="{ background: fill(original!) }"
           :aria-label="t.colorOriginal"
           :title="t.colorOriginal"
@@ -329,7 +329,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
         </button>
         <span
           class="m3-cp-swatch flex min-w-0 flex-1 items-center px-4 font-mono text-label-large transition-[border-radius] duration-200"
-          :class="showOriginal ? 'rounded-r-full' : 'rounded-full'"
+          :class="showOriginal ? 'rounded-e-full' : 'rounded-full'"
           :style="{ background: fill(hex), color: previewInk }"
         >{{ hex }}</span>
       </div>
@@ -340,7 +340,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
     <div class="flex items-start gap-2">
       <button
         type="button"
-        class="flex h-10 shrink-0 cursor-pointer items-center gap-0.5 rounded-full bg-secondary-container pr-2 pl-3 text-label-large text-on-secondary-container outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-secondary-container),var(--color-on-secondary-container)_8%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="flex h-10 shrink-0 cursor-pointer items-center gap-0.5 rounded-full bg-secondary-container pe-2 ps-3 text-label-large text-on-secondary-container outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-secondary-container),var(--color-on-secondary-container)_8%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :aria-label="`${t.colorFormat}: ${formatLabel}`"
         @click="cycleFormat"
       >

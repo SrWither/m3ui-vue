@@ -291,7 +291,7 @@ function isExpanded(row: Record<string, any>) { return expanded.value.has(rowId(
 function extraCols() {
   return (props.selectable ? 1 : 0) + (hasActions() ? 1 : 0) + (hasExpand() ? 1 : 0)
 }
-function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 'right' ? 'text-right' : 'text-left' }
+function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 'right' ? 'text-end' : 'text-start' }
 function skelWidth(ri: number, ci: number) { return `${SKEL[(ri * 3 + ci) % SKEL.length]}%` }
 
 // Alto aproximado de una fila de datos y del thead, en px — usado sólo para calcular cuántas
@@ -427,7 +427,7 @@ function colStyle(col: DataTableColumn) {
       <!-- Column toggle -->
       <div v-if="columnToggle" class="relative">
         <MIconButton icon="view_column" :label="columnsLabel ?? locale.columns" :size="36" @click="showColMenu = !showColMenu" />
-        <div v-if="showColMenu" class="absolute right-0 top-full z-10 mt-1 min-w-40 rounded-lg bg-surface-container py-2 shadow-elevation-3">
+        <div v-if="showColMenu" class="absolute end-0 top-full z-10 mt-1 min-w-40 rounded-lg bg-surface-container py-2 shadow-elevation-3">
           <label v-for="col in columns" :key="col.key" class="flex cursor-pointer items-center gap-2 px-3 py-1.5 hover:bg-on-surface/4">
             <MCheckbox
               :model-value="!hiddenCols.has(col.key)"
@@ -473,7 +473,7 @@ function colStyle(col: DataTableColumn) {
               <!-- Resize handle -->
               <div
                 v-if="col.resizable"
-                class="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary/30"
+                class="absolute end-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary/30"
                 @pointerdown="onResizeDown($event, col)"
               />
             </th>
@@ -493,7 +493,7 @@ function colStyle(col: DataTableColumn) {
                 <div class="h-4 animate-pulse rounded-full bg-on-surface/10" :style="{ width: skelWidth(ri, ci) }" />
               </td>
               <td v-if="hasActions()" :class="dense ? 'px-4 py-2' : 'px-4 py-3.5'">
-                <div class="ml-auto h-4 w-16 animate-pulse rounded-full bg-on-surface/10" />
+                <div class="ms-auto h-4 w-16 animate-pulse rounded-full bg-on-surface/10" />
               </td>
             </tr>
           </template>
@@ -550,7 +550,7 @@ function colStyle(col: DataTableColumn) {
                     {{ row[col.key] ?? '—' }}
                   </slot>
                 </td>
-                <td v-if="hasActions()" class="text-right" :class="dense ? 'px-4 py-1' : 'px-4 py-3'" @click.stop>
+                <td v-if="hasActions()" class="text-end" :class="dense ? 'px-4 py-1' : 'px-4 py-3'" @click.stop>
                   <slot name="row-actions" :row="row" />
                 </td>
               </tr>

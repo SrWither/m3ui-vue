@@ -47,7 +47,7 @@ describe('MScheduler', () => {
       { id: 3, title: 'Gamma', start: '2026-10-14T14:00', end: '2026-10-14T15:00' },
     ])
     expect(block('Alpha').attributes('style')).toContain('width: calc(50% - 4px)')
-    expect(block('Beta').attributes('style')).toContain('left: calc(50% + 2px)')
+    expect(block('Beta').attributes('style')).toContain('inset-inline-start: calc(50% + 2px)')
     expect(block('Gamma').attributes('style')).toContain('width: calc(100% - 4px)')
   })
 

@@ -243,7 +243,7 @@ const extraCols = computed(
 )
 
 function alignClass(align?: string) {
-  return align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : 'text-left'
+  return align === 'center' ? 'text-center' : align === 'right' ? 'text-end' : 'text-start'
 }
 function skelWidth(ri: number, ci: number) {
   return `${SKEL[(ri * 3 + ci) % SKEL.length]}%`
@@ -373,7 +373,7 @@ const hasActions = computed(() => !!slots['row-actions'])
                 />
               </td>
               <td v-if="hasActions" class="px-4 py-3.5">
-                <div class="ml-auto h-4 w-16 animate-pulse rounded-full bg-on-surface/10" />
+                <div class="ms-auto h-4 w-16 animate-pulse rounded-full bg-on-surface/10" />
               </td>
             </tr>
           </template>
@@ -421,7 +421,7 @@ const hasActions = computed(() => !!slots['row-actions'])
                   {{ row[col.key] ?? '—' }}
                 </slot>
               </td>
-              <td v-if="hasActions" class="px-4 py-3 text-right" @click.stop>
+              <td v-if="hasActions" class="px-4 py-3 text-end" @click.stop>
                 <slot name="row-actions" :row="row" />
               </td>
             </tr>

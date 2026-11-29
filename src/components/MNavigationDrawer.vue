@@ -21,6 +21,7 @@ import MDrawerItemList from "./_MDrawerItemList.vue";
 import { motionSprings, type SpringSpec } from "../composables/motion";
 import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from "../composables/_springAnimation";
 import { useScrollLock } from '../composables/_useScrollLock'
+import { useDocumentRtl } from '../composables/_rtl'
 
 export interface DrawerItem {
   value: string | number;
@@ -67,10 +68,11 @@ const props = withDefaults(
     /** Custom drawer width (e.g. "320px", "25rem"). Defaults to 22.5rem (360px) */
     width?: string;
     /**
-     * Which side the drawer opens from. Top/bottom are only available for the modal variant — the inline
-     * variant always renders on left or right.
+     * Which side the drawer opens from. `start` is the left edge, or the right one in a right-to-left page, and
+     * `end` the other one. Top/bottom are only available for the modal variant — the inline variant always
+     * renders on one side.
      */
-    side?: 'left' | 'right' | 'top' | 'bottom';
+    side?: 'start' | 'end' | 'left' | 'right' | 'top' | 'bottom';
     /** Lets the modal drawer be swiped closed toward its edge; with false it only closes through v-model or the scrim */
     swipeEnabled?: boolean;
     /** Opens the groups that hold the selected item (and the selected item, if it's a group) whenever `selected` changes */
@@ -78,7 +80,7 @@ const props = withDefaults(
     /** Keeps one group open per level: opening a group, by hand or through `expandSelected`, closes its siblings */
     accordion?: boolean;
   }>(),
-  { modal: true, side: 'left', swipeEnabled: true, expandSelected: true, accordion: false },
+  { modal: true, side: 'start', swipeEnabled: true, expandSelected: true, accordion: false },
 );
 
 const emit = defineEmits<{
@@ -181,7 +183,12 @@ function subLeave(el: Element, done: () => void) {
   ).onfinish = done
 }
 
-const inlineSide = computed(() => props.side === 'left' || props.side === 'right' ? props.side : 'left')
+// start/end resolved to the physical edge the drawer sits on, slides from and is swiped toward
+const rtl = useDocumentRtl()
+const physicalSide = computed(() =>
+  props.side === 'start' ? (rtl.value ? 'right' : 'left') : props.side === 'end' ? (rtl.value ? 'left' : 'right') : props.side,
+)
+const inlineSide = computed(() => physicalSide.value === 'left' || physicalSide.value === 'right' ? physicalSide.value : 'left')
 const collapsedRef = computed(() => props.collapsed ?? false)
 provide("nd-open-items", openItems);
 provide("nd-toggle-item", onChildToggle);
@@ -230,14 +237,14 @@ let scrimAnim: Animation | null = null
 let samples: number[] = []
 let settled: (() => void) | null = null
 
-const horizontal = () => props.side === "left" || props.side === "right";
+const horizontal = () => physicalSide.value === "left" || physicalSide.value === "right";
 const transformAt = (p: number) => (horizontal() ? `translateX(${p * 100}%)` : `translateY(${p * 100}%)`);
 const opacityAt = (p: number) => String(Math.min(1, Math.max(0, 1 - p / closedDir)));
 
 function bindModal(root: Element) {
   panelEl = root.querySelector<HTMLElement>(".nd-panel");
   scrimEl = root.querySelector<HTMLElement>(".nd-scrim");
-  closedDir = props.side === "left" || props.side === "top" ? -1 : 1;
+  closedDir = physicalSide.value === "left" || physicalSide.value === "top" ? -1 : 1;
 }
 
 function writeModal() {
@@ -298,11 +305,11 @@ let listEl: HTMLElement | null = null;
 function updateListTouchAction() {
   const list = listEl;
   if (!list || horizontal() || !props.swipeEnabled) return;
-  const atEdge = props.side === "bottom"
+  const atEdge = physicalSide.value === "bottom"
     ? list.scrollTop <= 0
     : list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
   const directional = typeof CSS !== "undefined" && !!CSS.supports?.("touch-action", "pan-down");
-  list.style.touchAction = atEdge && directional ? (props.side === "bottom" ? "pan-down" : "pan-up") : "pan-y";
+  list.style.touchAction = atEdge && directional ? (physicalSide.value === "bottom" ? "pan-down" : "pan-up") : "pan-y";
 }
 
 // Expanding a section or item changes how far the list scrolls without a scroll event: re-check once it settles
@@ -479,9 +486,9 @@ function onPanelClickCapture(e: MouseEvent) {
         v-if="modelValue"
         class="fixed inset-0 z-100 flex"
         :class="[
-          side === 'right' ? 'justify-end' : '',
-          side === 'bottom' ? 'flex-col justify-end' : '',
-          side === 'top' ? 'flex-col' : '',
+          (physicalSide === 'right' && !rtl) || (physicalSide === 'left' && rtl) ? 'justify-end' : '',
+          physicalSide === 'bottom' ? 'flex-col justify-end' : '',
+          physicalSide === 'top' ? 'flex-col' : '',
         ]"
       >
         <!-- will-change: a drag writes their transform/opacity directly, without the layer an animation gets -->
@@ -491,14 +498,14 @@ function onPanelClickCapture(e: MouseEvent) {
           v-bind="$attrs"
           :class="[
             'nd-panel relative flex flex-col bg-surface-container-low shadow-elevation-1 will-change-transform',
-            side === 'top' || side === 'bottom'
+            physicalSide === 'top' || physicalSide === 'bottom'
               ? 'w-full max-h-[85vh]'
               : 'h-full max-w-[85vw]',
-            side === 'top' || side === 'bottom' || width ? '' : 'w-[22.5rem]',
-            side === 'right' ? 'rounded-l-lg' : side === 'left' ? 'rounded-r-lg' : side === 'bottom' ? 'rounded-t-lg' : '',
-            swipeEnabled ? (side === 'left' || side === 'right' ? 'touch-pan-y' : 'touch-none') : '',
+            physicalSide === 'top' || physicalSide === 'bottom' || width ? '' : 'w-[22.5rem]',
+            physicalSide === 'right' ? 'rounded-l-lg' : physicalSide === 'left' ? 'rounded-r-lg' : physicalSide === 'bottom' ? 'rounded-t-lg' : '',
+            swipeEnabled ? (physicalSide === 'left' || physicalSide === 'right' ? 'touch-pan-y' : 'touch-none') : '',
           ]"
-          :style="side !== 'top' && side !== 'bottom' && width ? { width } : undefined"
+          :style="physicalSide !== 'top' && physicalSide !== 'bottom' && width ? { width } : undefined"
           @pointerdown="onPanelPointerDown"
           @pointermove="onPanelPointerMove"
           @pointerup="onPanelPointerUp"
@@ -541,7 +548,7 @@ function onPanelClickCapture(e: MouseEvent) {
                   :size="24"
                   class="shrink-0"
                 />
-                <span class="flex-1 text-left text-title-small font-medium">{{
+                <span class="flex-1 text-start text-title-small font-medium">{{
                   section.title
                 }}</span>
                 <MIcon
@@ -570,9 +577,9 @@ function onPanelClickCapture(e: MouseEvent) {
                         :is="itemTag(item)"
                         :to="item.to && !item.disabled ? item.to : undefined"
                         :type="item.to ? undefined : 'button'"
-                        class="flex w-full items-center gap-3 rounded-full py-4 text-left transition-colors focus-visible:outline-none"
+                        class="flex w-full items-center gap-3 rounded-full py-4 text-start transition-colors focus-visible:outline-none"
                         :class="[
-                          section.collapsible ? 'pl-8 pr-3' : 'px-4',
+                          section.collapsible ? 'ps-8 pe-3' : 'px-4',
                           item.disabled
                             ? 'cursor-not-allowed opacity-[0.38]'
                             : item.value === selected
@@ -685,7 +692,7 @@ function onPanelClickCapture(e: MouseEvent) {
               class="shrink-0"
             />
             <span
-              class="nd-label min-w-0 flex-1 text-left text-title-small font-medium"
+              class="nd-label min-w-0 flex-1 text-start text-title-small font-medium"
               >{{ section.title }}</span
             >
             <MIcon
@@ -716,11 +723,11 @@ function onPanelClickCapture(e: MouseEvent) {
                     :to="item.to && !item.disabled ? item.to : undefined"
                     :type="item.to ? undefined : 'button'"
                     :title="collapsed ? item.label : undefined"
-                    class="relative flex w-full shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap text-left focus-visible:outline-none"
+                    class="relative flex w-full shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap text-start focus-visible:outline-none"
                     :class="[
                       // Rail look: 56px tall, the icon in a 56×32 pill at the top and the label under it, the
                       // icon at the same x as expanded (8 + 16 = 12 + 12) so collapsing never moves it sideways
-                      rail ? 'px-4 pt-2 pb-6' : ['rounded-full py-4', section.collapsible && !collapsed ? 'pl-8 pr-3' : 'px-3'],
+                      rail ? 'px-4 pt-2 pb-6' : ['rounded-full py-4', section.collapsible && !collapsed ? 'ps-8 pe-3' : 'px-3'],
                       item.disabled
                         ? 'cursor-not-allowed opacity-[0.38]'
                         : item.value === selected
@@ -733,7 +740,7 @@ function onPanelClickCapture(e: MouseEvent) {
                     <span
                       v-if="rail"
                       aria-hidden="true"
-                      class="pointer-events-none absolute left-0 top-1 h-8 w-14 rounded-full transition-colors"
+                      class="pointer-events-none absolute start-0 top-1 h-8 w-14 rounded-full transition-colors"
                       :class="item.value === selected && !item.disabled ? 'bg-secondary-container' : 'group-hover:bg-on-surface/8'"
                     />
                     <MBadge
@@ -768,7 +775,7 @@ function onPanelClickCapture(e: MouseEvent) {
                     </span>
                     <span
                       v-if="collapsedLabels"
-                      class="nd-rail-label pointer-events-none absolute left-0 top-10 w-14 truncate text-center text-label-medium font-medium"
+                      class="nd-rail-label pointer-events-none absolute start-0 top-10 w-14 truncate text-center text-label-medium font-medium"
                       :class="item.value === selected ? 'text-secondary' : 'text-on-surface-variant'"
                     >{{ item.label }}</span>
                   </component>

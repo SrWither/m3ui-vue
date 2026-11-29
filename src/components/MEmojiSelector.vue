@@ -20,6 +20,7 @@ import MIcon from './MIcon.vue'
 import { useLocale, type M3Locale } from '../composables/useLocale'
 import { emojiCategories, toneableEmojis, withSkinTone, type EmojiCategory } from '../data/emojis'
 import { storageKey } from '../composables/_storageKeys'
+import { logicalKey } from '../composables/_rtl'
 
 const props = withDefaults(
   defineProps<{
@@ -261,8 +262,9 @@ function onGridKeydown(e: KeyboardEvent) {
     }, undefined)
   const rowOf = (from: HTMLElement[], top: number) => from.filter((el) => Math.abs(el.getBoundingClientRect().top - top) < 2)
 
-  if (e.key === 'ArrowRight') focusButton(list[i + 1])
-  else if (e.key === 'ArrowLeft') focusButton(list[i - 1])
+  const key = logicalKey(e, e.currentTarget as Element)
+  if (key === 'ArrowRight') focusButton(list[i + 1])
+  else if (key === 'ArrowLeft') focusButton(list[i - 1])
   else if (e.key === 'ArrowDown') {
     const next = list.slice(i + 1).find((el) => el.getBoundingClientRect().top > rect.top + 2)
     if (next) focusButton(sameColumnIn(rowOf(list.slice(i + 1), next.getBoundingClientRect().top)))
@@ -321,8 +323,9 @@ function chooseTone(i: number) {
 function onToneKeydown(e: KeyboardEvent) {
   const opts = Array.from(rootEl.value?.querySelectorAll<HTMLElement>('[data-tone-option]') ?? [])
   const i = opts.indexOf(document.activeElement as HTMLElement)
-  if (e.key === 'ArrowRight') opts[Math.min(i + 1, opts.length - 1)]?.focus()
-  else if (e.key === 'ArrowLeft') opts[Math.max(i - 1, 0)]?.focus()
+  const key = logicalKey(e, e.currentTarget as Element)
+  if (key === 'ArrowRight') opts[Math.min(i + 1, opts.length - 1)]?.focus()
+  else if (key === 'ArrowLeft') opts[Math.max(i - 1, 0)]?.focus()
   else if (e.key === 'Escape') {
     e.stopPropagation()
     tonePicker.value = null
@@ -471,7 +474,7 @@ defineExpose({ focus: () => (searchEl.value ?? buttons()[0])?.focus() })
             <span
               v-if="skinTones && s.id !== 'recent' && toneableEmojis.has(emoji)"
               aria-hidden="true"
-              class="absolute right-1 bottom-1 h-1.5 w-1.5 bg-on-surface-variant/50 [clip-path:polygon(100%_0,100%_100%,0_100%)]"
+              class="absolute end-1 bottom-1 h-1.5 w-1.5 bg-on-surface-variant/50 [clip-path:polygon(100%_0,100%_100%,0_100%)]"
             />
           </button>
         </div>

@@ -16,7 +16,7 @@ withDefaults(defineProps<{
   <div
     v-if="!vertical"
     class="flex items-center gap-3"
-    :class="inset && 'ml-16'"
+    :class="inset && 'ms-16'"
     role="separator"
   >
     <div class="h-px flex-1 bg-outline-variant" />

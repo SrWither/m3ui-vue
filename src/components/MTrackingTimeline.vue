@@ -173,7 +173,7 @@ const statusChip = computed(() =>
         </div>
         <p v-if="message" class="mt-1 text-body-medium text-on-surface-variant">{{ message }}</p>
       </div>
-      <div v-if="remaining || etaLine" class="shrink-0 text-right" aria-live="polite">
+      <div v-if="remaining || etaLine" class="shrink-0 text-end" aria-live="polite">
         <p v-if="remaining" class="tabular-nums" :class="[remaining.short ? 'text-title-medium' : 'text-headline-small', accent.text]">{{ remaining.text }}</p>
         <p v-if="etaLine" class="text-body-small text-on-surface-variant">{{ etaLine }}</p>
       </div>

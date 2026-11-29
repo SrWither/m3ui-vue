@@ -18,6 +18,7 @@
 import { ref, onBeforeUpdate, onUpdated, onMounted, onBeforeUnmount } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
+import { logicalKey } from '../composables/_rtl'
 
 export interface KanbanCard {
   id: string | number
@@ -616,7 +617,7 @@ function onCardKeydown(e: KeyboardEvent, card: KanbanCard, column: KanbanColumn)
   if (e.key === 'ArrowUp') toIndex = here.index - 1
   else if (e.key === 'ArrowDown') toIndex = here.index + 1
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    const next = cols[ci + (e.key === 'ArrowLeft' ? -1 : 1)]
+    const next = cols[ci + (logicalKey(e, e.currentTarget as Element) === 'ArrowLeft' ? -1 : 1)]
     if (!next) return e.preventDefault()
     toCol = next
     toIndex = Math.min(here.index, next.cards.length)

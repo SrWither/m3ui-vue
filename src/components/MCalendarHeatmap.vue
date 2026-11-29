@@ -261,7 +261,7 @@ const step = computed(() => props.cellSize + props.gap)
       <!-- Weekday names -->
       <div
         v-if="dayLabels"
-        class="grid shrink-0 pr-2 text-label-small"
+        class="grid shrink-0 pe-2 text-label-small"
         :style="{ gridTemplateRows: `repeat(7, ${cellSize}px)`, rowGap: `${gap}px`, marginTop: monthLabels ? '20px' : undefined }"
         aria-hidden="true"
       >
@@ -310,14 +310,14 @@ const step = computed(() => props.cellSize + props.gap)
 
     <!-- Legend -->
     <div v-if="legend" class="flex items-center justify-end gap-1 text-label-small" aria-hidden="true">
-      <span class="mr-1">{{ t.heatmapLess }}</span>
+      <span class="me-1">{{ t.heatmapLess }}</span>
       <span
         v-for="l in legendLevels"
         :key="l"
         class="rounded-[3px]"
         :style="{ width: `${cellSize}px`, height: `${cellSize}px`, backgroundColor: levelColor(l) }"
       />
-      <span class="ml-1">{{ t.heatmapMore }}</span>
+      <span class="ms-1">{{ t.heatmapMore }}</span>
     </div>
 
     <!-- Tooltip: M3 plain tooltip (inverse surface, extra-small corners) -->

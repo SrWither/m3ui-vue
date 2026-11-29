@@ -16,7 +16,7 @@ withDefaults(
 <template>
   <li
     class="px-4 pt-4 pb-2 text-label-medium font-medium text-on-surface-variant"
-    :class="inset && 'pl-16'"
+    :class="inset && 'ps-16'"
     role="presentation"
   >
     <slot />

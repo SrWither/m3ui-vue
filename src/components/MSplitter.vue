@@ -8,6 +8,7 @@
  */
 import { ref, computed, onBeforeUnmount } from 'vue'
 import MDragHandle from './MDragHandle.vue'
+import { isRtl, logicalKey } from '../composables/_rtl'
 
 const props = withDefaults(
   defineProps<{
@@ -52,8 +53,10 @@ function onKeydown(e: KeyboardEvent) {
   const back = isHorizontal.value ? 'ArrowLeft' : 'ArrowUp'
   const fwd = isHorizontal.value ? 'ArrowRight' : 'ArrowDown'
   let next: number
-  if (e.key === back) next = split.value - step
-  else if (e.key === fwd) next = split.value + step
+  // Right to left, the first pane is on the right: ArrowLeft grows it
+  const key = logicalKey(e, containerRef.value)
+  if (key === back) next = split.value - step
+  else if (key === fwd) next = split.value + step
   else if (e.key === 'Home') next = props.min
   else if (e.key === 'End') next = props.max
   else return
@@ -68,7 +71,7 @@ function onPointerMove(e: PointerEvent) {
   let pct: number
 
   if (isHorizontal.value) {
-    pct = ((e.clientX - rect.left) / rect.width) * 100
+    pct = ((isRtl(containerRef.value) ? rect.right - e.clientX : e.clientX - rect.left) / rect.width) * 100
   } else {
     pct = ((e.clientY - rect.top) / rect.height) * 100
   }

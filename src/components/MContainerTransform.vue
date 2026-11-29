@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<{
   controller?: ContainerTransformController<T>
   /**
    * Where the expanded view opens: over the whole screen, as a centered panel (wider screens), or `custom`: the
-   * classes you give the component place and size it (`bottom-4 right-4 w-80 h-96`, `inset-y-0 right-0 w-96`…),
+   * classes you give the component place and size it (`bottom-4 end-4 w-80 h-96`, `inset-y-0 end-0 w-96`…),
    * anywhere over the page
    */
   mode?: 'fullscreen' | 'dialog' | 'custom'

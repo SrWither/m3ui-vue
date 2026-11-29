@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
         v-if="handle && !bare"
         type="button"
         data-drag-handle
-        class="relative -ml-2 flex h-10 w-10 shrink-0 touch-none items-center justify-center rounded-full text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+        class="relative -ms-2 flex h-10 w-10 shrink-0 touch-none items-center justify-center rounded-full text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
         :class="disabled ? 'cursor-default' : draggingId === item.id ? 'cursor-grabbing' : 'cursor-grab'"
         :aria-label="t.reorderHandle"
         :aria-pressed="grabbedId === item.id"

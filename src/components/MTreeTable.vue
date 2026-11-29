@@ -101,7 +101,7 @@ function collapseAll() {
   expanded.value = new Set()
 }
 
-function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 'right' ? 'text-right' : 'text-left' }
+function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 'right' ? 'text-end' : 'text-start' }
 </script>
 
 <template>

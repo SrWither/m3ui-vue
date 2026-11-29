@@ -303,7 +303,7 @@ defineExpose({
     <!-- Toolbar -->
     <div v-if="ready" class="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-outline-variant bg-surface-container px-2 py-1.5">
       <!-- Heading menu -->
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <button
             type="button"

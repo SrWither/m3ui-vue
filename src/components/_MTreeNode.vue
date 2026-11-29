@@ -79,7 +79,7 @@ function onAfterLeave(el: Element) {
     <!-- ── Row ─────────────────────────────────────────────────────────────── -->
     <div
       :class="[
-        'flex items-center gap-1 rounded-sm py-1 pr-2 transition-colors duration-100 select-none',
+        'flex items-center gap-1 rounded-sm py-1 pe-2 transition-colors duration-100 select-none',
         node.disabled
           ? 'cursor-not-allowed opacity-38'
           : 'cursor-pointer',
@@ -99,7 +99,7 @@ function onAfterLeave(el: Element) {
           v-if="hasChildren"
           type="button"
           class="flex h-5 w-5 items-center justify-center rounded text-on-surface-variant transition-transform duration-200"
-          :class="isExpanded ? 'rotate-90' : ''"
+          :class="isExpanded ? 'rotate-90 m3-rtl:-rotate-90' : ''"
           :disabled="node.disabled || undefined"
           @click="onChevronClick"
         >
@@ -155,7 +155,7 @@ function onAfterLeave(el: Element) {
     >
       <div
         v-if="isExpanded && hasChildren"
-        class="ml-3 border-l border-outline-variant pl-2"
+        class="ms-3 border-s border-outline-variant ps-2"
       >
         <MTreeNode
           v-for="child in node.children"

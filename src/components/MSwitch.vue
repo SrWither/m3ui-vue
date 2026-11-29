@@ -135,7 +135,7 @@ const thumbScale = computed(() => {
 // ON  → spring cubic-bezier: overshoots ~2px then settles → satisfying "click"
 // OFF → M3 standard decelerate: clean snap back, no undershoot
 const thumbStyle = computed(() => ({
-  transform: `translateY(-50%) translateX(${props.modelValue ? 18 : 0}px) scale(${thumbScale.value})`,
+  transform: `translateY(-50%) translateX(calc(${props.modelValue ? 18 : 0}px * var(--m3-dir, 1))) scale(${thumbScale.value})`,
   transition: props.modelValue
     ? 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 280ms ease'
     : 'transform 240ms cubic-bezier(0.2, 0, 0, 1),          background-color 240ms ease',
@@ -147,7 +147,7 @@ const thumbStyle = computed(() => ({
 // have a moving part). Base offset -4px accounts for the 40px circle being 8px taller/wider
 // than the 32px track and 24px thumb it's centered on.
 const stateLayerStyle = computed(() => ({
-  transform: `translateX(${props.modelValue ? 18 : 0}px)`,
+  transform: `translateX(calc(${props.modelValue ? 18 : 0}px * var(--m3-dir, 1)))`,
   transition: props.modelValue
     ? 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)'
     : 'transform 240ms cubic-bezier(0.2, 0, 0, 1)',
@@ -193,19 +193,19 @@ defineExpose({
         <!-- Hover/press/focus state layer + focus ring, both tracking the thumb's position (see stateLayerStyle doc above) -->
         <span
           v-if="!isDisabled"
-          class="pointer-events-none absolute top-1/2 -left-1 h-10 w-10 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.12] peer-focus-visible:opacity-[0.08]"
+          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.12] peer-focus-visible:opacity-[0.08]"
           :class="modelValue ? stateLayerBg[color] : 'bg-on-surface-variant'"
           :style="stateLayerStyle"
         />
         <span
           v-if="!isDisabled"
-          class="pointer-events-none absolute top-1/2 -left-1 h-10 w-10 -translate-y-1/2 rounded-full ring-0 ring-secondary transition-[box-shadow] duration-150 peer-focus-visible:ring-2"
+          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full ring-0 ring-secondary transition-[box-shadow] duration-150 peer-focus-visible:ring-2"
           :style="stateLayerStyle"
         />
 
         <!-- Thumb: position + size animated via inline style (allows per-direction easing) -->
         <span
-          class="absolute left-1 top-1/2 flex h-6 w-6 items-center justify-center rounded-full will-change-transform"
+          class="absolute start-1 top-1/2 flex h-6 w-6 items-center justify-center rounded-full will-change-transform"
           :class="modelValue ? [thumbClasses[color], 'shadow-sm'] : unselectedThumbClasses"
           :style="thumbStyle"
         >

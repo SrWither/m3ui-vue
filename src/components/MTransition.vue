@@ -9,6 +9,7 @@
  * @slot default The current view; give it a `key` that changes with it
  */
 import { sampleSpring, playSamples } from '../composables/_springAnimation'
+import { isRtl } from '../composables/_rtl'
 
 const props = withDefaults(defineProps<{
   /** `shared-axis` (horizontal, for forward/back navigation) or `fade-through` (unrelated destinations) */
@@ -73,7 +74,11 @@ function run(el: HTMLElement, m: Motion, done: () => void) {
   Promise.all([move?.finished, fade?.finished]).then(finish, () => {})
 }
 
-const translate = (x: number) => `translateX(${x * 100}%)`
+// Shared axis X: forward comes in from the end side, so from the left in a right-to-left page
+const translateFor = (el: HTMLElement) => {
+  const dir = isRtl(el) ? -1 : 1
+  return (x: number) => `translateX(${x * dir * 100}%)`
+}
 const scale = (v: number) => `scale(${v})`
 
 function clear(el: HTMLElement) {
@@ -94,7 +99,7 @@ function onEnter(element: Element, done: () => void) {
   run(el, {
     from: (props.reverse ? -1 : 1) * SLIDE_FRACTION,
     to: 0,
-    transform: translate,
+    transform: translateFor(el),
     fade: { from: 0, to: 1, ...AXIS_FADE },
   }, finish)
 }
@@ -109,7 +114,7 @@ function onLeave(element: Element, done: () => void) {
   run(el, {
     from: 0,
     to: (props.reverse ? 1 : -1) * SLIDE_FRACTION,
-    transform: translate,
+    transform: translateFor(el),
     fade: { from: 1, to: 0, ...AXIS_FADE },
   }, finish)
 }

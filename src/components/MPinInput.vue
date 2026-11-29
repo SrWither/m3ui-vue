@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * One box per character for OTP/PIN/verification codes. Typing advances to the next box, backspace on an empty
- * box goes back, and pasting a full code fills every box at once.
+ * box goes back, and pasting a full code fills every box at once. The boxes read left to right in a right-to-left
+ * page too, as codes do.
  *
  * @event update:modelValue Emitted on every box change — powers v-model
  * @event complete Fires once with the full code as soon as every box is filled — the natural place to trigger
@@ -240,7 +241,7 @@ defineExpose({
 
 <template>
   <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut">
-    <div role="group" :aria-label="label" class="flex min-w-0 items-center gap-2">
+    <div role="group" :aria-label="label" dir="ltr" class="flex min-w-0 items-center gap-2">
       <template v-for="(digit, i) in digits" :key="i">
         <input
           :ref="(el) => setInputEl(el, i)"

@@ -3,6 +3,9 @@
 
 /* Enable class-based dark mode for Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
+/* Right to left by the element's own directionality (the nearest dir attribute), unlike Tailwind's rtl:, which
+   also matches anything under a [dir=rtl] ancestor, even inside a nested dir="ltr" */
+@custom-variant m3-rtl (&:where(:dir(rtl)));
 
 /* ---------------------------------------------------------------------- */
 /* Material 3 design tokens — light theme (baseline purple)               */
@@ -285,6 +288,16 @@
 @layer base {
   :root {
     --field-bg: var(--color-surface);
+  }
+
+  /* Reading direction as a sign (1 = left to right, -1 = right to left), for transforms CSS can't mirror on
+     its own: components write translateX(calc(Npx * var(--m3-dir, 1))). Follows the nearest dir attribute */
+  :root,
+  [dir='ltr'] {
+    --m3-dir: 1;
+  }
+  [dir='rtl'] {
+    --m3-dir: -1;
   }
 
   html {

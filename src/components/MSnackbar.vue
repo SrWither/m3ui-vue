@@ -99,7 +99,7 @@ const getVariantStyle = (variant: string): VariantStyle =>
         <Transition name="m3-badge">
           <span
             v-if="t.count >= 2"
-            class="toast-count-badge absolute -top-1.5 -right-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-on-primary shadow-elevation-1"
+            class="toast-count-badge absolute -top-1.5 -end-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-on-primary shadow-elevation-1"
           >
             <Transition name="m3-count" mode="out-in">
               <span :key="t.count">{{ t.count }}</span>
@@ -153,7 +153,7 @@ const getVariantStyle = (variant: string): VariantStyle =>
           <!-- Countdown progress bar -->
           <div
             v-if="t.duration > 0"
-            class="absolute right-0 bottom-0 left-0 h-0.5 origin-left"
+            class="absolute end-0 bottom-0 start-0 h-0.5 origin-left"
             :class="t.color ? 'bg-white/30' : getVariantStyle(t.variant).progress"
             :style="{ animation: `m3-toast-progress ${t.duration}ms linear forwards` }"
           />

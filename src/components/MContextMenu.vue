@@ -357,7 +357,7 @@ onUnmounted(() => {
               <!-- Back: a header row in the menu's own item metrics, labelled like an M3 menu group, then a divider -->
               <button
                 type="button"
-                class="flex w-full items-center gap-3 px-4 py-2.5 text-left text-label-large text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
                 @click="popNav"
               >
                 <MIcon name="arrow_back" :size="20" class="shrink-0" />

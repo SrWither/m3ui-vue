@@ -142,17 +142,20 @@ function onContainerClick(e: MouseEvent) {
 .m3-markdown :deep(strong) { font-weight: 600; color: var(--color-on-surface); }
 .m3-markdown :deep(em) { font-style: italic; }
 
-.m3-markdown :deep(ul) { list-style-type: disc; padding-left: 1.5em; margin: 0.5em 0; }
-.m3-markdown :deep(ol) { list-style-type: decimal; padding-left: 1.5em; margin: 0.5em 0; }
+.m3-markdown :deep(ul) { list-style-type: disc; padding-inline-start: 1.5em; margin: 0.5em 0; }
+.m3-markdown :deep(ol) { list-style-type: decimal; padding-inline-start: 1.5em; margin: 0.5em 0; }
 .m3-markdown :deep(li) { margin: 0.25em 0; }
 .m3-markdown :deep(li::marker) { color: var(--color-on-surface-variant); }
 
 .m3-markdown :deep(blockquote) {
-  border-left: 3px solid var(--color-primary);
+  border-inline-start: 3px solid var(--color-primary);
   padding: 0.5em 1em;
   margin: 0.75em 0;
   background: var(--color-surface-container);
-  border-radius: 0 8px 8px 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
   color: var(--color-on-surface-variant);
 }
 
@@ -222,7 +225,7 @@ function onContainerClick(e: MouseEvent) {
 .m3-markdown :deep(.hljs-params) { color: var(--color-on-surface); }
 
 /* Code block wrapper */
-.m3-markdown :deep(.m3-code-block) { position: relative; }
+.m3-markdown :deep(.m3-code-block) { position: relative; direction: ltr; }
 
 /* Copy button */
 .m3-markdown :deep(.m3-code-copy) {
@@ -270,7 +273,7 @@ function onContainerClick(e: MouseEvent) {
 .m3-markdown :deep(th) {
   background: var(--color-surface-container);
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   padding: 0.5em 0.75em;
   border-bottom: 2px solid var(--color-outline-variant);
   font-size: var(--text-label-large);

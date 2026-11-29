@@ -17,7 +17,7 @@ import { useDebounce } from "../composables/useDebounce";
 import { useLocale } from '../composables/useLocale'
 import { useFieldValidation } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
-import { FIELD_PADDING_RIGHT, fieldLabelClasses, vOverflowTitle, type FieldRightInset } from '../composables/_fieldLayout'
+import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
 
 const locale = useLocale()
 const props = withDefaults(
@@ -128,11 +128,11 @@ useAutoGrow(() => (props.multiline && props.autoGrow ? textareaEl.value : null),
 const showClear = computed(() => props.clearable && String(props.modelValue).length > 0 && !isDisabled.value)
 
 // The label and the text both stop before a trailing button (the #trailing slot or the clear button)
-const rightInset = computed<FieldRightInset>(() => (slots.trailing || props.clearable ? "right-12" : "right-4"));
+const rightInset = computed<FieldEndInset>(() => (slots.trailing || props.clearable ? "end-12" : "end-4"));
 
 const inputClasses = computed(() => {
-  const pl = props.leadingIcon ? "pl-12" : "pl-4";
-  const pr = FIELD_PADDING_RIGHT[rightInset.value];
+  const pl = props.leadingIcon ? "ps-12" : "ps-4";
+  const pr = FIELD_PADDING_END[rightInset.value];
   const size = props.multiline ? (props.autoGrow ? "resize-none min-h-[56px]" : "resize-y min-h-[56px]") : "h-14";
   const base = [
     "peer block w-full text-body-large text-on-surface outline-none placeholder:text-transparent",
@@ -221,7 +221,7 @@ defineExpose({
     >
       <div
         v-if="leadingIcon"
-        class="pointer-events-none absolute left-3.5"
+        class="pointer-events-none absolute start-3.5"
         :class="[
           multiline ? 'top-[55%] -translate-y-1/2' : variant === 'filled' ? 'top-4.5' : 'top-4',
           isDisabled ? 'text-on-surface/38' : 'text-on-surface-variant',
@@ -271,14 +271,14 @@ defineExpose({
         {{ label }}<span v-if="required" class="text-error">&nbsp;*</span>
       </label>
 
-      <div v-if="$slots.trailing" class="absolute right-2 top-1/2 -translate-y-1/2">
+      <div v-if="$slots.trailing" class="absolute end-2 top-1/2 -translate-y-1/2">
         <slot name="trailing" />
       </div>
       <button
         :aria-label="locale.clear"
         v-else-if="showClear"
         type="button"
-        class="absolute right-3 top-1/2 -translate-y-1/2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
+        class="absolute end-3 top-1/2 -translate-y-1/2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
         @click="cancelDebounce(); emit('update:modelValue', '')"
       >
         <MIcon name="close" :size="18" />

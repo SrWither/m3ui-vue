@@ -176,20 +176,20 @@ onUnmounted(() => {
             -->
             <div class="relative px-6 pt-6 pb-2">
               <!--
-                Wrapped in a plain div rather than passing `absolute right-4 top-4` straight to
+                Wrapped in a plain div rather than passing `absolute end-4 top-4` straight to
                 MIconButton: its root already carries its own `relative` (for the ripple span),
                 and Tailwind resolves conflicting position utilities by source order in the
                 compiled CSS, not by order in the class attribute — so an external `absolute`
                 can silently lose to that internal `relative` instead of overriding it.
               -->
-              <div v-if="closable && !persistent" class="absolute right-4 top-4">
+              <div v-if="closable && !persistent" class="absolute end-4 top-4">
                 <MIconButton icon="close" :label="closeLabel ?? locale.close" @click="close" />
               </div>
               <!--
                 Icon slot: M3 AlertDialog's optional `icon` param (IconColor=Secondary,
                 IconSize=24dp expected from the slot content, IconPadding bottom=16dp below it),
                 which per spec also centers the title ("Align the title to the center when an
-                icon is present") — reserving `pr-10` on the title only when the close button is
+                icon is present") — reserving `pe-10` on the title only when the close button is
                 also showing, so a centered title doesn't collide with it.
               -->
               <div v-if="$slots.icon" class="mb-4 flex justify-center text-secondary">
@@ -199,8 +199,8 @@ onUnmounted(() => {
                 :id="titleId"
                 class="text-headline-small text-on-surface"
                 :class="[
-                  $slots.icon ? 'text-center' : 'text-left',
-                  closable && !persistent ? ($slots.icon ? 'px-10' : 'pr-10') : '',
+                  $slots.icon ? 'text-center' : 'text-start',
+                  closable && !persistent ? ($slots.icon ? 'px-10' : 'pe-10') : '',
                 ]"
               >
                 <slot name="title">{{ title }}</slot>

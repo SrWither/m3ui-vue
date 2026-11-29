@@ -12,7 +12,7 @@ import MIcon from './MIcon.vue'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useDebounce } from '../composables/useDebounce'
 import { useLocale } from '../composables/useLocale'
-import { FIELD_PADDING_RIGHT, fieldLabelClasses, vOverflowTitle, type FieldRightInset } from '../composables/_fieldLayout'
+import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
 
 export type MaskPreset = 'credit-card' | 'phone' | 'date' | 'time' | 'cpf' | 'cnpj' | 'zip'
 
@@ -166,11 +166,11 @@ function onKeydown(e: KeyboardEvent) {
 const hasTrailing = computed(() => props.clearable)
 
 // The label and the text both stop before the trailing controls
-const rightInset = computed<FieldRightInset>(() => (hasTrailing.value ? 'right-12' : 'right-4'))
+const rightInset = computed<FieldEndInset>(() => (hasTrailing.value ? 'end-12' : 'end-4'))
 
 const inputClasses = computed(() => {
-  const pl = props.leadingIcon ? 'pl-12' : 'pl-4'
-  const pr = FIELD_PADDING_RIGHT[rightInset.value]
+  const pl = props.leadingIcon ? 'ps-12' : 'ps-4'
+  const pr = FIELD_PADDING_END[rightInset.value]
   const base = [
     'peer block w-full text-body-large text-on-surface outline-none placeholder:text-transparent',
     'transition-[border-color,border-width] duration-150',
@@ -237,7 +237,7 @@ defineExpose({
     >
       <div
         v-if="leadingIcon"
-        class="pointer-events-none absolute left-3.5"
+        class="pointer-events-none absolute start-3.5"
         :class="[
           variant === 'filled' ? 'top-4.5' : 'top-4',
           isDisabled ? 'text-on-surface/38' : 'text-on-surface-variant',
@@ -271,7 +271,7 @@ defineExpose({
         :aria-label="locale.clear"
         v-if="showClear"
         type="button"
-        class="absolute right-3 top-1/2 -translate-y-1/2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
+        class="absolute end-3 top-1/2 -translate-y-1/2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
         @click="cancelDebounce(); emit('update:modelValue', '')"
       >
         <MIcon name="close" :size="18" />

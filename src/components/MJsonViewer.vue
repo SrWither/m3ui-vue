@@ -79,7 +79,7 @@ function formatValue(val: unknown) {
 </script>
 
 <template>
-  <div class="font-mono text-body-small leading-relaxed" :class="{ 'rounded-lg border border-outline-variant bg-surface-container-lowest p-3': _depth === 0 }">
+  <div dir="ltr" class="font-mono text-body-small leading-relaxed" :class="{ 'rounded-lg border border-outline-variant bg-surface-container-lowest p-3': _depth === 0 }">
     <!-- Expandable node -->
     <template v-if="isExpandable">
       <button

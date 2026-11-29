@@ -17,6 +17,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import MIconButton from './MIconButton.vue'
 import MButton from './MButton.vue'
 import { useLocale } from '../composables/useLocale'
+import { logicalKey } from '../composables/_rtl'
 
 const locale = useLocale()
 
@@ -285,7 +286,8 @@ function ensureVisible(k: string) {
 async function onKeydown(e: KeyboardEvent, k: string) {
   const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
   let next: string | null = null
-  if (e.key in moves) next = addDays(k, moves[e.key]!)
+  const pressed = logicalKey(e, e.currentTarget as Element)
+  if (pressed in moves) next = addDays(k, moves[pressed]!)
   else if (e.key === 'PageUp' || e.key === 'PageDown') {
     const d = parse(k)
     d.setMonth(d.getMonth() + (e.key === 'PageUp' ? -1 : 1))
@@ -425,10 +427,10 @@ defineExpose({ nights, total, clear })
   background: color-mix(in srgb, var(--color-secondary-container) 55%, transparent);
 }
 .m3-availability__cell[data-state='start']::before {
-  left: 50%;
+  inset-inline-start: 50%;
 }
 .m3-availability__cell[data-state='end']::before {
-  right: 50%;
+  inset-inline-end: 50%;
 }
 /* A lone check-in (no check-out yet, none previewed) has no band */
 .m3-availability__cell[data-lone]::before {

@@ -10,6 +10,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import MIcon from './MIcon.vue'
 import { vRipple } from '../directives/vRipple'
 import { POPUP_MARGIN, dropdownX, fitPopup } from '../composables/_popupPosition'
+import { isRtl } from '../composables/_rtl'
 import { useLocale } from '../composables/useLocale'
 
 export interface SplitButtonItem {
@@ -140,7 +141,7 @@ function placeMenu(el: Element) {
   const menu = el as HTMLElement
   const w = menu.offsetWidth
   const h = menu.offsetHeight
-  const left = dropdownX(anchorRect, w, window.innerWidth, 'start')
+  const left = dropdownX(anchorRect, w, window.innerWidth, 'start', undefined, isRtl())
   const top = fitPopup([anchorRect.bottom + 4, anchorRect.top - 4 - h], h, window.innerHeight)
   menuStyle.value = { ...menuStyle.value, left: `${left}px`, top: `${top}px` }
   menu.style.left = `${left}px`
@@ -246,7 +247,7 @@ onUnmounted(() => {
           v-for="(item, i) in items"
           :key="i"
           type="button"
-          class="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left text-body-medium transition-colors"
+          class="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-body-medium transition-colors"
           :class="item.disabled ? 'cursor-not-allowed opacity-[0.38] text-on-surface' : 'text-on-surface hover:bg-on-surface/8'"
           :disabled="item.disabled"
           @click="selectItem(item)"

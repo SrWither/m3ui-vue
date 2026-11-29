@@ -210,7 +210,7 @@ watch(isIndeterminate, async (v) => {
     <!-- ── Linear variant ────────────────────────────────────────────────── -->
     <div
       v-if="variant === 'linear'"
-      class="relative w-full overflow-hidden rounded-full"
+      class="relative w-full overflow-hidden rounded-full m3-rtl:-scale-x-100"
       :class="isIndeterminate ? 'bg-(--m3-progress-track)' : ''"
       :style="{ height: `${effectiveThickness}px` }"
       role="progressbar"
@@ -239,7 +239,7 @@ watch(isIndeterminate, async (v) => {
     <!-- ── Wavy variant ───────────────────────────────────────────────────── -->
     <div
       v-else
-      class="relative w-full overflow-visible"
+      class="relative w-full overflow-visible m3-rtl:-scale-x-100"
       :style="{ height: `${waveViewH}px` }"
       role="progressbar"
       :aria-valuenow="isIndeterminate ? undefined : clampedValue"

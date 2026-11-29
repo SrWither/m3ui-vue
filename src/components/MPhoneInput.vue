@@ -21,6 +21,7 @@ import { useFieldBg } from '../composables/useFieldBg'
 import { useLocale } from '../composables/useLocale'
 import { useFollowAnchor } from '../composables/_useFollowAnchor'
 import { POPUP_MARGIN, dropdownX, fitPopup } from '../composables/_popupPosition'
+import { isRtl } from '../composables/_rtl'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import {
   flagEmoji,
@@ -284,7 +285,7 @@ function place() {
   const width = Math.max(anchor.width, 280)
   panel.style.width = `${width}px`
   const h = panel.offsetHeight
-  const left = dropdownX(anchor, width, window.innerWidth, 'start')
+  const left = dropdownX(anchor, width, window.innerWidth, 'start', undefined, isRtl())
   const top = fitPopup([anchor.bottom + 4, anchor.top - 4 - h], h, window.innerHeight, POPUP_MARGIN)
   panelPos.value = { left: `${left}px`, top: `${top}px`, width: `${width}px` }
 }
@@ -400,7 +401,7 @@ defineExpose({
         :for="id"
         class="pointer-events-none absolute truncate text-label-small"
         :class="[
-          variant === 'outlined' ? 'left-3 -top-2.5 max-w-[calc(100%-1.5rem)] bg-[var(--field-bg)] px-1' : 'left-4 top-2 right-4',
+          variant === 'outlined' ? 'start-3 -top-2.5 max-w-[calc(100%-1.5rem)] bg-[var(--field-bg)] px-1' : 'start-4 top-2 end-4',
           isDisabled ? 'text-on-surface/38' : isError ? 'text-error' : 'text-on-surface-variant group-focus-within:text-primary',
         ]"
       >
@@ -411,7 +412,7 @@ defineExpose({
       <button
         ref="buttonEl"
         type="button"
-        class="m3-phone-country ml-1 flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full pr-1 pl-3 text-body-large text-on-surface outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary disabled:cursor-not-allowed disabled:text-on-surface/38"
+        class="m3-phone-country ms-1 flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full pe-1 ps-3 text-body-large text-on-surface outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary disabled:cursor-not-allowed disabled:text-on-surface/38"
         :class="variant === 'filled' && '-mb-1'"
         :disabled="isDisabled"
         :aria-label="`${t.phoneCountry}: ${nameOf(country.iso2)} +${country.dial}`"
@@ -439,7 +440,7 @@ defineExpose({
         :placeholder="placeholder ?? examplePlaceholder"
         :aria-invalid="isError || undefined"
         :aria-describedby="errorText || hint ? messageId : undefined"
-        class="min-w-0 flex-1 bg-transparent pr-4 pl-1 text-body-large text-on-surface outline-none placeholder:text-on-surface-variant/60 disabled:cursor-not-allowed disabled:text-on-surface/38"
+        class="min-w-0 flex-1 bg-transparent pe-4 ps-1 text-body-large text-on-surface outline-none placeholder:text-on-surface-variant/60 disabled:cursor-not-allowed disabled:text-on-surface/38"
         :class="isError ? 'caret-error' : 'caret-primary'"
         @input="onInput"
         @keydown="onKeydown"

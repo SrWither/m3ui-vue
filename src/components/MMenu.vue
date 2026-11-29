@@ -12,13 +12,17 @@ import MMenuDivider from './MMenuDivider.vue'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import { useMenuNav } from '../composables/_useMenuNav'
 import { POPUP_MARGIN, dropdownX } from '../composables/_popupPosition'
+import { isRtl } from '../composables/_rtl'
 
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    /** Which edge of the trigger the dropdown aligns to. */
-    align?: 'left' | 'right'
+    /**
+     * Which edge of the trigger the dropdown aligns to. `start`/`end` follow the reading direction (`end` is the
+     * right edge, or the left one in a right-to-left page)
+     */
+    align?: 'start' | 'end' | 'left' | 'right'
     /**
      * How items with a `#children` slot behave.
      * `'flyout'` opens a hover-positioned side panel (desktop).
@@ -39,7 +43,7 @@ const props = withDefaults(
     // groups with a visible gap between them, instead of a plain line.
     variant?: 'standard' | 'expressive'
   }>(),
-  { align: 'right', submenuMode: 'flyout', variant: 'standard' },
+  { align: 'end', submenuMode: 'flyout', variant: 'standard' },
 )
 
 const slots = useSlots()
@@ -261,11 +265,14 @@ function computePos() {
 // Keeps the panel on screen (Compose's DropdownMenuPositionProvider, see _popupPosition.ts): aligned with the
 // trigger's `align` edge if it fits there, else its other edge, else against the window edge on its side. The
 // animation grows from the trigger, wherever the panel ended up.
-const originX = ref(props.align === 'right' ? 'right' : 'left')
+const originX = ref(props.align === 'right' || (props.align === 'end' && !isRtl()) || (props.align === 'start' && isRtl()) ? 'right' : 'left')
 function placeX(el: HTMLElement) {
   if (!anchorRect) return
   const width = el.offsetWidth
-  const x = dropdownX(anchorRect, width, window.innerWidth, props.align === 'right' ? 'end' : 'start')
+  // left/right are physical: in RTL they ask for the opposite logical edge
+  const rtl = isRtl()
+  const logical = props.align === 'left' ? (rtl ? 'end' : 'start') : props.align === 'right' ? (rtl ? 'start' : 'end') : props.align
+  const x = dropdownX(anchorRect, width, window.innerWidth, logical, undefined, rtl)
   const pivot = Math.min(width, Math.max(0, (anchorRect.left + anchorRect.right) / 2 - x))
   const fromEdge = Math.abs(x - anchorRect.left) < 1 ? 'left' : Math.abs(x + width - anchorRect.right) < 1 ? 'right' : `${pivot}px`
   originX.value = fromEdge
@@ -409,7 +416,7 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
                 <!-- Back: a header row in the menu's own item metrics, labelled like an M3 menu group, then a divider -->
                 <button
                   type="button"
-                  class="flex w-full items-center gap-3 px-4 py-2.5 text-left text-label-large text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                  class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
                   @click="popNav"
                 >
                   <MIcon name="arrow_back" :size="20" class="shrink-0" />

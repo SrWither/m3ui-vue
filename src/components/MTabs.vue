@@ -7,6 +7,7 @@
  */
 import { computed, nextTick, onMounted, onUnmounted, onUpdated, ref, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { isRtl } from '../composables/_rtl'
 
 interface Tab {
   value: string | number
@@ -109,7 +110,9 @@ function scrollToTab(rect: { left: number; width: number }, smooth: boolean) {
   if (!props.scrollable || !row) return
   const max = row.scrollWidth - row.clientWidth
   if (max <= 0) return
-  const left = Math.round(Math.min(Math.max(rect.left + rect.width / 2 - row.clientWidth / 2, 0), max))
+  const fromLeft = Math.round(Math.min(Math.max(rect.left + rect.width / 2 - row.clientWidth / 2, 0), max))
+  // Right to left, scrollLeft runs from 0 (scrolled to the right end, where the row starts) down to -max
+  const left = isRtl(row) ? fromLeft - max : fromLeft
   if (Math.abs(left - row.scrollLeft) < 1) return
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const behavior: ScrollBehavior = smooth && !reduce ? 'smooth' : 'auto'

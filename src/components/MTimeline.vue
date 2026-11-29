@@ -156,7 +156,7 @@ const dotClass = (item: T, i: number, size = item.icon ? "h-9 w-9" : "h-3 w-3") 
 const dotStyle = (item: T, i: number) => (item.dotColor && !pending(item, i) ? { backgroundColor: item.dotColor } : undefined);
 // In a progress timeline a done step's line is solid; otherwise the usual 30% tint
 const lineClass = (item: T, i: number, vertical: boolean) => {
-  if (dashed(i)) return vertical ? "border-l-2 border-dashed border-outline-variant" : "border-t-2 border-dashed border-outline-variant";
+  if (dashed(i)) return vertical ? "border-s-2 border-dashed border-outline-variant" : "border-t-2 border-dashed border-outline-variant";
   if (item.dotColor) return "";
   return statusOf(item, i) === "done" ? dotBg[item.color ?? "primary"]!.split(" ")[0] : lineBg[item.color ?? "primary"];
 };
@@ -233,7 +233,7 @@ onUpdated(() => {
       class="flex min-w-40 flex-1 flex-col"
     >
       <!-- A group's header above its first dot; the others keep the same height so the dots line up -->
-      <div v-if="hasGroups" class="mb-2 min-h-5 pr-3" :aria-hidden="!startsGroup(i) || undefined">
+      <div v-if="hasGroups" class="mb-2 min-h-5 pe-3" :aria-hidden="!startsGroup(i) || undefined">
         <template v-if="startsGroup(i)">
           <slot name="group" :group="item.group!" :items="groupRun(i)">
             <p class="text-title-small text-on-surface-variant">{{ item.group }}</p>
@@ -252,7 +252,7 @@ onUpdated(() => {
         <span v-if="!isLast(i)" class="min-w-4 flex-1" :class="[dashed(i) ? 'h-0' : 'h-[2px]', lineClass(item, i, false)]" :style="lineStyle(item, i)" />
       </div>
       <!-- The gap to the next entry is the content's padding, so the line above runs all the way to its dot -->
-      <div class="mt-3 min-w-0" :class="dense ? 'pr-3' : 'pr-6'">
+      <div class="mt-3 min-w-0" :class="dense ? 'pe-3' : 'pe-6'">
         <template v-if="!bare">
           <slot name="title" :item="item" :index="i">
             <p class="text-body-large font-medium" :class="pending(item, i) ? 'text-on-surface-variant' : 'text-on-surface'">{{ item.title }}</p>
@@ -266,7 +266,7 @@ onUpdated(() => {
       </div>
     </li>
     <!-- Past `limit`: the button, level with the dots -->
-    <li v-if="limited" data-timeline-row="more" class="flex shrink-0 flex-col pr-2">
+    <li v-if="limited" data-timeline-row="more" class="flex shrink-0 flex-col pe-2">
       <div v-if="hasGroups" class="mb-2 min-h-5" aria-hidden="true" />
       <div class="flex items-center" :class="wide ? 'h-9' : 'h-3'">
         <MButton variant="text" size="sm" :icon="isExpanded ? 'expand_less' : 'expand_more'" :aria-expanded="isExpanded" @click="toggleExpanded">
@@ -291,7 +291,7 @@ onUpdated(() => {
     >
       <!-- The gap to the next entry is padding on the text columns, not on the row: the line column stretches over
            the whole row and reaches the next dot -->
-      <div v-if="$slots.opposite" class="w-24 shrink-0 text-right" :class="dense ? 'pb-4' : 'pb-8'">
+      <div v-if="$slots.opposite" class="w-24 shrink-0 text-end" :class="dense ? 'pb-4' : 'pb-8'">
         <slot name="opposite" :item="item" :index="i" />
       </div>
 
@@ -327,7 +327,7 @@ onUpdated(() => {
     <li v-if="limited" data-timeline-row="more" class="flex gap-4">
       <div v-if="$slots.opposite" class="w-24 shrink-0" />
       <div class="shrink-0" :class="wide ? 'w-9' : 'w-3'" />
-      <div class="-ml-3">
+      <div class="-ms-3">
         <MButton variant="text" size="sm" :icon="isExpanded ? 'expand_less' : 'expand_more'" :aria-expanded="isExpanded" @click="toggleExpanded">
           {{ toggleLabel }}
         </MButton>
@@ -338,7 +338,7 @@ onUpdated(() => {
   <ol v-else ref="root" class="relative list-none p-0" :class="{ '@container': responsive }" role="list">
     <template v-for="(item, i) in shown" :key="keyOf(item, i)">
     <!-- A group's header: centered over the line, or at the start once folded -->
-    <li v-if="startsGroup(i)" :data-timeline-row="`group:${item.group}`" class="pb-3" :class="[{ 'pt-2': i > 0 }, responsive ? 'text-left @lg:text-center' : 'text-center']">
+    <li v-if="startsGroup(i)" :data-timeline-row="`group:${item.group}`" class="pb-3" :class="[{ 'pt-2': i > 0 }, responsive ? 'text-start @lg:text-center' : 'text-center']">
       <slot name="group" :group="item.group!" :items="groupRun(i)">
         <p class="text-title-small text-on-surface-variant">{{ item.group }}</p>
       </slot>
@@ -356,8 +356,8 @@ onUpdated(() => {
       <div
         class="min-w-0"
         :class="responsive
-          ? ['col-start-2 row-start-1 text-left @lg:flex-1', i % 2 === 0 ? '@lg:text-right' : '', dense ? '@lg:pb-4' : '@lg:pb-8']
-          : ['flex-1', i % 2 === 0 ? 'text-right' : 'text-left', dense ? 'pb-4' : 'pb-8']"
+          ? ['col-start-2 row-start-1 text-start @lg:flex-1', i % 2 === 0 ? '@lg:text-end' : '', dense ? '@lg:pb-4' : '@lg:pb-8']
+          : ['flex-1', i % 2 === 0 ? 'text-end' : 'text-start', dense ? 'pb-4' : 'pb-8']"
       >
         <template v-if="!bare">
           <slot name="title" :item="item" :index="i">
@@ -394,8 +394,8 @@ onUpdated(() => {
         class="min-w-0"
         :class="[
           responsive
-            ? ['col-start-2 row-start-2 text-left @lg:flex-1', i % 2 === 0 ? '' : '@lg:text-right']
-            : ['flex-1', i % 2 === 0 ? 'text-left' : 'text-right'],
+            ? ['col-start-2 row-start-2 text-start @lg:flex-1', i % 2 === 0 ? '' : '@lg:text-end']
+            : ['flex-1', i % 2 === 0 ? 'text-start' : 'text-end'],
           dense ? 'pb-4' : 'pb-8',
         ]"
       >
@@ -404,7 +404,7 @@ onUpdated(() => {
     </li>
     </template>
     <!-- Past `limit`: the button, centered under the line (folded: lined up with the entries' text) -->
-    <li v-if="limited" data-timeline-row="more" class="flex" :class="responsive ? 'justify-start pl-9 @lg:justify-center @lg:pl-0' : 'justify-center'">
+    <li v-if="limited" data-timeline-row="more" class="flex" :class="responsive ? 'justify-start ps-9 @lg:justify-center @lg:ps-0' : 'justify-center'">
       <MButton variant="text" size="sm" :icon="isExpanded ? 'expand_less' : 'expand_more'" :aria-expanded="isExpanded" @click="toggleExpanded">
           {{ toggleLabel }}
         </MButton>

@@ -6,7 +6,9 @@
  */
 import { computed } from 'vue'
 
-export type BadgePosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
+export type BadgePosition =
+  | 'top-end' | 'top-start' | 'bottom-end' | 'bottom-start'
+  | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
 export type BadgeOverlap = 'inside' | 'outside' | 'edge'
 
 const props = withDefaults(
@@ -19,7 +21,7 @@ const props = withDefaults(
     color?: 'primary' | 'error' | 'secondary' | 'tertiary'
     /** Max value before showing "N+" */
     max?: number
-    /** Corner where the badge is placed */
+    /** Corner where the badge is placed. `start`/`end` follow the reading direction (`top-end` is the top right, or the top left in a right-to-left page); `left`/`right` don't */
     position?: BadgePosition
     /** How much the badge overlaps the content */
     overlap?: BadgeOverlap
@@ -27,7 +29,7 @@ const props = withDefaults(
   {
     color: 'error',
     max: 99,
-    position: 'top-right',
+    position: 'top-end',
     overlap: 'edge',
   },
 )
@@ -54,7 +56,14 @@ const positionStyle = computed(() => {
   }
   const o = offsets[props.overlap]
 
+  // The logical corners move by the reading direction's sign (--m3-dir, -1 right to left)
+  const out = 'calc(50% * var(--m3-dir, 1))'
+  const back = 'calc(-50% * var(--m3-dir, 1))'
   const map: Record<BadgePosition, Record<string, string>> = {
+    'top-end':      { top: o, insetInlineEnd: o, translate: `${out} -50%` },
+    'top-start':    { top: o, insetInlineStart: o, translate: `${back} -50%` },
+    'bottom-end':   { bottom: o, insetInlineEnd: o, translate: `${out} 50%` },
+    'bottom-start': { bottom: o, insetInlineStart: o, translate: `${back} 50%` },
     'top-right':    { top: o, right: o, translate: '50% -50%' },
     'top-left':     { top: o, left: o, translate: '-50% -50%' },
     'bottom-right': { bottom: o, right: o, translate: '50% 50%' },

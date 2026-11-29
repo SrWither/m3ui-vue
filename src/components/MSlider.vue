@@ -11,6 +11,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { isRtl } from '../composables/_rtl'
 import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
@@ -285,7 +286,9 @@ function ratioFromEvent(e: PointerEvent) {
   if (!trackEl.value) return 0
   const rect = trackEl.value.getBoundingClientRect()
   if (isVertical.value) return 1 - Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
-  return Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+  // Right to left, the horizontal track is drawn mirrored (m3-rtl:-scale-x-100), so its minimum is at the right
+  const x = isRtl(trackEl.value) ? rect.right - e.clientX : e.clientX - rect.left
+  return Math.max(0, Math.min(1, x / rect.width))
 }
 
 function valueFromEvent(e: PointerEvent) {
@@ -359,9 +362,16 @@ function onPointerUp() {
 
 const KEY_DELTA: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }
 
+/** Step for a key: left and right swap on a mirrored (right-to-left) horizontal track, as in Compose's Slider */
+function keyDelta(e: KeyboardEvent): number | undefined {
+  const d = KEY_DELTA[e.key]
+  if (d === undefined) return undefined
+  return (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !isVertical.value && isRtl(trackEl.value) ? -d : d
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (isDisabled.value) return
-  const delta = KEY_DELTA[e.key]
+  const delta = keyDelta(e)
   if (delta !== undefined) {
     e.preventDefault()
     emit('update:modelValue', clamp((props.modelValue as number) + delta * props.step))
@@ -375,7 +385,7 @@ function onThumbKeyDown(idx: 0 | 1, e: KeyboardEvent) {
   if (isDisabled.value) return
   const { lo, hi } = val.value
   const cur = idx === 0 ? lo : hi
-  const delta = KEY_DELTA[e.key]
+  const delta = keyDelta(e)
   let next: number | undefined
   if (delta !== undefined) next = clamp(cur + delta * props.step)
   else if (e.key === 'Home') next = idx === 0 ? props.min : lo
@@ -621,7 +631,7 @@ defineExpose({
         :aria-describedby="errorMessage ? messageId : undefined"
         :aria-orientation="isRange ? undefined : orientation"
         class="group relative touch-none cursor-pointer outline-none"
-        :class="isDisabled && 'cursor-not-allowed'"
+        :class="[isDisabled && 'cursor-not-allowed', !isVertical && 'm3-rtl:-scale-x-100']"
         :style="isVertical
           ? { width: `${s.hitArea}px`, minHeight: '160px', height: '100%' }
           : { height: `${s.hitArea}px`, width: '100%' }
@@ -816,7 +826,7 @@ defineExpose({
             class="pointer-events-none absolute z-10 flex h-7 min-w-7 items-center justify-center rounded-full bg-inverse-surface px-2 text-label-small tabular-nums text-inverse-on-surface"
             :style="tooltipPos(tooltipPct)"
           >
-            {{ tooltipValue }}
+            <span class="inline-block" :class="!isVertical && 'm3-rtl:-scale-x-100'">{{ tooltipValue }}</span>
           </div>
         </Transition>
       </div>

@@ -91,7 +91,7 @@ const weightClasses: Record<string, string> = {
 const alignClasses: Record<string, string> = {
   left: '',
   center: 'text-center',
-  right: 'text-right',
+  right: 'text-end',
 }
 
 const lineClasses: Record<number, string> = {

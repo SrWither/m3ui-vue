@@ -240,7 +240,7 @@ const ROLE_BG = {
             </slot>
             <span v-if="!n.read" class="mt-2 size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             <!-- Floating over the row on hover / focus, so they take no room from the text -->
-            <span class="absolute right-2 top-1/2 flex -translate-y-1/2 rounded-full bg-surface-container-high opacity-0 shadow-elevation-1 transition-opacity focus-within:opacity-100 group-hover:opacity-100 max-md:hidden">
+            <span class="absolute end-2 top-1/2 flex -translate-y-1/2 rounded-full bg-surface-container-high opacity-0 shadow-elevation-1 transition-opacity focus-within:opacity-100 group-hover:opacity-100 max-md:hidden">
               <MIconButton :icon="n.read ? 'mark_email_unread' : 'mark_email_read'" :label="n.read ? t.notifMarkUnread : t.notifMarkRead" size="sm" @click.stop="update(n.id, { read: !n.read })" />
               <MIconButton v-if="dismissible" icon="close" :label="t.notifDismiss" size="sm" @click.stop="dismiss(n)" />
             </span>

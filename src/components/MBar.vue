@@ -90,7 +90,7 @@ function onDblclick() {
 
     <div
       v-if="icon || $slots.icon"
-      class="flex h-full shrink-0 items-center pl-3"
+      class="flex h-full shrink-0 items-center ps-3"
       style="-webkit-app-region: no-drag"
     >
       <slot name="icon">

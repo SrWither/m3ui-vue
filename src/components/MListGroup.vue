@@ -38,7 +38,7 @@ const titleId = `m3-list-group-${useId()}`
       v-if="title || $slots.title"
       :id="titleId"
       class="px-4 pb-2 text-label-medium font-medium text-on-surface-variant"
-      :class="[segmented ? 'pt-2' : 'pt-4', inset && 'pl-16']"
+      :class="[segmented ? 'pt-2' : 'pt-4', inset && 'ps-16']"
     >
       <slot name="title">{{ title }}</slot>
     </div>

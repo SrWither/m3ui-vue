@@ -134,7 +134,7 @@ useSpring(
       v-if="!use24h"
       role="radiogroup"
       :aria-label="locale.timePeriodToggle"
-      class="ml-2 flex h-[120px] w-14 flex-col gap-2"
+      class="ms-2 flex h-[120px] w-14 flex-col gap-2"
     >
       <button
         v-for="(text, i) in periods"

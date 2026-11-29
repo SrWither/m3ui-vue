@@ -1,6 +1,7 @@
 import { computed, nextTick, onUnmounted, ref } from 'vue'
 import { motionSprings } from './motion'
 import { playSamples, prefersReducedMotion, sampleSpring } from './_springAnimation'
+import { isRtl } from './_rtl'
 
 /*
  * Internal (not exported from index.ts): the `submenuMode="push"` navigation shared by MMenu and MContextMenu.
@@ -13,6 +14,7 @@ import { playSamples, prefersReducedMotion, sampleSpring } from './_springAnimat
  *   after the swap, with no scrollbar while the levels cross.
  * - swipe right to go back on touch: the level follows the finger and, released past a third of the panel
  *   (or flung), leaves from where it is; otherwise it springs back.
+ * Right to left, everything is mirrored: levels push in from the left and swipe back to the left.
  */
 
 export type MenuNavEntry = { icon?: string, header?: () => any, content?: () => any }
@@ -34,9 +36,11 @@ export function useMenuNav(focusFirst: () => void) {
   // Where a swiped level was released, so its leave starts there instead of jumping back to 0
   let leaveFromX = 0
   let leaveFromOpacity = 1
+  // 1, or -1 in a right-to-left menu: multiplies every horizontal offset
+  const sign = () => (isRtl(navBox.value) ? -1 : 1)
 
   function navSlideEnter(el: Element, done: () => void) {
-    const dir = navDirection.value === 'forward' ? 1 : -1
+    const dir = (navDirection.value === 'forward' ? 1 : -1) * sign()
     const anim = (el as HTMLElement).animate(
       [
         { transform: `translateX(${dir * SHARED_AXIS_OFFSET}px)`, opacity: 0 },
@@ -48,7 +52,7 @@ export function useMenuNav(focusFirst: () => void) {
   }
 
   function navSlideLeave(el: Element, done: () => void) {
-    const dir = navDirection.value === 'forward' ? -1 : 1
+    const dir = (navDirection.value === 'forward' ? -1 : 1) * sign()
     const htmlEl = el as HTMLElement
     htmlEl.style.position = 'absolute'
     htmlEl.style.insetInline = '0'
@@ -103,7 +107,8 @@ export function useMenuNav(focusFirst: () => void) {
 
   // Swipe back. The wrapper has `touch-action: pan-y` while a level is pushed, so a sideways drag reaches us
   // as pointer events while vertical ones still scroll the list
-  let swipe: { id: number, x: number, y: number, level: HTMLElement, width: number, active: boolean, lastX: number, lastT: number, vel: number } | null = null
+  // Positions are along the reading direction (clientX times `sign`), so a swipe back is always a positive dx
+  let swipe: { id: number, x: number, y: number, level: HTMLElement, width: number, active: boolean, lastX: number, lastT: number, vel: number, sign: number } | null = null
 
   function levelEl() {
     // The level on screen (a level still leaving has another depth)
@@ -114,7 +119,8 @@ export function useMenuNav(focusFirst: () => void) {
     if (e.pointerType !== 'touch' || !navStack.value.length || swipe) return
     const level = levelEl()
     if (!level) return
-    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, level, width: navBox.value!.clientWidth, active: false, lastX: e.clientX, lastT: e.timeStamp, vel: 0 }
+    const sg = sign()
+    swipe = { id: e.pointerId, x: e.clientX * sg, y: e.clientY, level, width: navBox.value!.clientWidth, active: false, lastX: e.clientX * sg, lastT: e.timeStamp, vel: 0, sign: sg }
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
     window.addEventListener('pointercancel', onCancel)
@@ -122,27 +128,28 @@ export function useMenuNav(focusFirst: () => void) {
 
   function writeDrag(dx: number) {
     if (!swipe) return
-    swipe.level.style.transform = `translateX(${dx}px)`
+    swipe.level.style.transform = `translateX(${dx * swipe.sign}px)`
     swipe.level.style.opacity = String(1 - 0.5 * Math.min(1, dx / swipe.width))
   }
 
   function onMove(e: PointerEvent) {
     if (!swipe || e.pointerId !== swipe.id) return
-    const dx = e.clientX - swipe.x
+    const x = e.clientX * swipe.sign
+    const dx = x - swipe.x
     const dy = e.clientY - swipe.y
     if (!swipe.active) {
       if (Math.hypot(dx, dy) < SWIPE_SLOP) return
-      // Vertical (a scroll) or leftwards: not ours
+      // Vertical (a scroll) or against the reading direction: not ours
       if (Math.abs(dy) > Math.abs(dx) || dx < 0) return stopListening()
       swipe.active = true
-      swipe.x = e.clientX
+      swipe.x = x
       swipe.level.getAnimations().forEach((a) => a.finish())
     }
     const dt = e.timeStamp - swipe.lastT
-    if (dt > 0) swipe.vel = 0.8 * ((e.clientX - swipe.lastX) / dt) + 0.2 * swipe.vel
-    swipe.lastX = e.clientX
+    if (dt > 0) swipe.vel = 0.8 * ((x - swipe.lastX) / dt) + 0.2 * swipe.vel
+    swipe.lastX = x
     swipe.lastT = e.timeStamp
-    writeDrag(Math.max(0, e.clientX - swipe.x))
+    writeDrag(Math.max(0, x - swipe.x))
   }
 
   function onUp(e: PointerEvent) {
@@ -155,29 +162,29 @@ export function useMenuNav(focusFirst: () => void) {
     window.addEventListener('click', swallowClick, { capture: true, once: true })
     clearTimeout(swallowTimer)
     swallowTimer = setTimeout(stopSwallowing, 400)
-    const dx = Math.max(0, e.clientX - s.x)
+    const dx = Math.max(0, e.clientX * s.sign - s.x)
     if (dx > s.width * SWIPE_DISTANCE || s.vel > SWIPE_VELOCITY) {
-      leaveFromX = dx
+      leaveFromX = dx * s.sign
       leaveFromOpacity = Number(s.level.style.opacity || 1)
       popNav()
     }
-    else settleBack(s.level, dx)
+    else settleBack(s.level, dx, s.sign)
   }
 
   function onCancel(e: PointerEvent) {
     if (!swipe || e.pointerId !== swipe.id) return
     const s = swipe
     stopListening()
-    if (s.active) settleBack(s.level, Math.max(0, s.lastX - s.x))
+    if (s.active) settleBack(s.level, Math.max(0, s.lastX - s.x), s.sign)
   }
 
-  function settleBack(level: HTMLElement, dx: number) {
+  function settleBack(level: HTMLElement, dx: number, sg: number) {
     level.style.transform = ''
     level.style.opacity = ''
     if (prefersReducedMotion() || dx < 1) return
     const width = navBox.value?.clientWidth || 1
     playSamples(level, sampleSpring(dx, 0, 0, motionSprings.standard.defaultSpatial, 0.5), (x) => ({
-      transform: `translateX(${x}px)`,
+      transform: `translateX(${x * sg}px)`,
       opacity: String(1 - 0.5 * Math.min(1, x / width)),
     }))
   }

@@ -22,14 +22,14 @@ describe('MChip', () => {
     const w = chip({ type: 'assist', icon: 'event' })
     expect(w.classes()).toEqual(expect.arrayContaining(['border', 'border-outline-variant', 'text-on-surface', 'rounded-sm']))
     expect(w.find('.material-symbols-outlined').classes()).toContain('text-primary')
-    expect(w.find('button').classes()).toContain('pl-2')
+    expect(w.find('button').classes()).toContain('ps-2')
   })
 
   it('draws an elevated suggestion chip without an outline', () => {
     const w = chip({ type: 'suggestion', elevated: true })
     expect(w.classes()).toEqual(expect.arrayContaining(['bg-surface-container-low', 'shadow-elevation-1', 'text-on-surface-variant']))
     expect(w.classes()).not.toContain('border')
-    expect(w.find('button').classes()).toEqual(expect.arrayContaining(['pl-4', 'pr-4']))
+    expect(w.find('button').classes()).toEqual(expect.arrayContaining(['ps-4', 'pe-4']))
   })
 
   it('toggles a filter chip with v-model:selected, filling it and morphing to a pill', async () => {
@@ -48,7 +48,7 @@ describe('MChip', () => {
     const buttons = w.findAll('button')
     expect(buttons).toHaveLength(2)
     expect(buttons[0]!.find('img').exists()).toBe(true)
-    expect(buttons[0]!.classes()).toEqual(expect.arrayContaining(['pl-1', 'pr-2']))
+    expect(buttons[0]!.classes()).toEqual(expect.arrayContaining(['ps-1', 'pe-2']))
     await buttons[1]!.trigger('click')
     expect(w.emitted('remove')).toHaveLength(1)
     expect(w.emitted('click')).toBeUndefined()

@@ -6,6 +6,7 @@
  * filled, the current one outlined, the ones min/max leave no day in disabled (OnSurfaceVariant at 38%).
  */
 import { computed, nextTick, ref, watch } from 'vue'
+import { logicalKey } from '../composables/_rtl'
 
 const props = defineProps<{
   open: boolean
@@ -45,9 +46,10 @@ function onKey(e: KeyboardEvent) {
   const i = buttons.indexOf(document.activeElement as HTMLElement)
   if (i < 0) return
   const step: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3, Home: -i, End: buttons.length - 1 - i }
-  if (!(e.key in step)) return
+  const key = logicalKey(e, e.currentTarget as Element)
+  if (!(key in step)) return
   e.preventDefault()
-  buttons[Math.min(buttons.length - 1, Math.max(0, i + step[e.key]!))]?.focus()
+  buttons[Math.min(buttons.length - 1, Math.max(0, i + step[key]!))]?.focus()
 }
 </script>
 

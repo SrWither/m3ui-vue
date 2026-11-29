@@ -186,7 +186,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         aria-haspopup="dialog"
         :aria-expanded="open"
         :disabled="isDisabled"
-        class="flex h-14 w-full items-center gap-3 rounded-xs border bg-transparent px-4 text-left text-body-large outline-none transition-[border-color,border-width] duration-150"
+        class="flex h-14 w-full items-center gap-3 rounded-xs border bg-transparent px-4 text-start text-body-large outline-none transition-[border-color,border-width] duration-150"
         :class="[
           isDisabled ? 'cursor-not-allowed border-on-surface/12' : 'cursor-pointer',
           !isDisabled && (open

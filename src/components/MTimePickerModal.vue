@@ -336,7 +336,7 @@ function onDialog(open: boolean) {
           <!-- AM / PM toggle -->
           <div
             v-if="!use24h"
-            class="ml-2 flex h-20 flex-col overflow-hidden rounded-sm border border-outline"
+            class="ms-2 flex h-20 flex-col overflow-hidden rounded-sm border border-outline"
           >
             <button
               type="button"
@@ -454,7 +454,7 @@ function onDialog(open: boolean) {
         <!-- AM / PM toggle -->
         <div
           v-if="!use24h"
-          class="ml-2 flex h-20 flex-col overflow-hidden rounded-sm border border-outline"
+          class="ms-2 flex h-20 flex-col overflow-hidden rounded-sm border border-outline"
         >
           <button
             type="button"

@@ -77,7 +77,7 @@ export default defineComponent({
       :to="item.to && !item.disabled ? item.to : undefined"
       :type="item.to ? undefined : 'button'"
       :title="collapsed ? item.label : undefined"
-      class="relative flex w-full shrink-0 items-center gap-2.5 overflow-hidden whitespace-nowrap text-left transition-colors focus-visible:outline-none"
+      class="relative flex w-full shrink-0 items-center gap-2.5 overflow-hidden whitespace-nowrap text-start transition-colors focus-visible:outline-none"
       :class="[
         rail ? '' : ['rounded-full', item.py ?? 'py-1.5'],
         item.disabled
@@ -93,7 +93,7 @@ export default defineComponent({
       <span
         v-if="rail"
         aria-hidden="true"
-        class="pointer-events-none absolute left-0 top-1 h-8 w-14 rounded-full transition-colors"
+        class="pointer-events-none absolute start-0 top-1 h-8 w-14 rounded-full transition-colors"
         :class="item.value === selected && !item.disabled ? 'bg-secondary-container' : 'group-hover:bg-on-surface/8'"
       />
       <MIcon v-if="item.icon" :name="item.icon" :size="iSize(item)" class="relative shrink-0" />
@@ -106,7 +106,7 @@ export default defineComponent({
       />
       <span
         v-if="collapsedLabels"
-        class="nd-rail-label pointer-events-none absolute left-0 top-10 w-14 truncate text-center text-label-medium font-medium"
+        class="nd-rail-label pointer-events-none absolute start-0 top-10 w-14 truncate text-center text-label-medium font-medium"
         :class="item.value === selected ? 'text-secondary' : 'text-on-surface-variant'"
       >{{ item.label }}</span>
     </component>

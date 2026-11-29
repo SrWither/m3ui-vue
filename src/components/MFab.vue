@@ -117,10 +117,10 @@ const colorMap: Record<string, string> = {
 // IconLabelSpace is marked incorrect there).
 const EXTENDED = {
   // lead: the box's start padding (its pl-/px- class)
-  regular: { px: 56, icon: 24, lead: 16, gap: 'pl-3', box: 'h-14 min-w-20 rounded-2xl pl-4 pr-5', text: 'text-label-large font-medium' },
-  small: { px: 56, icon: 24, lead: 16, gap: 'pl-2', box: 'h-14 min-w-14 rounded-2xl px-4', text: 'text-title-medium font-medium' },
-  medium: { px: 80, icon: 28, lead: 26, gap: 'pl-3', box: 'h-20 min-w-20 rounded-lg-increased px-[26px]', text: 'text-title-large' },
-  large: { px: 96, icon: 32, lead: 28, gap: 'pl-4', box: 'h-24 min-w-24 rounded-xl px-7', text: 'text-headline-small' },
+  regular: { px: 56, icon: 24, lead: 16, gap: 'ps-3', box: 'h-14 min-w-20 rounded-2xl ps-4 pe-5', text: 'text-label-large font-medium' },
+  small: { px: 56, icon: 24, lead: 16, gap: 'ps-2', box: 'h-14 min-w-14 rounded-2xl px-4', text: 'text-title-medium font-medium' },
+  medium: { px: 80, icon: 28, lead: 26, gap: 'ps-3', box: 'h-20 min-w-20 rounded-lg-increased px-[26px]', text: 'text-title-large' },
+  large: { px: 96, icon: 32, lead: 28, gap: 'ps-4', box: 'h-24 min-w-24 rounded-xl px-7', text: 'text-headline-small' },
 } as const
 // In a toolbar the FAB is always the square one: its label only names it
 const extended = computed(() => (props.label && !inToolbar ? EXTENDED[props.size] : null))
@@ -171,7 +171,7 @@ const initialButtonStyle = startCollapsed
   ? {
       width: `${extended.value!.px}px`,
       minWidth: '0',
-      ...(collapsedLead(extended.value!) !== extended.value!.lead && { paddingLeft: `${collapsedLead(extended.value!)}px` }),
+      ...(collapsedLead(extended.value!) !== extended.value!.lead && { paddingInlineStart: `${collapsedLead(extended.value!)}px` }),
     }
   : undefined
 const initialLabelStyle = startCollapsed ? { display: 'none', opacity: '0' } : undefined

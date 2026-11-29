@@ -15,7 +15,7 @@ import { useFieldBg } from '../composables/useFieldBg'
 import { useLocale } from '../composables/useLocale'
 import { useFollowAnchor } from '../composables/_useFollowAnchor'
 import { useScrollLock } from '../composables/_useScrollLock'
-import { FIELD_PADDING_RIGHT, FIELD_VALUE, fieldLabelClasses, vOverflowTitle, type FieldRightInset } from '../composables/_fieldLayout'
+import { FIELD_PADDING_END, FIELD_VALUE, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
 
 const locale = useLocale()
 
@@ -253,15 +253,15 @@ onUnmounted(() => {
 })
 
 // Chips wrap before the trailing controls; the label stops there too
-const rightInset = computed<FieldRightInset>(() => (props.clearable ? 'right-16' : 'right-10'))
+const rightInset = computed<FieldEndInset>(() => (props.clearable ? 'end-16' : 'end-10'))
 
 const triggerClasses = computed(() => {
   const base = [
     'flex min-h-[56px] w-full min-w-0 items-center gap-1.5 flex-wrap outline-none',
     'transition-[border-color,border-width] duration-150',
     isDisabled.value ? 'cursor-not-allowed' : 'cursor-pointer',
-    props.leadingIcon ? 'pl-12' : 'pl-4',
-    FIELD_PADDING_RIGHT[rightInset.value],
+    props.leadingIcon ? 'ps-12' : 'ps-4',
+    FIELD_PADDING_END[rightInset.value],
   ]
 
   if (props.variant === 'outlined') {
@@ -328,7 +328,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
     >
       <div
         v-if="leadingIcon"
-        class="pointer-events-none absolute left-3.5"
+        class="pointer-events-none absolute start-3.5"
         :class="[
           variant === 'filled' ? 'top-4.5' : 'top-4',
           isDisabled ? 'text-on-surface/38' : 'text-on-surface-variant',
@@ -403,13 +403,13 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         :aria-label="locale.clear"
         v-if="clearable && hasValue && !disabled"
         type="button"
-        class="absolute right-9 top-4 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
+        class="absolute end-9 top-4 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8 hover:text-on-surface"
         @click.stop="emit('update:modelValue', []); close()"
       >
         <MIcon name="close" :size="18" />
       </button>
 
-      <div class="pointer-events-none absolute right-2 top-4">
+      <div class="pointer-events-none absolute end-2 top-4">
         <MIcon
           name="arrow_drop_down"
           :size="24"

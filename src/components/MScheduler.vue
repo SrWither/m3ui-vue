@@ -293,7 +293,7 @@ const eventColors: Record<string, string> = {
         <MIconButton icon="chevron_right" :label="nextLabel ?? locale.next" :size="36" @click="navigate(1)" />
         <button
           type="button"
-          class="ml-2 cursor-pointer rounded-full border border-outline px-3 py-1 text-label-medium text-on-surface transition-colors hover:bg-on-surface/8"
+          class="ms-2 cursor-pointer rounded-full border border-outline px-3 py-1 text-label-medium text-on-surface transition-colors hover:bg-on-surface/8"
           @click="setDate(new Date())"
         >
           {{ todayLabel ?? locale.today }}
@@ -320,12 +320,12 @@ const eventColors: Record<string, string> = {
       <div class="min-w-fit">
         <!-- Day headers -->
         <div class="sticky top-0 z-20 grid border-b border-outline-variant bg-surface-container" :style="gridStyle">
-          <div class="border-r border-outline-variant" />
+          <div class="border-e border-outline-variant" />
           <button
             v-for="day in visibleDays"
             :key="fmt(day)"
             type="button"
-            class="border-r border-outline-variant px-2 py-2 text-center last:border-r-0"
+            class="border-e border-outline-variant px-2 py-2 text-center last:border-e-0"
             :class="[fmt(day) === todayKey ? 'bg-primary-container/30' : '', currentView === 'week' ? 'cursor-pointer hover:bg-on-surface/8' : 'cursor-default']"
             :tabindex="currentView === 'week' ? 0 : -1"
             @click="openDay(day)"
@@ -342,7 +342,7 @@ const eventColors: Record<string, string> = {
 
         <!-- All-day row: all-day events and events spanning several days -->
         <div v-if="laneCount" class="grid border-b border-outline-variant" :style="gridStyle" data-scheduler-all-day>
-          <div class="flex items-start justify-end border-r border-outline-variant px-2 py-1.5 text-right text-label-small text-on-surface-variant">
+          <div class="flex items-start justify-end border-e border-outline-variant px-2 py-1.5 text-end text-label-small text-on-surface-variant">
             {{ allDayLabel ?? locale.allDay }}
           </div>
           <div
@@ -353,17 +353,17 @@ const eventColors: Record<string, string> = {
               v-for="bar in bars"
               :key="bar.event.id"
               type="button"
-              class="mx-0.5 flex min-w-0 cursor-pointer items-center overflow-hidden border-l-[3px] px-2 text-left text-label-small font-medium transition-opacity hover:opacity-90"
-              :class="[eventColors[bar.event.color ?? 'primary'], bar.clippedStart ? 'rounded-r border-l-0' : 'rounded', bar.clippedEnd ? 'rounded-r-none' : '']"
+              class="mx-0.5 flex min-w-0 cursor-pointer items-center overflow-hidden border-s-[3px] px-2 text-start text-label-small font-medium transition-opacity hover:opacity-90"
+              :class="[eventColors[bar.event.color ?? 'primary'], bar.clippedStart ? 'rounded-e border-s-0' : 'rounded', bar.clippedEnd ? 'rounded-e-none' : '']"
               :style="{ gridColumn: `${bar.from + 1} / ${bar.to + 2}`, gridRow: bar.lane + 1 }"
               :aria-label="bar.event.title"
               data-scheduler-bar
               @click="emit('eventClick', bar.event)"
             >
               <slot name="event" :event="bar.event" :all-day="true">
-                <span v-if="bar.clippedStart" aria-hidden="true" class="mr-1">‹</span>
+                <span v-if="bar.clippedStart" aria-hidden="true" class="me-1">‹</span>
                 <span class="truncate">{{ bar.event.title }}</span>
-                <span v-if="bar.clippedEnd" aria-hidden="true" class="ml-auto pl-1">›</span>
+                <span v-if="bar.clippedEnd" aria-hidden="true" class="ms-auto ps-1">›</span>
               </slot>
             </button>
           </div>
@@ -371,8 +371,8 @@ const eventColors: Record<string, string> = {
 
         <!-- Time grid -->
         <div class="grid" :style="gridStyle">
-          <div class="border-r border-outline-variant">
-            <div v-for="hour in hours" :key="hour" class="relative pr-2 text-right" :style="{ height: `${hourHeight}px` }">
+          <div class="border-e border-outline-variant">
+            <div v-for="hour in hours" :key="hour" class="relative pe-2 text-end" :style="{ height: `${hourHeight}px` }">
               <span v-if="hour !== startHour" class="relative -top-2 text-label-small text-on-surface-variant">{{ String(hour).padStart(2, '0') }}:00</span>
             </div>
           </div>
@@ -380,7 +380,7 @@ const eventColors: Record<string, string> = {
           <div
             v-for="day in visibleDays"
             :key="fmt(day)"
-            class="relative cursor-pointer border-r border-outline-variant/50 last:border-r-0"
+            class="relative cursor-pointer border-e border-outline-variant/50 last:border-e-0"
             :class="fmt(day) === todayKey ? 'bg-primary-container/5' : ''"
             :data-scheduler-day="fmt(day)"
             @click="onColumnClick($event, day)"
@@ -391,12 +391,12 @@ const eventColors: Record<string, string> = {
               v-for="b in blocksFor(day)"
               :key="b.event.id"
               type="button"
-              class="absolute z-5 cursor-pointer overflow-hidden rounded border-l-[3px] px-2 py-1 text-left transition-opacity hover:opacity-90"
+              class="absolute z-5 cursor-pointer overflow-hidden rounded border-s-[3px] px-2 py-1 text-start transition-opacity hover:opacity-90"
               :class="eventColors[b.event.color ?? 'primary']"
               :style="{
                 top: `${b.top + 1}px`,
                 height: `${b.height - 2}px`,
-                left: `calc(${(b.column / b.columns) * 100}% + 2px)`,
+                insetInlineStart: `calc(${(b.column / b.columns) * 100}% + 2px)`,
                 width: `calc(${100 / b.columns}% - 4px)`,
               }"
               :aria-label="`${b.event.title}, ${timeLabel(b.event)}`"
@@ -415,7 +415,7 @@ const eventColors: Record<string, string> = {
               :style="{ top: `${nowTop}px` }"
               data-scheduler-now
             >
-              <span class="absolute -top-1 -left-1 h-2.5 w-2.5 rounded-full bg-error" />
+              <span class="absolute -top-1 -start-1 h-2.5 w-2.5 rounded-full bg-error" />
             </div>
           </div>
         </div>

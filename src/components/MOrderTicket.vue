@@ -162,7 +162,7 @@ function mod(m: OrderModifier) {
       <li v-for="item in items" :key="item.id">
         <button
           type="button"
-          class="m3-order-line flex w-full items-start gap-3 px-4 py-2 text-left transition-opacity duration-150"
+          class="m3-order-line flex w-full items-start gap-3 px-4 py-2 text-start transition-opacity duration-150"
           :class="[doneSet.has(item.id) ? 'is-done opacity-50' : '', readonly ? 'cursor-default' : 'cursor-pointer']"
           :aria-pressed="doneSet.has(item.id)"
           :disabled="readonly"

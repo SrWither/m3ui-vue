@@ -104,7 +104,7 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
     <!-- Search -->
     <div v-if="filterable" class="px-3 pb-2">
       <div
-        class="flex h-10 items-center gap-2 rounded-full bg-surface-container-high pr-1 pl-3 focus-within:ring-2 focus-within:ring-secondary"
+        class="flex h-10 items-center gap-2 rounded-full bg-surface-container-high pe-1 ps-3 focus-within:ring-2 focus-within:ring-secondary"
       >
         <MIcon name="search" :size="20" class="shrink-0 text-on-surface-variant" />
         <input
@@ -242,6 +242,13 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
 .m3-tl-end-enter-from {
   opacity: 0;
   transform: translateX(16px);
+}
+/* Right to left the panes swap sides, so items arrive from the other way */
+:global([dir='rtl']) .m3-tl-start-enter-from {
+  transform: translateX(16px);
+}
+:global([dir='rtl']) .m3-tl-end-enter-from {
+  transform: translateX(-16px);
 }
 .m3-tl-start-leave-to,
 .m3-tl-end-leave-to {

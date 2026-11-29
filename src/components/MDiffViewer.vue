@@ -145,7 +145,7 @@ const modeOptions = computed(() => [
 </script>
 
 <template>
-  <div ref="root" class="m3-diff overflow-hidden rounded-md border border-outline-variant bg-surface text-on-surface">
+  <div ref="root" dir="ltr" class="m3-diff overflow-hidden rounded-md border border-outline-variant bg-surface text-on-surface">
     <!-- Header: names, counts, the toggle -->
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-outline-variant bg-surface-container-low px-4 py-2">
       <div class="flex min-w-0 flex-1 items-center gap-2 text-label-large">

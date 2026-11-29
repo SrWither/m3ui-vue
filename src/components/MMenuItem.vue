@@ -17,6 +17,7 @@
  */
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { isRtl } from '../composables/_rtl'
 import { FAST_EFFECTS, FAST_SPATIAL, useSpring } from '../composables/_useSpring'
 import { POPUP_MARGIN, fitPopup } from '../composables/_popupPosition'
 
@@ -126,7 +127,7 @@ const iconSlotEl = ref<HTMLElement>()
 const showSub = ref(false)
 const subStyle = ref<Record<string, string>>({})
 
-// To the item's right, else its left, else clamped on screen (see _popupPosition.ts); placeSub() settles it once
+// To the item's right, else its left (the other way round in RTL), else clamped on screen (see _popupPosition.ts); placeSub() settles it once
 // the submenu is in the DOM and its size is known, before it paints
 function positionSub() {
   if (!itemEl.value) return
@@ -148,7 +149,8 @@ function placeSub(el: Element) {
   sub.style.left = '0px'
   const w = sub.offsetWidth
   const h = sub.offsetHeight
-  const left = fitPopup([rect.right, rect.left - w], w, window.innerWidth)
+  // Right to left, a submenu opens toward the left first
+  const left = fitPopup(isRtl(itemEl.value) ? [rect.left - w, rect.right] : [rect.right, rect.left - w], w, window.innerWidth)
   const top = fitPopup([rect.top, rect.bottom - h], h, window.innerHeight)
   subStyle.value = { ...subStyle.value, left: `${left}px`, top: `${top}px` }
   sub.style.left = `${left}px`
@@ -222,7 +224,7 @@ function onSubPointerLeave(e: PointerEvent) {
       :type="to ? undefined : 'button'"
       :role="selectable ? (checkable ? 'menuitemcheckbox' : 'menuitemradio') : undefined"
       :aria-checked="selectable ? on : undefined"
-      class="flex items-center gap-3 py-2.5 text-left text-body-large transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+      class="flex items-center gap-3 py-2.5 text-start text-body-large transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
       :class="selectable
         ? [
           'relative mx-1 w-[calc(100%-0.5rem)] px-3 duration-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity',
@@ -240,8 +242,8 @@ function onSubPointerLeave(e: PointerEvent) {
       :aria-expanded="hasChildren ? showSub : undefined"
       @click="handleClick"
     >
-      <!-- -mr-3 cancels the flex gap, so the label sits flush while the slot is closed -->
-      <span v-if="slidingIcon" ref="iconSlotEl" class="-mr-3 flex shrink-0 overflow-hidden" style="width: 0; opacity: 0">
+      <!-- -me-3 cancels the flex gap, so the label sits flush while the slot is closed -->
+      <span v-if="slidingIcon" ref="iconSlotEl" class="-me-3 flex shrink-0 overflow-hidden" style="width: 0; opacity: 0">
         <MIcon :name="onIcon!" :size="20" class="shrink-0" />
       </span>
       <span
@@ -260,7 +262,7 @@ function onSubPointerLeave(e: PointerEvent) {
         :class="selectable ? (on ? '' : 'text-on-surface-variant') : danger ? 'text-error' : 'text-on-surface-variant'"
       />
       <span class="flex-1"><slot /></span>
-      <span v-if="shortcut && !hasChildren" class="ml-4 shrink-0 text-label-small text-on-surface-variant opacity-60">{{ shortcut }}</span>
+      <span v-if="shortcut && !hasChildren" class="ms-4 shrink-0 text-label-small text-on-surface-variant opacity-60">{{ shortcut }}</span>
       <MIcon v-if="hasChildren" name="chevron_right" :size="18" class="shrink-0 text-on-surface-variant" />
     </component>
 

@@ -171,7 +171,7 @@ watch(() => [props.scrollBehavior, props.scrollTarget], attach)
             <slot />
           </div>
           <!-- FAB 12dp from the top and 16dp from the end edge -->
-          <div v-if="$slots.fab" class="flex h-full shrink-0 items-start pt-2 pr-3">
+          <div v-if="$slots.fab" class="flex h-full shrink-0 items-start pt-2 pe-3">
             <slot name="fab" />
           </div>
         </template>

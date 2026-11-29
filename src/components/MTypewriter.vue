@@ -174,7 +174,7 @@ const typed = computed(() => shown.value.join(''))
   display: inline-block;
   min-width: 2px;
   height: 1em;
-  margin-left: 0.06em;
+  margin-inline-start: 0.06em;
   vertical-align: -0.12em;
   animation: m3-typewriter-blink 1.06s steps(1) infinite;
 }

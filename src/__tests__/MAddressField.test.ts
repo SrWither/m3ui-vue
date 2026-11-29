@@ -114,7 +114,7 @@ describe('MAddressField', () => {
 
   it('keeps room for its clear button from the start, so long text never runs under it', async () => {
     const { input } = await mountField()
-    expect(input.classes()).toContain('pr-12')
+    expect(input.classes()).toContain('pe-12')
   })
 
   it('clears from its button', async () => {

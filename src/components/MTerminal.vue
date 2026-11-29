@@ -155,7 +155,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-lg border border-outline-variant">
+  <div dir="ltr" class="overflow-hidden rounded-lg border border-outline-variant">
     <!-- Title bar -->
     <div class="flex items-center gap-2 border-b border-outline-variant bg-surface-container px-4 py-2">
       <MIcon name="terminal" :size="18" class="text-on-surface-variant" />

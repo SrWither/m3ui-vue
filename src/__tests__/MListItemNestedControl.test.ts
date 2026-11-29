@@ -81,8 +81,8 @@ describe('MListItem with a control inside', () => {
       slots: { children: () => h('p', 'child') },
     })
     await nextTick()
-    expect((wrapper.find('.mli-expand-body').element as HTMLElement).style.paddingLeft).toBe('12px')
+    expect((wrapper.find('.mli-expand-body').element as HTMLElement).style.paddingInlineStart).toBe('12px')
     await wrapper.setProps({ indent: '0.5rem' })
-    expect((wrapper.find('.mli-expand-body').element as HTMLElement).style.paddingLeft).toBe('0.5rem')
+    expect((wrapper.find('.mli-expand-body').element as HTMLElement).style.paddingInlineStart).toBe('0.5rem')
   })
 })

@@ -240,7 +240,7 @@ const clipStart = startCollapsed ? { [props.orientation === 'vertical' ? 'height
   >
     <!-- FAB start -->
     <div v-if="hasFab && fabPosition === 'start'" class="relative size-14 shrink-0">
-      <div ref="fabBox" class="absolute" :class="isVertical ? 'top-0 left-1/2 -translate-x-1/2' : 'left-0 top-1/2 -translate-y-1/2'" :style="fabStart">
+      <div ref="fabBox" class="absolute" :class="isVertical ? 'top-0 left-1/2 -translate-x-1/2' : 'start-0 top-1/2 -translate-y-1/2'" :style="fabStart">
         <MToolbarFab :color="fabColor"><slot name="fab" /></MToolbarFab>
       </div>
     </div>
@@ -284,7 +284,7 @@ const clipStart = startCollapsed ? { [props.orientation === 'vertical' ? 'height
         floating ? 'rounded-full' : '',
         floating && hasFab ? 'shadow-elevation-1' : '',
         variant === 'docked' ? 'w-full border-t border-outline-variant' : '',
-        variant === 'docked' && isVertical ? 'h-full w-16 border-t-0 border-r border-outline-variant' : '',
+        variant === 'docked' && isVertical ? 'h-full w-16 border-t-0 border-e border-outline-variant' : '',
       ]"
     >
       <template v-if="sections">
@@ -322,7 +322,7 @@ const clipStart = startCollapsed ? { [props.orientation === 'vertical' ? 'height
 
     <!-- FAB end -->
     <div v-if="hasFab && fabPosition === 'end'" class="relative size-14 shrink-0">
-      <div ref="fabBox" class="absolute" :class="isVertical ? 'bottom-0 left-1/2 -translate-x-1/2' : 'right-0 top-1/2 -translate-y-1/2'" :style="fabStart">
+      <div ref="fabBox" class="absolute" :class="isVertical ? 'bottom-0 left-1/2 -translate-x-1/2' : 'end-0 top-1/2 -translate-y-1/2'" :style="fabStart">
         <MToolbarFab :color="fabColor"><slot name="fab" /></MToolbarFab>
       </div>
     </div>

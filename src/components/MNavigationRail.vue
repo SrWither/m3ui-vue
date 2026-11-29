@@ -15,6 +15,7 @@ import { useItemLink, type ItemLink } from '../composables/_useItemLink'
 import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from '../composables/_springAnimation'
 import { useScrollLock } from '../composables/_useScrollLock'
 import { useEscapeStack } from '../composables/_useEscapeStack'
+import { isRtl } from '../composables/_rtl'
 
 export interface NavRailItem {
   value: string | number
@@ -195,9 +196,12 @@ let slidePanel: HTMLElement | null = null
 let slideScrim: HTMLElement | null = null
 let slideDone: (() => void) | null = null
 
+// 1, or -1 when the rail sits at the right edge of a right-to-left page (x stays negative = hidden toward its edge)
+let railDir = 1
+
 function setSlide(panel: HTMLElement, scrim: HTMLElement | null, x: number) {
   panelX = x
-  panel.style.transform = `translateX(${x * 100}%)`
+  panel.style.transform = `translateX(${x * railDir * 100}%)`
   if (scrim) scrim.style.opacity = String(Math.min(1, Math.max(0, 1 + x)))
 }
 
@@ -227,6 +231,7 @@ function slide(el: Element, to: number, done?: () => void) {
   if (!panel) return finishSlide()
   if (scrim) scrim.style.transition = 'none'
   stopSlide()
+  railDir = isRtl(panel) ? -1 : 1
   const from = panelX
   const v = releaseVelocity
   releaseVelocity = 0
@@ -234,7 +239,8 @@ function slide(el: Element, to: number, done?: () => void) {
   setSlide(panel, scrim, to)
   if (prefersReducedMotion() || from === to) return finishSlide()
   slideSamples = sampleSpring(from, to, v, { dampingRatio: SLIDE_DAMPING, stiffness: SLIDE_STIFFNESS }, 0.001)
-  const a = playSamples(panel, slideSamples, (x) => ({ transform: `translateX(${x * 100}%)` }))
+  const dir = railDir
+  const a = playSamples(panel, slideSamples, (x) => ({ transform: `translateX(${x * dir * 100}%)` }))
   if (!a) return finishSlide()
   slideScrimAnim = playSamples(scrim, slideSamples, (x) => ({ opacity: String(Math.min(1, Math.max(0, 1 + x))) }))
   slideAnim = a
@@ -250,17 +256,20 @@ function slide(el: Element, to: number, done?: () => void) {
 // AnchoredDraggableDefaults: settles at the nearer anchor (positionalThreshold 50%) unless released faster
 // than 125dp/s, which goes the way of the fling
 const FLING_VELOCITY = 125
+// x positions are along the reading direction (clientX times railDir)
 let drag: { id: number; x: number; y: number; startX: number; width: number; active: boolean; samples: { t: number; x: number }[] } | null = null
 let suppressClick = false
 
 function onPanelPointerDown(e: PointerEvent) {
   if (!props.hideOnCollapse || e.button !== 0) return
-  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: 0, width: 1, active: false, samples: [{ t: e.timeStamp, x: e.clientX }] }
+  railDir = isRtl(e.currentTarget as Element) ? -1 : 1
+  const x = e.clientX * railDir
+  drag = { id: e.pointerId, x, y: e.clientY, startX: 0, width: 1, active: false, samples: [{ t: e.timeStamp, x }] }
 }
 
 function onPanelPointerMove(e: PointerEvent) {
   if (!drag || e.pointerId !== drag.id) return
-  const dx = e.clientX - drag.x
+  const dx = e.clientX * railDir - drag.x
   const dy = e.clientY - drag.y
   if (!drag.active) {
     if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { drag = null; return }
@@ -276,7 +285,7 @@ function onPanelPointerMove(e: PointerEvent) {
   const scrim = panel.parentElement?.querySelector<HTMLElement>('.wnr-scrim') ?? null
   if (scrim) scrim.style.transition = 'none'
   setSlide(panel, scrim, Math.min(0, Math.max(-1, drag.startX + dx / drag.width)))
-  drag.samples.push({ t: e.timeStamp, x: e.clientX })
+  drag.samples.push({ t: e.timeStamp, x: e.clientX * railDir })
   drag.samples = drag.samples.filter((p) => e.timeStamp - p.t < 100)
 }
 
@@ -377,7 +386,7 @@ useScrollLock(() => props.modal && props.expanded)
     v-if="!(modal && hideOnCollapse)"
     ref="railEl"
     v-bind="$attrs"
-    class="flex h-full flex-col border-r border-outline-variant bg-surface transition-[width] duration-200"
+    class="flex h-full flex-col border-e border-outline-variant bg-surface transition-[width] duration-200"
     :class="railExpanded ? '' : 'w-20'"
     :style="railExpanded ? { width: `${expandedWidth}px` } : undefined"
   >
@@ -435,10 +444,10 @@ useScrollLock(() => props.modal && props.expanded)
           hugging automatic: as the label's own overflow-hidden box animates its width from 0,
           the pill (inline-flex, no explicit width) resizes right along with it via ordinary
           flex layout — no separate width bookkeeping needed. The pill is always left-anchored
-          with a constant `pl-4`, so the icon's horizontal position never moves at all.
+          with a constant `ps-4`, so the icon's horizontal position never moves at all.
 
           The pill NEVER gets an explicit width, collapsed included: collapsed it's
-          pl-4 + 24px icon + pr-4 + a 0-wide label = exactly 56dp, the same as the old `w-14`.
+          ps-4 + 24px icon + pe-4 + a 0-wide label = exactly 56dp, the same as the old `w-14`.
           Switching `auto` <-> `w-14` can't be transitioned (auto isn't interpolable), so on
           collapse the pill snapped to 56px on the first frame and flex-shrink squeezed the
           still-visible label to 0, which then regrew a few px before clipping away — the
@@ -446,7 +455,7 @@ useScrollLock(() => props.modal && props.expanded)
           states means it only ever follows the label's own animated width.
         -->
         <span
-          class="absolute left-0 inline-flex items-center pl-4 pr-4 rounded-full transition-all duration-200"
+          class="absolute start-0 inline-flex items-center ps-4 pe-4 rounded-full transition-all duration-200"
           :class="[
             railExpanded ? 'top-1 h-14' : 'top-1.5 h-8',
             item.value === modelValue
@@ -481,11 +490,11 @@ useScrollLock(() => props.modal && props.expanded)
           -->
           <span
             class="grid transition-[grid-template-columns,opacity,margin-left] duration-200"
-            :class="railExpanded ? 'ml-2 grid-cols-[1fr] opacity-100' : 'ml-0 grid-cols-[0fr] opacity-0'"
+            :class="railExpanded ? 'ms-2 grid-cols-[1fr] opacity-100' : 'ms-0 grid-cols-[0fr] opacity-0'"
           >
             <span
               data-rail-label
-              class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-left text-label-large font-medium"
+              class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-start text-label-large font-medium"
               :style="{ maxWidth: `${LABEL_MAX}px` }"
               :class="item.value === modelValue ? 'text-secondary' : 'text-on-surface-variant'"
             >
@@ -496,7 +505,7 @@ useScrollLock(() => props.modal && props.expanded)
 
         <!-- Label, collapsed: stays put below the icon, just fades out when expanding -->
         <span
-          class="pointer-events-none absolute left-0 top-[42px] w-14 truncate text-center text-label-medium font-medium transition-opacity duration-150"
+          class="pointer-events-none absolute start-0 top-[42px] w-14 truncate text-center text-label-medium font-medium transition-opacity duration-150"
           :class="[
             railExpanded ? 'opacity-0' : 'opacity-100',
             item.value === modelValue ? 'text-secondary' : 'text-on-surface-variant',
@@ -512,10 +521,10 @@ useScrollLock(() => props.modal && props.expanded)
     Modal panel: ModalWideNavigationRail's expanded state (default hideOnCollapse=false
     variant). Floats above the app with its own scrim — `NavigationRailExpandedTokens`:
     ModalContainerColor = surface-container, ModalContainerElevation = Level2. Flush against
-    the screen edge (`inset-y-0 left-0`), same as the collapsed rail and MNavigationDrawer —
+    the screen edge (`inset-y-0 start-0`), same as the collapsed rail and MNavigationDrawer —
     confirmed against the real M3 demo app/reference video, not floating with a margin as an
     earlier version of this comment assumed from the token name alone. Only the far (right)
-    corners are rounded (`rounded-r-lg`): rounding the near/screen-edge corners too would be
+    corners are rounded (`rounded-e-lg`): rounding the near/screen-edge corners too would be
     invisible anyway since they're flush against the viewport edge. Item markup below is
     intentionally a near-duplicate of the inline rail's (see the top-of-file "not DRY" note
     in CLAUDE.md for pickers/modals) — check here too if fixing a pill/label bug above.
@@ -526,7 +535,7 @@ useScrollLock(() => props.modal && props.expanded)
         <div class="wnr-scrim absolute inset-0 bg-scrim/32" @click="close" />
 
         <nav
-          class="wnr-panel fixed inset-y-0 left-0 z-10 flex flex-col overflow-hidden rounded-r-lg bg-surface-container shadow-elevation-2"
+          class="wnr-panel fixed inset-y-0 start-0 z-10 flex flex-col overflow-hidden rounded-e-lg bg-surface-container shadow-elevation-2"
           :class="hideOnCollapse ? 'touch-pan-y' : ''"
           :style="hideOnCollapse ? { width: `${expandedWidth}px` } : undefined"
           @pointerdown="onPanelPointerDown"
@@ -570,7 +579,7 @@ useScrollLock(() => props.modal && props.expanded)
               @click="selectModal(item)"
             >
               <span
-                class="absolute left-0 inline-flex items-center pl-4 pr-4 rounded-full transition-all duration-200"
+                class="absolute start-0 inline-flex items-center ps-4 pe-4 rounded-full transition-all duration-200"
                 :class="[
                   panelExpanded ? 'top-1 h-14' : 'top-1.5 h-8',
                   item.value === modelValue
@@ -588,11 +597,11 @@ useScrollLock(() => props.modal && props.expanded)
 
                 <span
                   class="grid transition-[grid-template-columns,opacity,margin-left] duration-200"
-                  :class="panelExpanded ? 'ml-2 grid-cols-[1fr] opacity-100' : 'ml-0 grid-cols-[0fr] opacity-0'"
+                  :class="panelExpanded ? 'ms-2 grid-cols-[1fr] opacity-100' : 'ms-0 grid-cols-[0fr] opacity-0'"
                 >
                   <span
                     data-rail-label
-              class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-left text-label-large font-medium"
+              class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-start text-label-large font-medium"
               :style="{ maxWidth: `${LABEL_MAX}px` }"
                     :class="item.value === modelValue ? 'text-secondary' : 'text-on-surface-variant'"
                   >
@@ -603,7 +612,7 @@ useScrollLock(() => props.modal && props.expanded)
 
               <!-- Label, collapsed: stays put below the icon, just fades out when expanding -->
               <span
-                class="pointer-events-none absolute left-0 top-[42px] w-14 truncate text-center text-label-medium font-medium transition-opacity duration-150"
+                class="pointer-events-none absolute start-0 top-[42px] w-14 truncate text-center text-label-medium font-medium transition-opacity duration-150"
                 :class="[
                   panelExpanded ? 'opacity-0' : 'opacity-100',
                   item.value === modelValue ? 'text-secondary' : 'text-on-surface-variant',

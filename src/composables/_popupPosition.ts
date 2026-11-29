@@ -23,7 +23,8 @@ export function fitPopup(candidates: number[], size: number, viewport: number, m
 
 /**
  * A dropdown's left edge: aligned with the anchor's start or end edge (`align` picks which is tried first), else
- * against the window edge on the anchor's side (MenuAnchorPosition.Below's xCandidates).
+ * against the window edge on the anchor's side (MenuAnchorPosition.Below's xCandidates). Right to left (`rtl`),
+ * the start edge is the anchor's right one, as in Compose.
  */
 export function dropdownX(
   anchor: { left: number; right: number },
@@ -31,9 +32,10 @@ export function dropdownX(
   viewport: number,
   align: 'start' | 'end',
   margin = POPUP_MARGIN,
+  rtl = false,
 ): number {
-  const start = anchor.left
-  const end = anchor.right - width
+  const start = rtl ? anchor.right - width : anchor.left
+  const end = rtl ? anchor.left : anchor.right - width
   const windowSide = (anchor.left + anchor.right) / 2 < viewport / 2 ? margin : viewport - margin - width
   return fitPopup(align === 'start' ? [start, end, windowSide] : [end, start, windowSide], width, viewport, margin)
 }

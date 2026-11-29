@@ -10,6 +10,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
+import { isRtl, logicalKey } from '../composables/_rtl'
 
 export interface SimpleCarouselItem {
   src: string
@@ -78,7 +79,8 @@ const activePage = computed(() => {
   const track = trackEl.value
   if (track.scrollWidth <= track.clientWidth) return 0
   const _ = scrollPos.value
-  return Math.round(track.scrollLeft / track.clientWidth)
+  // scrollLeft runs negative right to left
+  return Math.round(Math.abs(track.scrollLeft) / track.clientWidth)
 })
 const itemTransforms = ref<string[]>([])
 const imageTransforms = ref<string[]>([])
@@ -89,6 +91,9 @@ let scrollTimeout: ReturnType<typeof setTimeout> | null = null
 function setItemRef(el: any, i: number) {
   if (el) itemEls.value[i] = el as HTMLElement
 }
+
+// 1, or -1 when the track lays out right to left
+const dirSign = () => (isRtl(trackEl.value) ? -1 : 1)
 
 // ── Scroll handling (only transforms, never layout) ────────────
 function onScroll() {
@@ -113,7 +118,9 @@ function updateTransforms() {
   let closest = 0
   let closestDist = Infinity
 
-  const refX = props.layout === 'multi-browse' ? trackRect.left : centerX
+  // Right to left, multi-browse items line up from the track's right edge
+  const rtl = dirSign() < 0
+  const refX = props.layout === 'multi-browse' ? (rtl ? trackRect.right : trackRect.left) : centerX
 
   for (let i = 0; i < itemEls.value.length; i++) {
     const el = itemEls.value[i]
@@ -121,7 +128,7 @@ function updateTransforms() {
     const rect = el.getBoundingClientRect()
     const itemCenterX = rect.left + rect.width / 2
     const dist = props.layout === 'multi-browse'
-      ? Math.abs(rect.left - refX)
+      ? Math.abs((rtl ? rect.right : rect.left) - refX)
       : Math.abs(itemCenterX - centerX)
     const norm = Math.min(dist / (trackW * 0.5), 1)
 
@@ -191,19 +198,20 @@ function scrollToItem(index: number) {
   if (!el || !trackEl.value) return
   const track = trackEl.value
   const scrollLeft = el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2
-  track.scrollTo({ left: scrollLeft, behavior: 'smooth' })
+  // Right to left, scrollLeft is 0 at the right end and negative toward the left
+  track.scrollTo({ left: dirSign() < 0 ? scrollLeft - (track.scrollWidth - track.clientWidth) : scrollLeft, behavior: 'smooth' })
 }
 
 function scrollToPage(page: number) {
   if (!trackEl.value) return
   const track = trackEl.value
-  track.scrollTo({ left: page * track.clientWidth, behavior: 'smooth' })
+  track.scrollTo({ left: page * track.clientWidth * dirSign(), behavior: 'smooth' })
 }
 
 function next() {
   if (isPageBased.value) {
     if (!trackEl.value) return
-    trackEl.value.scrollBy({ left: trackEl.value.clientWidth, behavior: 'smooth' })
+    trackEl.value.scrollBy({ left: trackEl.value.clientWidth * dirSign(), behavior: 'smooth' })
   } else {
     const i = activeIndex.value < props.items.length - 1 ? activeIndex.value + 1 : 0
     scrollToItem(i)
@@ -213,7 +221,7 @@ function next() {
 function prev() {
   if (isPageBased.value) {
     if (!trackEl.value) return
-    trackEl.value.scrollBy({ left: -trackEl.value.clientWidth, behavior: 'smooth' })
+    trackEl.value.scrollBy({ left: -trackEl.value.clientWidth * dirSign(), behavior: 'smooth' })
   } else {
     const i = activeIndex.value > 0 ? activeIndex.value - 1 : props.items.length - 1
     scrollToItem(i)
@@ -232,8 +240,9 @@ function stopAutoplay() {
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'ArrowRight') next()
-  else if (e.key === 'ArrowLeft') prev()
+  const key = logicalKey(e, e.currentTarget as Element)
+  if (key === 'ArrowRight') next()
+  else if (key === 'ArrowLeft') prev()
 }
 
 const trackPadding = computed(() => {
@@ -306,7 +315,7 @@ defineExpose({
       <button
         :aria-label="locale.previous"
         type="button"
-        class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/80 text-on-surface shadow-elevation-1 opacity-0 backdrop-blur-sm transition-all duration-200 hover:bg-surface hover:shadow-elevation-2 group-hover:opacity-100"
+        class="absolute start-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/80 text-on-surface shadow-elevation-1 opacity-0 backdrop-blur-sm transition-all duration-200 hover:bg-surface hover:shadow-elevation-2 group-hover:opacity-100"
         @click="prev"
       >
         <MIcon name="chevron_left" :size="24" />
@@ -314,7 +323,7 @@ defineExpose({
       <button
         :aria-label="locale.next"
         type="button"
-        class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/80 text-on-surface shadow-elevation-1 opacity-0 backdrop-blur-sm transition-all duration-200 hover:bg-surface hover:shadow-elevation-2 group-hover:opacity-100"
+        class="absolute end-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/80 text-on-surface shadow-elevation-1 opacity-0 backdrop-blur-sm transition-all duration-200 hover:bg-surface hover:shadow-elevation-2 group-hover:opacity-100"
         @click="next"
       >
         <MIcon name="chevron_right" :size="24" />

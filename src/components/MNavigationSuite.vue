@@ -88,7 +88,7 @@ const isBar = computed(() => resolved.value === 'bar' || resolved.value === 'bar
       <div class="min-h-0 flex-1 overflow-auto">
         <slot :layout="resolved" />
       </div>
-      <div v-if="!isRail && $slots.fab" class="absolute right-4 bottom-4">
+      <div v-if="!isRail && $slots.fab" class="absolute end-4 bottom-4">
         <slot name="fab" />
       </div>
     </div>
