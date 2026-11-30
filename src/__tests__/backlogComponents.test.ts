@@ -247,3 +247,22 @@ describe('useUndo', () => {
     expect(undo).not.toHaveBeenCalled()
   })
 })
+
+describe('MScaffold bottom bar that comes later', () => {
+  it('measures a bottom bar added after mounting (phones only), so the FAB clears it', async () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(80)
+    const phone = ref(false)
+    wrapper = mount(defineComponent({
+      setup: () => () => h(MScaffold, null, {
+        ...(phone.value ? { bottomBar: () => h('nav', 'Bar') } : {}),
+        fab: () => h('button', { class: 'fab' }, '+'),
+      }),
+    }), { attachTo: document.body })
+    const fab = () => wrapper!.find('.fab').element.parentElement as HTMLElement
+    expect(fab().style.bottom).toBe('16px')
+    phone.value = true
+    await nextTick()
+    await nextTick()
+    expect(fab().style.bottom).toBe('96px')
+  })
+})

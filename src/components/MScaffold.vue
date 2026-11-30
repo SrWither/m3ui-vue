@@ -13,7 +13,7 @@
  * @slot fab The floating action button
  * @event snackbar Emitted when a snackbar closes, with how: `'action'` or `'dismissed'`
  */
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import MIconButton from './MIconButton.vue'
 import { useLocale } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
@@ -63,13 +63,16 @@ const fabLift = computed(() => {
   return Math.max(0, top + FAB_SPACING - fabBottom.value)
 })
 
+// The bottom bar can come and go (a navigation bar only on phones): follow whichever element is there
 let observer: ResizeObserver | undefined
 onMounted(() => {
   if (typeof ResizeObserver === 'undefined') return
-  observer = new ResizeObserver(() => {
-    bottomBarHeight.value = bottomBarEl.value?.offsetHeight ?? 0
-  })
-  if (bottomBarEl.value) observer.observe(bottomBarEl.value)
+  observer = new ResizeObserver(() => { bottomBarHeight.value = bottomBarEl.value?.offsetHeight ?? 0 })
+  watch(bottomBarEl, (el, old) => {
+    if (old) observer?.unobserve(old)
+    if (el) observer?.observe(el)
+    bottomBarHeight.value = el?.offsetHeight ?? 0
+  }, { immediate: true, flush: 'post' })
 })
 
 // ── Snackbars (SnackbarHostState): one at a time, the rest wait their turn ──
