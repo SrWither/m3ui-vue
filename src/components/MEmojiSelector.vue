@@ -17,6 +17,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import { useLocale, type M3Locale } from '../composables/useLocale'
 import { emojiCategories, toneableEmojis, withSkinTone, type EmojiCategory } from '../data/emojis'
 import { storageKey } from '../composables/_storageKeys'
@@ -423,7 +424,7 @@ defineExpose({ focus: () => (searchEl.value ?? buttons()[0])?.focus() })
         role="tab"
         :aria-selected="activeSection === s.id"
         :aria-label="s.label"
-        :title="s.label"
+        v-tooltip="s.label"
         class="flex h-9 min-w-9 flex-1 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-150"
         :class="activeSection === s.id ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface-variant hover:bg-on-surface/8'"
         @click="scrollToSection(s.id)"
@@ -497,7 +498,7 @@ defineExpose({ focus: () => (searchEl.value ?? buttons()[0])?.focus() })
         type="button"
         class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[22px] leading-none hover:bg-on-surface/8"
         :aria-label="`${t.emojiSkinTone}: ${toneLabels[tone] ?? ''}`"
-        :title="t.emojiSkinTone"
+        v-tooltip="t.emojiSkinTone"
         @click="openTones(null, $event.currentTarget as HTMLElement)"
       >
         {{ withSkinTone('✋', tone) }}

@@ -6,6 +6,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MIconButton from './MIconButton.vue'
 import { useLocale } from '../composables/useLocale'
 import {
@@ -322,7 +323,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
           class="m3-cp-swatch flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-s-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :style="{ background: fill(original!) }"
           :aria-label="t.colorOriginal"
-          :title="t.colorOriginal"
+          v-tooltip="t.colorOriginal"
           @click="pick(original!)"
         >
           <MIcon name="undo" :size="18" :style="{ color: inkFor(original!) }" />

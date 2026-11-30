@@ -23,7 +23,7 @@ describe('MTrackingTimeline', () => {
   it('titles the current stage, marks it, and fills the legs up to it', () => {
     const w = mount(MTrackingTimeline, { props: { steps, current: 2, stepProgress: 0.4 } })
     expect(w.find('h3').text()).toBe('On the way')
-    expect(w.find('[aria-current="step"]').attributes('title')).toBe('On the way')
+    expect(w.find('[aria-current="step"] .sr-only').text()).toBe('On the way')
     expect(legs(w)).toEqual(['100%', '100%', '40%'])
   })
 

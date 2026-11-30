@@ -9,6 +9,7 @@
 import { computed, ref } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMapControl from './MMapControl.vue'
 import { useMap } from '../composables/useMap'
 import { useLocale } from '../composables/useLocale'
@@ -68,7 +69,7 @@ const end = computed(() => props.position.endsWith('right'))
       <button
         type="button"
         class="m3-map-attrib-button"
-        :title="t.mapToggleAttribution"
+        v-tooltip="t.mapToggleAttribution"
         :aria-label="t.mapToggleAttribution"
         :aria-expanded="open"
         @click="open = !open"

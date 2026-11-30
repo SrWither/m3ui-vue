@@ -285,6 +285,8 @@ export const zhLocale: M3Locale = {
   formBuilderDelete: '删除',
   formBuilderCopy: '复制',
   formBuilderCopied: '已复制',
+  codeCopy: '复制代码',
+  codeCopied: '已复制',
   formBuilderSubmitted: '提交的值',
   formBuilderSelectField: '选择一个字段进行编辑',
   formFieldText: '文本',

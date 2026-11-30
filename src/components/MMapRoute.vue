@@ -35,6 +35,7 @@ export interface MapRouteStop {
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, useSlots, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMapMarker from './MMapMarker.vue'
 import { useMap } from '../composables/useMap'
 import { useThemeTokens } from '../composables/useThemeTokens'
@@ -484,7 +485,7 @@ defineExpose({
         <span
           role="img"
           :aria-label="stopName(stop, i)"
-          :title="stopName(stop, i)"
+          v-tooltip="stopName(stop, i)"
           class="m3-map-route-stop flex h-7 w-7 items-center justify-center rounded-full border-2 text-label-medium font-medium shadow-elevation-1 transition-colors duration-300"
           :class="stopDone(i) ? 'border-transparent bg-primary text-on-primary' : 'border-primary bg-surface text-primary'"
           :style="color ? (stopDone(i) ? { background: color } : { borderColor: color, color }) : undefined"

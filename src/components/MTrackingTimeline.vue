@@ -29,6 +29,7 @@ export type TrackingStatus = 'active' | 'delayed' | 'canceled'
  */
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MButton from './MButton.vue'
 import MCollapse from './MCollapse.vue'
 import MTimeline from './MTimeline.vue'
@@ -185,7 +186,7 @@ const statusChip = computed(() =>
         <li
           class="relative flex shrink-0"
           :aria-current="stateOf(i) === 'current' && !done ? 'step' : undefined"
-          :title="step.label"
+          v-tooltip="step.label"
         >
           <span class="sr-only">{{ step.label }}</span>
           <span

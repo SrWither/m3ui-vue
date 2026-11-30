@@ -54,6 +54,7 @@ export type ProductSelection = Record<string, string | string[] | Record<string,
  */
 import { computed } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MRadio from './MRadio.vue'
 import MCheckbox from './MCheckbox.vue'
 import MIconButton from './MIconButton.vue'
@@ -269,7 +270,7 @@ defineExpose({ valid, unitPrice, total })
           :aria-label="o.price ? `${o.label} ${money(o.price, true)}` : o.label"
           :aria-pressed="isSelected(g, o)"
           :disabled="disabled || !available(g, o)"
-          :title="o.label"
+          v-tooltip="o.label"
           :data-option="o.value"
           @click="pick(g, o)"
         />

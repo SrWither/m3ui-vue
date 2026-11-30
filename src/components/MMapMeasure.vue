@@ -13,6 +13,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMapControl from './MMapControl.vue'
 import MMapMarker from './MMapMarker.vue'
 import { useLocale } from '../composables/useLocale'
@@ -442,7 +443,7 @@ defineExpose({ start, finish, clear, remove })
           type="button"
           class="pointer-events-auto grid size-5 cursor-pointer place-items-center rounded-full hover:bg-on-primary/12 focus-visible:outline-2 focus-visible:outline-on-primary"
           :aria-label="t.mapDeleteMeasurement"
-          :title="t.mapDeleteMeasurement"
+          v-tooltip="t.mapDeleteMeasurement"
           @click.stop="remove(label.m)"
           @pointerdown.stop
           @mousedown.stop

@@ -181,7 +181,6 @@ defineExpose({
           <button
             v-if="!readonly"
             type="button"
-            :title="l.format"
             class="flex h-7 cursor-pointer items-center gap-1 rounded px-2 text-label-medium text-on-surface-variant transition-colors hover:bg-on-surface/8"
             @click="formatJson"
           >
@@ -191,7 +190,6 @@ defineExpose({
           <button
             v-if="!readonly"
             type="button"
-            :title="l.minify"
             class="flex h-7 cursor-pointer items-center gap-1 rounded px-2 text-label-medium text-on-surface-variant transition-colors hover:bg-on-surface/8"
             @click="minifyJson"
           >

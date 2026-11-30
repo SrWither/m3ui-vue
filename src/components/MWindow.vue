@@ -32,6 +32,7 @@ const activeWindowId = moduleRef<number | null>(null)
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
+import { vTooltip } from '../directives/vTooltip'
 
 const locale = useLocale()
 const id = ++nextId
@@ -625,7 +626,7 @@ const resizeHandles: { dir: ResizeDirection; class: string; cursor: string }[] =
           type="button"
           class="m3-window-btn"
           :aria-label="minimized ? locale.windowRestore : locale.windowMinimize"
-          :title="minimized ? locale.windowRestore : locale.windowMinimize"
+          v-tooltip="minimized ? locale.windowRestore : locale.windowMinimize"
           @click="toggleMinimize"
         >
           <MIcon :name="minimized ? 'expand_content' : 'minimize'" :size="18" />
@@ -636,7 +637,7 @@ const resizeHandles: { dir: ResizeDirection; class: string; cursor: string }[] =
           type="button"
           class="m3-window-btn"
           :aria-label="maximized ? locale.windowRestore : locale.windowMaximize"
-          :title="maximized ? locale.windowRestore : locale.windowMaximize"
+          v-tooltip="maximized ? locale.windowRestore : locale.windowMaximize"
           @click="toggleMaximize"
         >
           <MIcon :name="maximized ? 'close_fullscreen' : 'open_in_full'" :size="16" />
@@ -647,7 +648,7 @@ const resizeHandles: { dir: ResizeDirection; class: string; cursor: string }[] =
           type="button"
           class="m3-window-btn m3-window-btn-close"
           :aria-label="locale.close"
-          :title="locale.close"
+          v-tooltip="locale.close"
           @click="close"
         >
           <MIcon name="close" :size="18" />

@@ -285,6 +285,8 @@ export const frLocale: M3Locale = {
   formBuilderDelete: 'Supprimer',
   formBuilderCopy: 'Copier',
   formBuilderCopied: 'Copié',
+  codeCopy: 'Copier le code',
+  codeCopied: 'Copié',
   formBuilderSubmitted: 'Valeurs envoyées',
   formBuilderSelectField: 'Sélectionnez un champ pour le modifier',
   formFieldText: 'Texte',

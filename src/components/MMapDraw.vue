@@ -16,6 +16,7 @@
 import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMapControl from './MMapControl.vue'
 import { useLocale } from '../composables/useLocale'
 import { useMap } from '../composables/useMap'
@@ -578,7 +579,7 @@ defineExpose({
         :key="m"
         type="button"
         class="grid place-items-center"
-        :title="titles[m]"
+        v-tooltip="titles[m]"
         :aria-label="titles[m]"
         :aria-pressed="mode === m"
         @click="start(m)"
@@ -589,7 +590,7 @@ defineExpose({
         v-if="editable"
         type="button"
         class="grid place-items-center"
-        :title="t.mapDeleteFeature"
+        v-tooltip="t.mapDeleteFeature"
         :aria-label="t.mapDeleteFeature"
         :disabled="selected === null"
         @click="remove()"

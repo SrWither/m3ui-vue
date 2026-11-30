@@ -9,6 +9,7 @@ import { computed, ref, useId, onMounted, onUnmounted, nextTick, watch } from 'v
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MIconButton from './MIconButton.vue'
 import MCheckbox from './MCheckbox.vue'
 import { useFieldBg } from '../composables/useFieldBg'
@@ -376,7 +377,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
           </span>
           <span
             v-if="overflowCount > 0 && !chipsExpanded"
-            :title="overflowLabels"
+            v-tooltip="overflowLabels"
             class="cursor-pointer rounded-full bg-surface-container-high px-2 py-0.5 text-label-small text-on-surface-variant transition-colors hover:bg-on-surface/12"
             @click.stop="chipsExpanded = true"
           >

@@ -10,6 +10,7 @@ import { ref, watch, onMounted, onBeforeUnmount, shallowRef, computed } from 'vu
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMenu from './MMenu.vue'
 import MMenuItem from './MMenuItem.vue'
 import MDialog from './MDialog.vue'
@@ -326,7 +327,8 @@ defineExpose({
           v-for="btn in group"
           :key="btn.icon"
           type="button"
-          :title="btn.label"
+          v-tooltip="btn.label"
+          :aria-label="btn.label"
           class="flex h-8 w-8 cursor-pointer items-center justify-center rounded transition-colors duration-100"
           :class="btn.active?.() ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface-variant hover:bg-on-surface/8'"
           @click="btn.action"
@@ -340,7 +342,8 @@ defineExpose({
 
       <button
         type="button"
-        :title="l.link"
+        v-tooltip="l.link"
+        :aria-label="l.link"
         class="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-on-surface-variant transition-colors hover:bg-on-surface/8"
         @click="openLinkDialog"
       >
@@ -348,7 +351,8 @@ defineExpose({
       </button>
       <button
         type="button"
-        :title="l.image"
+        v-tooltip="l.image"
+        :aria-label="l.image"
         class="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-on-surface-variant transition-colors hover:bg-on-surface/8"
         @click="openImageDialog"
       >

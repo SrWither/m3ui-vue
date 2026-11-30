@@ -2,10 +2,13 @@
 import { defineComponent, inject, type PropType, type Ref } from 'vue'
 import type { DrawerItem } from './MNavigationDrawer.vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
+import type { TooltipPlacement } from '../composables/_tooltipTrigger'
 
 export default defineComponent({
   name: 'MDrawerItemList',
   components: { MIcon },
+  directives: { tooltip: vTooltip },
   props: {
     items: { type: Array as PropType<DrawerItem[]>, required: true },
     selected: { type: [String, Number] as PropType<string | number>, default: undefined },
@@ -18,7 +21,8 @@ export default defineComponent({
     const collapsed = inject<Ref<boolean>>('nd-collapsed')!
     const rail = inject<Ref<boolean>>('nd-rail')!
     const collapsedLabels = inject<Ref<boolean>>('nd-collapsed-labels')!
-    return { openItems, toggleItem, selectItem, collapsed, rail, collapsedLabels }
+    const tooltipPlacement = inject<Ref<TooltipPlacement>>('nd-tooltip-placement')!
+    return { openItems, toggleItem, selectItem, collapsed, rail, collapsedLabels, tooltipPlacement }
   },
   methods: {
     itemTag(item: DrawerItem) {
@@ -76,7 +80,7 @@ export default defineComponent({
       :is="itemTag(item)"
       :to="item.to && !item.disabled ? item.to : undefined"
       :type="item.to ? undefined : 'button'"
-      :title="collapsed ? item.label : undefined"
+      v-tooltip="{ text: item.label, disabled: !collapsed || rail, placement: tooltipPlacement }"
       class="relative flex w-full shrink-0 items-center gap-2.5 overflow-hidden whitespace-nowrap text-start transition-colors focus-visible:outline-none"
       :class="[
         rail ? '' : ['rounded-full', item.py ?? 'py-1.5'],

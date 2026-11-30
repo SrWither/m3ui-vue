@@ -285,6 +285,8 @@ export const koLocale: M3Locale = {
   formBuilderDelete: '삭제',
   formBuilderCopy: '복사',
   formBuilderCopied: '복사됨',
+  codeCopy: '코드 복사',
+  codeCopied: '복사됨',
   formBuilderSubmitted: '제출된 값',
   formBuilderSelectField: '편집할 필드를 선택하세요',
   formFieldText: '텍스트',

@@ -16,6 +16,8 @@
  */
 import { ref, reactive, watch, provide, computed, nextTick, onBeforeUnmount } from "vue";
 import MIcon from "./MIcon.vue";
+import { vTooltip } from '../directives/vTooltip'
+import type { TooltipPlacement } from '../composables/_tooltipTrigger'
 import MBadge from "./MBadge.vue";
 import MDrawerItemList from "./_MDrawerItemList.vue";
 import { motionSprings, type SpringSpec } from "../composables/motion";
@@ -198,6 +200,9 @@ provide("nd-collapsed", collapsedRef);
 const rail = computed(() => !props.modal && collapsedRef.value && !!props.collapsedLabels)
 provide("nd-rail", rail);
 provide("nd-collapsed-labels", computed(() => !props.modal && !!props.collapsedLabels));
+// A collapsed item's tooltip opens beside it, toward the content
+const tooltipPlacement = computed<TooltipPlacement>(() => (inlineSide.value === 'right' ? 'left' : 'right'))
+provide("nd-tooltip-placement", tooltipPlacement);
 
 // A collapsed item's badge sits on its icon: a number as a count, anything else ("New") as a dot
 function badgeProps(badge: string | number) {
@@ -682,7 +687,7 @@ function onPanelClickCapture(e: MouseEvent) {
             type="button"
             class="mt-1 flex w-full shrink-0 cursor-pointer items-center gap-3 overflow-hidden whitespace-nowrap rounded-xl py-2.5 text-on-surface-variant hover:bg-on-surface/8"
             :class="rail ? 'px-4' : 'px-3'"
-            :title="collapsed ? section.title : undefined"
+            v-tooltip="{ text: section.title, disabled: !collapsed || rail, placement: tooltipPlacement }"
             @click="toggleSection(section, si)"
           >
             <MIcon
@@ -722,7 +727,7 @@ function onPanelClickCapture(e: MouseEvent) {
                     :is="itemTag(item)"
                     :to="item.to && !item.disabled ? item.to : undefined"
                     :type="item.to ? undefined : 'button'"
-                    :title="collapsed ? item.label : undefined"
+                    v-tooltip="{ text: item.label, disabled: !collapsed || rail, placement: tooltipPlacement }"
                     class="relative flex w-full shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap text-start focus-visible:outline-none"
                     :class="[
                       // Rail look: 56px tall, the icon in a 56×32 pill at the top and the label under it, the

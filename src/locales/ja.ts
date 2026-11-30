@@ -285,6 +285,8 @@ export const jaLocale: M3Locale = {
   formBuilderDelete: '削除',
   formBuilderCopy: 'コピー',
   formBuilderCopied: 'コピーしました',
+  codeCopy: 'コードをコピー',
+  codeCopied: 'コピーしました',
   formBuilderSubmitted: '送信された値',
   formBuilderSelectField: '編集するフィールドを選択してください',
   formFieldText: 'テキスト',

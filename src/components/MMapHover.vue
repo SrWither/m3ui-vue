@@ -9,6 +9,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MMapControl from './MMapControl.vue'
 import MMapPopup from './MMapPopup.vue'
 import { useLocale } from '../composables/useLocale'
@@ -94,7 +95,7 @@ const corner = computed(() => (props.control === true ? 'top-right' : props.cont
       <button
         type="button"
         class="grid place-items-center"
-        :title="t.mapHoverInfo"
+        v-tooltip="t.mapHoverInfo"
         :aria-label="t.mapHoverInfo"
         :aria-pressed="modelValue"
         @click="emit('update:modelValue', !modelValue)"

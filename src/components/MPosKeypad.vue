@@ -18,6 +18,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import MButton from './MButton.vue'
 import { vRipple } from '../directives/vRipple'
 import { useLocale } from '../composables/useLocale'
@@ -355,7 +356,7 @@ function keyLabel(key: Key) {
         tabindex="-1"
         :disabled="disabled"
         :aria-label="key === 'backspace' ? locale.keypadDelete : key === 'clear' ? locale.keypadClear : undefined"
-        :title="key === 'backspace' ? locale.keypadDelete : undefined"
+        v-tooltip="key === 'backspace' ? locale.keypadDelete : undefined"
         :data-key="key"
         class="m3-pos-key relative flex h-16 cursor-pointer items-center justify-center overflow-hidden text-headline-small tabular-nums transition-[border-radius,background-color] duration-150 disabled:cursor-not-allowed disabled:opacity-38"
         :class="key === 'backspace' || key === 'clear'

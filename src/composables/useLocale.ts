@@ -345,6 +345,10 @@ export interface M3Locale {
   formBuilderCopy: string
   /** MFormBuilder */
   formBuilderCopied: string
+  /** MCodeEditor: copy button's tooltip and label */
+  codeCopy: string
+  /** MCodeEditor: shown once the code is copied */
+  codeCopied: string
   /** MFormBuilder: what the preview submitted */
   formBuilderSubmitted: string
   /** MFormBuilder: the inspector with nothing selected */
@@ -1182,6 +1186,8 @@ export const defaultLocale: M3Locale = {
   formBuilderDelete: 'Delete',
   formBuilderCopy: 'Copy',
   formBuilderCopied: 'Copied',
+  codeCopy: 'Copy code',
+  codeCopied: 'Copied',
   formBuilderSubmitted: 'Submitted values',
   formBuilderSelectField: 'Select a field to edit it',
   formFieldText: 'Text',

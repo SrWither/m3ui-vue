@@ -26,6 +26,22 @@ const pointer = (type: string, x: number, y: number, target: EventTarget = windo
   target.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, button: 0, bubbles: true }))
 
 describe('MWindow', () => {
+  it("title bar buttons show the library's M3 tooltip, not the browser's native title", async () => {
+    vi.useFakeTimers()
+    try {
+      const { win } = setup()
+      await nextTick()
+      const close = win().find('button[aria-label="Close"]')
+      expect(close.attributes('title')).toBeUndefined()
+      close.element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+      vi.advanceTimersByTime(600)
+      const tip = document.querySelector('[role="tooltip"]')
+      expect(tip?.textContent).toBe('Close')
+      expect(tip?.className).toContain('bg-inverse-surface')
+    }
+    finally { vi.useRealTimers() }
+  })
+
   it('only the front window looks active; clicking another brings it forward', async () => {
     const Two = defineComponent({
       setup: () => () => [

@@ -46,6 +46,7 @@ export type SeatState = 'available' | 'selected' | 'occupied' | 'blocked'
  */
 import { computed, nextTick, ref } from 'vue'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
 import { useLocale } from '../composables/useLocale'
 
 const locale = useLocale()
@@ -332,7 +333,7 @@ const gap = computed(() => Math.max(3, Math.round(props.seatSize / 8)))
                 :disabled="!pickable(seat)"
                 :aria-pressed="stateOf(seat) === 'selected'"
                 :aria-label="seatLabel(seat)"
-                :title="seatLabel(seat)"
+                v-tooltip="seatLabel(seat)"
                 :data-seat="seat.id"
                 @click="toggle(seat)"
                 @keydown="onKeydown(seat, $event)"

@@ -290,6 +290,8 @@ export const arLocale: M3Locale = {
   formBuilderDelete: 'حذف',
   formBuilderCopy: 'نسخ',
   formBuilderCopied: 'تم النسخ',
+  codeCopy: 'نسخ الرمز',
+  codeCopied: 'تم النسخ',
   formBuilderSubmitted: 'القيم المرسلة',
   formBuilderSelectField: 'اختر حقلًا لتحريره',
   formFieldText: 'نص',

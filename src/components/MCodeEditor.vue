@@ -10,6 +10,8 @@ import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { vTooltip } from '../directives/vTooltip'
+import { useLocale } from '../composables/useLocale'
 
 type Language = 'javascript' | 'typescript' | 'json' | 'html' | 'css' | 'python' | 'vue' | 'c' | 'cpp' | 'rust' | 'asm' | 'plain'
 
@@ -88,6 +90,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
   emit('blur')
 })
 let cmModules: any = null
+const t = useLocale()
 const copied = ref(false)
 
 async function copyCode() {
@@ -286,11 +289,12 @@ defineExpose({
         <button
           type="button"
           class="flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-label-medium text-on-surface-variant transition-colors hover:bg-on-surface/8"
-          :title="copied ? 'Copied!' : 'Copy code'"
+          v-tooltip="copied ? undefined : t.codeCopy"
+          :aria-label="copied ? t.codeCopied : t.codeCopy"
           @click="copyCode"
         >
           <MIcon :name="copied ? 'check' : 'content_copy'" :size="16" :class="copied ? 'text-primary' : ''" />
-          <span v-if="copied" class="text-primary">Copied</span>
+          <span v-if="copied" class="text-primary">{{ t.codeCopied }}</span>
         </button>
       </div>
     </div>
