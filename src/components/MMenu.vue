@@ -174,6 +174,7 @@ function playTrajectory(el: Element, done: () => void, opening: boolean) {
   finishLeave = opening ? null : () => { cancelActive?.(); cancelActive = null; finishLeave = null; done() }
 }
 function panelEnter(el: Element, done: () => void) {
+  placeY(el as HTMLElement)
   placeX(el as HTMLElement)
   playTrajectory(el, done, true)
 }
@@ -226,22 +227,40 @@ function computePos() {
   if (!triggerEl.value) return
   const rect = triggerEl.value.getBoundingClientRect()
   anchorRect = rect
-  const spaceBelow = window.innerHeight - rect.bottom - 8
-  openAbove.value = spaceBelow < 200 && rect.top > spaceBelow
-
-  const style: Record<string, string> = {
-    maxHeight: `${Math.min(openAbove.value ? rect.top - 12 : spaceBelow, 400)}px`,
+  // Below for now, at full height so the enter hook can measure it; placeY() picks the side
+  openAbove.value = false
+  dropStyle.value = {
+    maxHeight: `${MAX_HEIGHT}px`,
     maxWidth: `${window.innerWidth - 2 * POPUP_MARGIN}px`,
     left: '0px',
+    top: `${rect.bottom + GAP}px`,
   }
+}
 
-  if (openAbove.value) {
-    style.bottom = `${window.innerHeight - rect.top + 4}px`
-  } else {
-    style.top = `${rect.bottom + 4}px`
+const GAP = 4
+const MAX_HEIGHT = 400
+// The vertical side, once the panel can be measured (Compose's DropdownMenuPositionProvider: below if the whole
+// menu fits there, else above if it fits there, else the roomier side, scrolling). Deciding from the trigger
+// alone (it used to open above only with under 200px below) opened a taller menu below and made it scroll.
+function placeY(el: HTMLElement) {
+  if (!anchorRect || !navBox.value) return
+  const height = Math.min(navBox.value.scrollHeight, MAX_HEIGHT)
+  const below = window.innerHeight - anchorRect.bottom - GAP - POPUP_MARGIN
+  const above = anchorRect.top - GAP - POPUP_MARGIN
+  openAbove.value = height > below && (height <= above || above > below)
+  const style: Record<string, string> = {
+    ...dropStyle.value,
+    maxHeight: `${Math.min(openAbove.value ? above : below, MAX_HEIGHT)}px`,
   }
-
+  delete style.top
+  delete style.bottom
+  if (openAbove.value) style.bottom = `${window.innerHeight - anchorRect.top + GAP}px`
+  else style.top = `${anchorRect.bottom + GAP}px`
   dropStyle.value = style
+  // Now, not on the next render: the enter animation starts this frame
+  el.style.top = style.top ?? ''
+  el.style.bottom = style.bottom ?? ''
+  navBox.value.style.maxHeight = style.maxHeight!
 }
 
 // Keeps the panel on screen (Compose's DropdownMenuPositionProvider, see _popupPosition.ts): aligned with the

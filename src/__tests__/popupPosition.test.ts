@@ -84,6 +84,10 @@ describe('MMenu stays on screen', () => {
   })
 
   it('opening above grows from the bottom', async () => {
+    // A 120px menu doesn't fit in the 8px below the trigger, but does above it
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('overscroll-contain') ? 120 : 0
+    })
     const panel = await open(rect(10, 650, 30, 30))
     expect(panel.style.bottom).toBe('54px')
     expect(panel.style.transformOrigin).toBe('left bottom')

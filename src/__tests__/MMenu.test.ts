@@ -278,3 +278,55 @@ describe('MMenu flyout submenus follow the variant', () => {
     w.unmount()
   })
 })
+
+describe('MMenu vertical side', () => {
+  const desc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollHeight')
+  beforeEach(() => {
+    document.body.innerHTML = ''
+    // The panel's content is 276px tall (the nav box is the overscroll-contain scroller)
+    Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
+      configurable: true,
+      get() { return (this as HTMLElement).classList.contains('overscroll-contain') ? 276 : 0 },
+    })
+  })
+  afterEach(() => {
+    if (desc) Object.defineProperty(HTMLElement.prototype, 'scrollHeight', desc)
+  })
+
+  async function openAt(top: number) {
+    const wrapper = mount(
+      defineComponent({
+        setup: () => () =>
+          h(MMenu, null, {
+            trigger: () => h('button', { class: 'trigger' }, 'open'),
+            default: () => h(MMenuItem, null, () => 'Item'),
+          }),
+      }),
+      { attachTo: document.body, global: { stubs: { transition: false } } },
+    )
+    const trigger = document.querySelector<HTMLElement>('.trigger')!.parentElement!
+    trigger.getBoundingClientRect = () => ({ top, bottom: top + 40, left: 100, right: 200, width: 100, height: 40, x: 100, y: top, toJSON() {} }) as DOMRect
+    document.querySelector<HTMLElement>('.trigger')!.click()
+    await nextTick()
+    await nextTick()
+    const panel = document.querySelector<HTMLElement>('.z-500')!
+    const box = panel.querySelector<HTMLElement>('.overscroll-contain')!
+    return { wrapper, panel, box }
+  }
+
+  it('opens above when the whole menu fits there but not below (no scrolling)', async () => {
+    // 768px window, trigger at 488–528: 232px below, 476px above
+    const { wrapper, panel, box } = await openAt(488)
+    expect(panel.style.bottom).not.toBe('')
+    expect(panel.style.top).toBe('')
+    expect(parseFloat(box.style.maxHeight)).toBeGreaterThanOrEqual(276)
+    wrapper.unmount()
+  })
+
+  it('opens below when it fits there', async () => {
+    const { wrapper, panel } = await openAt(100)
+    expect(panel.style.top).toBe('144px')
+    expect(panel.style.bottom).toBe('')
+    wrapper.unmount()
+  })
+})
