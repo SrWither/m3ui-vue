@@ -4,6 +4,7 @@ import { mount } from '@vue/test-utils'
 import MMenu from '../components/MMenu.vue'
 import MContextMenu from '../components/MContextMenu.vue'
 import MMenuItem from '../components/MMenuItem.vue'
+import MMenuDivider from '../components/MMenuDivider.vue'
 
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 // Long enough for the open spring to finish, so the close has real distance to cover
@@ -183,5 +184,97 @@ describe('menus on the Escape stack', () => {
     escape()
     expect(dialog.emitted('update:modelValue')).toEqual([[false]])
     dialog.unmount()
+  })
+})
+
+describe('MMenu color', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  async function openMenu(color?: 'standard' | 'vibrant') {
+    const wrapper = mount(
+      defineComponent({
+        setup: () => () =>
+          h(MMenu, { color }, {
+            trigger: () => h('button', { class: 'trigger' }, 'open'),
+            default: () => [
+              h(MMenuItem, { icon: 'edit', class: 'plain' }, () => 'Edit'),
+              h(MMenuItem, { selected: true, class: 'sel' }, () => 'Grid'),
+            ],
+          }),
+      }),
+      { attachTo: document.body, global: { stubs: { transition: false } } },
+    )
+    document.querySelector<HTMLElement>('.trigger')!.click()
+    await nextTick()
+    return wrapper
+  }
+  const control = (cls: string) => document.querySelector(`.${cls} > button`)!
+
+  it('standard: surface-container panel, tertiary-container selected item', async () => {
+    const w = await openMenu()
+    expect(document.querySelector('.bg-surface-container')).not.toBeNull()
+    expect(document.querySelector('.bg-tertiary-container')).toBe(control('sel'))
+    expect(control('plain').querySelector('.material-symbols-outlined, i, span')!.className).toContain('text-on-surface-variant')
+    w.unmount()
+  })
+
+  it('vibrant: tertiary-container panel, solid tertiary selected item, on-tertiary-container content', async () => {
+    const w = await openMenu('vibrant')
+    expect(document.querySelector('.bg-surface-container')).toBeNull()
+    expect(document.querySelector('.bg-tertiary-container')).not.toBeNull()
+    expect(control('sel').className).toContain('bg-tertiary text-on-tertiary')
+    expect(control('plain').className).toContain('text-on-tertiary-container')
+    expect(control('plain').innerHTML).toContain('group-hover:text-tertiary')
+    w.unmount()
+  })
+})
+
+describe('MMenu flyout submenus follow the variant', () => {
+  beforeEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  async function openSub(variant: 'standard' | 'expressive') {
+    const wrapper = mount(
+      defineComponent({
+        setup: () => () =>
+          h(MMenu, { variant }, {
+            trigger: () => h('button', { class: 'trigger' }, 'open'),
+            default: () => h(MMenuItem, { class: 'parent' }, {
+              default: () => 'Sort by',
+              children: () => [
+                h(MMenuItem, { class: 'a' }, () => 'Name'),
+                h(MMenuDivider, { gap: true }),
+                h(MMenuItem, { class: 'b' }, () => 'Date'),
+              ],
+            }),
+          }),
+      }),
+      { attachTo: document.body, global: { stubs: { transition: false } } },
+    )
+    document.querySelector<HTMLElement>('.trigger')!.click()
+    await nextTick()
+    document.querySelector<HTMLElement>('.parent > button')!.click()
+    await nextTick()
+    return wrapper
+  }
+
+  it('expressive: 16dp corners and one box per gap group', async () => {
+    const w = await openSub('expressive')
+    const sub = document.querySelector('.m3-submenu')!
+    expect(sub.className).toContain('rounded-lg')
+    expect(sub.querySelectorAll('.rounded-lg.shadow-elevation-2')).toHaveLength(2)
+    expect(sub.querySelector('hr')).toBeNull()
+    w.unmount()
+  })
+
+  it('standard: 4dp corners, gap divider stays a line', async () => {
+    const w = await openSub('standard')
+    const sub = document.querySelector('.m3-submenu')!
+    expect(sub.className).toContain('rounded-xs')
+    expect(sub.querySelector('hr')).not.toBeNull()
+    w.unmount()
   })
 })

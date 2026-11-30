@@ -6,9 +6,9 @@
  * @slot trigger The element that opens the menu when clicked; `open` tells whether it's open.
  * @slot default The menu's items (MMenuItem, MMenuDivider or your own markup); `close()` closes the menu.
  */
-import { computed, Fragment, inject, nextTick, onMounted, onUnmounted, provide, ref, useSlots, watch, type VNode } from 'vue'
+import { computed, inject, nextTick, onMounted, onUnmounted, provide, ref, useSlots, watch, type VNode } from 'vue'
 import MIcon from './MIcon.vue'
-import MMenuDivider from './MMenuDivider.vue'
+import { splitMenuGroups } from '../composables/_menuGroups'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import { useMenuNav } from '../composables/_useMenuNav'
 import { POPUP_MARGIN, dropdownX } from '../composables/_popupPosition'
@@ -42,29 +42,17 @@ const props = withDefaults(
     // `<MMenuDivider gap />` to split the panel into independently-rounded
     // groups with a visible gap between them, instead of a plain line.
     variant?: 'standard' | 'expressive'
+    /**
+     * Color scheme. `'standard'` is surface based; `'vibrant'` (Compose's `MenuDefaults.itemVibrantColors`,
+     * `VibrantMenuTokens`) is tertiary based: tertiary-container panel, and selected/checked items in solid
+     * tertiary. Vibrant menus stand out more, so use them sparingly
+     */
+    color?: 'standard' | 'vibrant'
   }>(),
-  { align: 'end', submenuMode: 'flyout', variant: 'standard' },
+  { align: 'end', submenuMode: 'flyout', variant: 'standard', color: 'standard' },
 )
 
 const slots = useSlots()
-
-function flattenVNodes(vnodes: VNode[]): VNode[] {
-  const out: VNode[] = []
-  for (const vnode of vnodes) {
-    if (vnode.type === Fragment && Array.isArray(vnode.children)) {
-      out.push(...flattenVNodes(vnode.children as VNode[]))
-    } else {
-      out.push(vnode)
-    }
-  }
-  return out
-}
-
-function isGapDivider(vnode: VNode): boolean {
-  if (vnode.type !== MMenuDivider) return false
-  const gap = (vnode.props as { gap?: unknown } | null)?.gap
-  return gap === '' || gap === true || gap === 'true'
-}
 
 // Splits the default slot's content into groups at each `<MMenuDivider gap />`
 // — only used by the 'expressive' variant to render independently-rounded
@@ -72,13 +60,7 @@ function isGapDivider(vnode: VNode): boolean {
 // divider inside a single group, same as 'standard'.
 const groups = computed(() => {
   if (props.variant !== 'expressive') return null
-  const raw = flattenVNodes((slots.default?.({ close }) ?? []) as VNode[])
-  const result: VNode[][] = [[]]
-  for (const vnode of raw) {
-    if (isGapDivider(vnode)) result.push([])
-    else result[result.length - 1]!.push(vnode)
-  }
-  return result.filter(g => g.length > 0)
+  return splitMenuGroups((slots.default?.({ close }) ?? []) as VNode[])
 })
 const isGrouped = computed(() => !!groups.value && groups.value.length > 1)
 
@@ -324,6 +306,9 @@ function close() {
 }
 
 provide('m-menu-close', close)
+provide('m-menu-color', computed(() => props.color))
+provide('m-menu-variant', computed(() => props.variant))
+const panelBg = computed(() => (props.color === 'vibrant' ? 'bg-tertiary-container' : 'bg-surface-container'))
 provide('m-menu-nav', { mode: props.submenuMode, push: pushNav })
 defineExpose({ close, open })
 
@@ -402,7 +387,7 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
           class="overflow-hidden"
           :class="[
             variant === 'expressive' ? 'rounded-lg' : 'rounded-xs',
-            isGrouped ? '' : 'bg-surface-container',
+            isGrouped ? '' : panelBg,
           ]"
         >
           <div
@@ -416,7 +401,8 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
                 <!-- Back: a header row in the menu's own item metrics, labelled like an M3 menu group, then a divider -->
                 <button
                   type="button"
-                  class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                  class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                  :class="color === 'vibrant' ? 'text-on-tertiary-container hover:bg-on-tertiary-container/8' : 'text-on-surface-variant hover:bg-on-surface/8'"
                   @click="popNav"
                 >
                   <MIcon name="arrow_back" :size="20" class="shrink-0" />
@@ -428,7 +414,7 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
               <div v-else key="root">
                 <div v-if="isGrouped" class="flex flex-col gap-1 px-1.5">
                   <div v-for="(group, i) in groups" :key="i" class="rounded-lg shadow-elevation-2">
-                    <div class="overflow-hidden rounded-lg bg-surface-container">
+                    <div class="overflow-hidden rounded-lg" :class="panelBg">
                       <component :is="() => group" />
                     </div>
                   </div>

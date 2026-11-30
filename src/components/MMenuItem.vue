@@ -15,7 +15,8 @@
  *   with #children, since clicking those just opens/toggles the submenu instead.
  * @event update:checked Emitted on click when `checked` is set, with the new value — powers v-model:checked
  */
-import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch, type VNode } from 'vue'
+import { splitMenuGroups } from '../composables/_menuGroups'
 import MIcon from './MIcon.vue'
 import { isRtl } from '../composables/_rtl'
 import { FAST_EFFECTS, FAST_SPATIAL, useSpring } from '../composables/_useSpring'
@@ -115,6 +116,24 @@ useSpring(
 const tag = computed(() => props.to ? 'RouterLink' : 'button')
 const hasChildren = computed(() => !!slots.children)
 const menuClose = inject<(() => void) | null>('m-menu-close', null)
+// The parent menu's `color`: 'vibrant' (VibrantMenuTokens) puts the items on tertiary-container, selected ones on
+// solid tertiary, and turns the leading icon tertiary while hovered or pressed
+const menuColor = inject<{ value: 'standard' | 'vibrant' } | null>('m-menu-color', null)
+const vibrant = computed(() => menuColor?.value === 'vibrant')
+const panelBg = computed(() => (vibrant.value ? 'bg-tertiary-container' : 'bg-surface-container'))
+// A flyout submenu takes the parent menu's variant: expressive gives it 16dp corners and splits it into groups
+// at each <MMenuDivider gap />, like the root panel
+const menuVariant = inject<{ value: 'standard' | 'expressive' } | null>('m-menu-variant', null)
+const expressive = computed(() => menuVariant?.value === 'expressive')
+const subGroups = computed(() => (expressive.value ? splitMenuGroups((slots.children?.() ?? []) as VNode[]) : null))
+const subGrouped = computed(() => !!subGroups.value && subGroups.value.length > 1)
+const iconClass = computed(() => {
+  if (selectable.value && on.value) return ''
+  if (!selectable.value && props.danger) return 'text-error'
+  if (!vibrant.value) return 'text-on-surface-variant'
+  return props.disabled ? 'text-on-tertiary-container' : 'text-on-tertiary-container group-hover:text-tertiary group-active:text-tertiary'
+})
+const mutedClass = computed(() => (vibrant.value ? 'text-on-tertiary-container' : 'text-on-surface-variant'))
 const nav = inject<{
   mode: 'flyout' | 'push'
   push: (entry: { icon?: string, header?: () => any, content?: () => any }) => void
@@ -224,18 +243,22 @@ function onSubPointerLeave(e: PointerEvent) {
       :type="to ? undefined : 'button'"
       :role="selectable ? (checkable ? 'menuitemcheckbox' : 'menuitemradio') : undefined"
       :aria-checked="selectable ? on : undefined"
-      class="flex items-center gap-3 py-2.5 text-start text-body-large transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+      class="group flex items-center gap-3 py-2.5 text-start text-body-large transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
       :class="selectable
         ? [
           'relative mx-1 w-[calc(100%-0.5rem)] px-3 duration-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity',
-          on ? 'bg-tertiary-container text-on-tertiary-container' : 'text-on-surface',
+          on
+            ? (vibrant ? 'bg-tertiary text-on-tertiary' : 'bg-tertiary-container text-on-tertiary-container')
+            : (vibrant ? 'text-on-tertiary-container' : 'text-on-surface'),
           disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer hover:before:opacity-[0.08] active:before:opacity-[0.12]',
         ]
         : [
           'w-full px-4',
-          disabled ? 'cursor-not-allowed opacity-[0.38] text-on-surface' : 'cursor-pointer',
+          disabled ? ['cursor-not-allowed opacity-[0.38]', vibrant ? 'text-on-tertiary-container' : 'text-on-surface'] : 'cursor-pointer',
           !disabled && danger ? 'text-error hover:bg-error/8' : '',
-          !disabled && !danger ? 'text-on-surface hover:bg-on-surface/8' : '',
+          !disabled && !danger
+            ? (vibrant ? 'text-on-tertiary-container hover:bg-on-tertiary-container/8' : 'text-on-surface hover:bg-on-surface/8')
+            : '',
         ]"
       :disabled="disabled || undefined"
       :aria-haspopup="hasChildren ? 'menu' : undefined"
@@ -249,7 +272,7 @@ function onSubPointerLeave(e: PointerEvent) {
       <span
         v-else-if="$slots.icon"
         class="flex size-5 shrink-0 items-center justify-center"
-        :class="selectable ? (on ? '' : 'text-on-surface-variant') : danger ? 'text-error' : 'text-on-surface-variant'"
+        :class="iconClass"
       >
         <slot name="icon" :on="on" />
       </span>
@@ -259,11 +282,11 @@ function onSubPointerLeave(e: PointerEvent) {
         :filled="on && !onIcon"
         :size="20"
         class="shrink-0"
-        :class="selectable ? (on ? '' : 'text-on-surface-variant') : danger ? 'text-error' : 'text-on-surface-variant'"
+        :class="iconClass"
       />
       <span class="flex-1"><slot /></span>
-      <span v-if="shortcut && !hasChildren" class="ms-4 shrink-0 text-label-small text-on-surface-variant opacity-60">{{ shortcut }}</span>
-      <MIcon v-if="hasChildren" name="chevron_right" :size="18" class="shrink-0 text-on-surface-variant" />
+      <span v-if="shortcut && !hasChildren" class="ms-4 shrink-0 text-label-small opacity-60" :class="mutedClass">{{ shortcut }}</span>
+      <MIcon v-if="hasChildren" name="chevron_right" :size="18" class="shrink-0" :class="mutedClass" />
     </component>
 
     <!-- Submenu (flyout variant only — "push" mode is rendered by the root MMenu/MContextMenu panel) -->
@@ -277,14 +300,22 @@ function onSubPointerLeave(e: PointerEvent) {
       >
         <div
           v-if="showSub"
-          class="m3-submenu min-w-44 rounded-xs shadow-elevation-2"
+          class="m3-submenu min-w-44"
+          :class="[expressive ? 'rounded-lg' : 'rounded-xs', subGrouped ? '' : 'shadow-elevation-2']"
           :style="subStyle"
           @pointerleave="onSubPointerLeave"
         >
           <!-- overflow-hidden lives here, separate from shadow-elevation-2 above —
                overflow-hidden clips an element's own box-shadow too -->
-          <div class="overflow-hidden rounded-xs bg-surface-container py-1">
-            <slot name="children" />
+          <div class="overflow-hidden py-1" :class="[expressive ? 'rounded-lg' : 'rounded-xs', subGrouped ? '' : panelBg]">
+            <div v-if="subGrouped" class="flex flex-col gap-1 px-1.5">
+              <div v-for="(group, i) in subGroups" :key="i" class="rounded-lg shadow-elevation-2">
+                <div class="overflow-hidden rounded-lg" :class="panelBg">
+                  <component :is="() => group" />
+                </div>
+              </div>
+            </div>
+            <slot v-else name="children" />
           </div>
         </div>
       </Transition>
