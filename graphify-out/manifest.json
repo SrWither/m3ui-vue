@@ -912,9 +912,9 @@
     "semantic_hash": "c9cb865900a728edfc6aed66b5f3af43"
   },
   "src/components/MCarousel.vue": {
-    "mtime": 1795981609.3836925,
-    "seen": 1795982883.2998188,
-    "ast_hash": "863efaed5613c100107d1dbfff31d8c2",
+    "mtime": 1795996846.4575222,
+    "seen": 1795997343.2082868,
+    "ast_hash": "ce5688e97e966982a7709e74320766c5",
     "semantic_hash": ""
   },
   "src/components/MCenter.vue": {
@@ -1392,10 +1392,10 @@
     "semantic_hash": ""
   },
   "src/components/MNotificationHost.vue": {
-    "mtime": 1795981677.5418646,
-    "seen": 1795982883.2999187,
-    "ast_hash": "10e4918f0d86d10ad749a6b0708462c4",
-    "semantic_hash": "10e4918f0d86d10ad749a6b0708462c4"
+    "mtime": 1795997016.7121859,
+    "seen": 1795997343.2084866,
+    "ast_hash": "f321c845e6a0d457cceaed3f14d6d084",
+    "semantic_hash": ""
   },
   "src/components/MNumberField.vue": {
     "mtime": 1795981609.4058492,
@@ -1608,9 +1608,9 @@
     "semantic_hash": ""
   },
   "src/components/MSnackbar.vue": {
-    "mtime": 1795981689.198339,
-    "seen": 1795982883.2999578,
-    "ast_hash": "9f45bf22702202203dbc813d3266aef4",
+    "mtime": 1795997016.7100766,
+    "seen": 1795997343.208573,
+    "ast_hash": "c2fef2d160d046c4313175e597f20d1d",
     "semantic_hash": ""
   },
   "src/components/MSpacer.vue": {
