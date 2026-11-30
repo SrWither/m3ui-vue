@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.10.0] - Unreleased
+
+### Added
+- Spacing tokens: M3's spacing scale (`MeasurementTokens`, `space-0` to `space-900` on the 8dp scale, `space-100` = 8px) in `theme.css`, so every Tailwind spacing utility takes them: `p-space-200`, `gap-space-100`, `ms-space-300`, or `var(--spacing-space-200)` in your own CSS. Tailwind's numeric scale stays as it is
+- `MMenu`'s and `MContextMenu`'s `color="vibrant"`, M3's tertiary-based menu colors (`VibrantMenuTokens`): tertiary-container panel, selected or checked items on solid tertiary, and the leading icon turning tertiary on hover. Works with both variants, grouped panels and submenus
+
+### Fixed
+- Flyout submenus of an expressive `MMenu`/`MContextMenu` had the standard look (4dp corners, no groups); they now take the menu's 16dp corners and split into rounded groups at `<MMenuDivider gap />` like the menu itself
+
 ## [1.9.0] - 2026-11-29
 
 ### Added
