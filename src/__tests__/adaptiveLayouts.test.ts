@@ -189,3 +189,170 @@ describe('navigation items with `to`', () => {
   })
 })
 
+
+describe('pane resizing', () => {
+  // Reduced motion: the anchoring spring jumps, so the settled width is there right away
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }))
+    localStorage.clear()
+  })
+
+  const listDetail = (props = {}) =>
+    mount(MListDetail, {
+      props: { resizable: true, ...props },
+      slots: { list: '<p class="list">list</p>', detail: '<p class="detail">detail</p>' },
+      attachTo: document.body,
+    })
+  const drag = async (handle: HTMLElement, dx: number) => {
+    handle.dispatchEvent(new PointerEvent('pointerdown', { clientX: 500, button: 0, bubbles: true }))
+    handle.dispatchEvent(new PointerEvent('pointermove', { clientX: 500 + dx / 2, bubbles: true }))
+    handle.dispatchEvent(new PointerEvent('pointermove', { clientX: 500 + dx, bubbles: true }))
+    handle.dispatchEvent(new PointerEvent('pointerup', { clientX: 500 + dx, bubbles: true }))
+    await nextTick()
+  }
+
+  it('puts a separator between the panes and settles a drag to the closest anchor', async () => {
+    const w = listDetail()
+    await nextTick()
+    const [list, handle] = Array.from(w.element.children) as HTMLElement[]
+    expect(handle!.getAttribute('role')).toBe('separator')
+    expect(handle!.getAttribute('aria-label')).toBe('Resize panes')
+    expect(list!.style.width).toBe('360px')
+    // 1000px wide, 976px for the panes: 360 + 100 = 460 is closest to '50%' (488)
+    await drag(handle!, 100)
+    expect(list!.style.width).toBe('488px')
+    expect(w.emitted('resize')![0]).toEqual(['50%'])
+    w.unmount()
+  })
+
+  it('a tap or Enter goes to the next wider anchor; collapsing a pane hides it', async () => {
+    const w = listDetail()
+    await nextTick()
+    const [list, handle, detail] = Array.from(w.element.children) as HTMLElement[]
+    await drag(handle!, 0)
+    expect(list!.style.width).toBe('412px')
+    handle!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }))
+    await nextTick()
+    expect(list!.style.width).toBe('0px')
+    expect(list!.hasAttribute('inert')).toBe(true)
+    handle!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }))
+    await nextTick()
+    expect(list!.hasAttribute('inert')).toBe(false)
+    expect(detail!.hasAttribute('inert')).toBe(true)
+    w.unmount()
+  })
+
+  it('right to left, dragging toward the start widens the list', async () => {
+    document.documentElement.setAttribute('dir', 'rtl')
+    const w = listDetail()
+    await nextTick()
+    const [list, handle] = Array.from(w.element.children) as HTMLElement[]
+    await drag(handle!, -100)
+    expect(list!.style.width).toBe('488px')
+    document.documentElement.removeAttribute('dir')
+    w.unmount()
+  })
+
+  it('remembers the width under resizeKey', async () => {
+    const w = listDetail({ resizeKey: 'mail' })
+    await nextTick()
+    const handle = w.element.children[1] as HTMLElement
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await nextTick()
+    w.unmount()
+    const again = listDetail({ resizeKey: 'mail' })
+    await nextTick()
+    await nextTick()
+    expect((again.element.children[0] as HTMLElement).style.width).toBe('412px')
+    again.unmount()
+  })
+
+  it('MSupportingPane resizes the supporting pane, which grows toward the start', async () => {
+    const w = mount(MSupportingPane, {
+      props: { resizable: true },
+      slots: { main: '<p>main</p>', supporting: '<p>side</p>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const [, handle, side] = Array.from(w.element.children) as HTMLElement[]
+    expect(side!.style.width).toBe('360px')
+    await drag(handle!, -100)
+    expect(side!.style.width).toBe('488px')
+    handle!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await nextTick()
+    expect(side!.style.width).toBe('412px')
+    w.unmount()
+  })
+
+  it('no handle with one pane', async () => {
+    const w = listDetail()
+    await resize(700)
+    expect(w.find('[role=separator]').exists()).toBe(false)
+    expect((w.element.children[0] as HTMLElement).style.width).toBe('')
+    w.unmount()
+  })
+})
+
+describe('extra pane', () => {
+  const listDetail = (props = {}) =>
+    mount(MListDetail, {
+      props: { showExtra: true, ...props },
+      slots: {
+        list: '<p class="list">list</p>',
+        detail: '<p class="detail">detail</p>',
+        extra: `<template #extra="{ close }"><button class="close" @click="close">x</button></template>`,
+      },
+      attachTo: document.body,
+    })
+  const paneOf = (w: ReturnType<typeof listDetail>, cls: string) => w.find(`.${cls}`).element.parentElement as HTMLElement
+  const shown = (el: HTMLElement) => !el.hasAttribute('inert') && !el.classList.contains('hidden') && !el.classList.contains('invisible')
+
+  it('MListDetail: three panes from 1200px, the list gives way at 840px, alone below', async () => {
+    const w = listDetail()
+    await resize(1300)
+    expect([shown(paneOf(w, 'list')), shown(paneOf(w, 'detail')), shown(paneOf(w, 'close'))]).toEqual([true, true, true])
+    expect(paneOf(w, 'close').style.width).toBe('412px')
+    await resize(1000)
+    expect([shown(paneOf(w, 'list')), shown(paneOf(w, 'detail')), shown(paneOf(w, 'close'))]).toEqual([false, true, true])
+    expect(paneOf(w, 'close').style.width).toBe('360px')
+    await resize(500)
+    expect([shown(paneOf(w, 'list')), shown(paneOf(w, 'detail')), shown(paneOf(w, 'close'))]).toEqual([false, false, true])
+    await w.find('.close').trigger('click')
+    expect(w.emitted('update:showExtra')![0]).toEqual([false])
+    await w.setProps({ showExtra: false })
+    expect(shown(paneOf(w, 'list'))).toBe(true)
+    expect(shown(paneOf(w, 'close'))).toBe(false)
+    w.unmount()
+  })
+
+  it('MListDetail: resizing leaves room for the extra pane', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }))
+    const w = listDetail({ resizable: true })
+    await resize(1300)
+    const handle = w.find('[role=separator]').element as HTMLElement
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }))
+    await nextTick()
+    // 1300 − 412 (extra) − 24 − 24 (handle) = 840 for list + detail; End gives the list all of it
+    expect(paneOf(w, 'list').style.width).toBe('840px')
+    await resize(1000)
+    expect(w.find('[role=separator]').exists()).toBe(false)
+    w.unmount()
+  })
+
+  it('MSupportingPane: the supporting pane gives way with two panes', async () => {
+    const w = mount(MSupportingPane, {
+      props: { showExtra: true },
+      slots: { main: '<p class="main">m</p>', supporting: '<p class="sup">s</p>', extra: '<p class="ex">e</p>' },
+      attachTo: document.body,
+    })
+    await resize(1300)
+    expect([shown(paneOf(w as never, 'main')), shown(paneOf(w as never, 'sup')), paneOf(w as never, 'ex').style.display]).toEqual([true, true, ''])
+    await resize(1000)
+    expect([shown(paneOf(w as never, 'main')), shown(paneOf(w as never, 'sup'))]).toEqual([true, false])
+    await resize(500)
+    expect([shown(paneOf(w as never, 'main')), shown(paneOf(w as never, 'sup')), paneOf(w as never, 'ex').style.display]).toEqual([false, false, ''])
+    await w.setProps({ showExtra: false })
+    expect(paneOf(w as never, 'ex').style.display).toBe('none')
+    w.unmount()
+  })
+})
