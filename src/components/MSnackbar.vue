@@ -153,7 +153,7 @@ const getVariantStyle = (variant: string): VariantStyle =>
           <!-- Countdown progress bar -->
           <div
             v-if="t.duration > 0"
-            class="absolute end-0 bottom-0 start-0 h-0.5 origin-left"
+            class="absolute end-0 bottom-0 start-0 h-0.5 origin-left m3-rtl:origin-right"
             :class="t.color ? 'bg-white/30' : getVariantStyle(t.variant).progress"
             :style="{ animation: `m3-toast-progress ${t.duration}ms linear forwards` }"
           />

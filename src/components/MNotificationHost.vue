@@ -55,7 +55,7 @@ const getStyle = (variant: string) => variantStyles[variant] ?? variantStyles.in
         <Transition name="m3-badge">
           <span
             v-if="n.count >= 2"
-            class="notif-count-badge absolute -top-1.5 -right-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-on-primary shadow-elevation-1"
+            class="notif-count-badge absolute -top-1.5 -end-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-on-primary shadow-elevation-1"
           >
             <Transition name="m3-count" mode="out-in">
               <span :key="n.count">{{ n.count }}</span>

@@ -595,7 +595,7 @@ defineExpose({
       v-for="(item, i) in items"
       :key="i"
       :ref="(el) => (itemEls[i] = el as HTMLElement | null)"
-      class="absolute start-0 top-0 overflow-hidden bg-surface-container-highest"
+      class="absolute left-0 top-0 overflow-hidden bg-surface-container-highest"
       :style="horizontal ? { width: `${itemMainSize}px`, height: '100%' } : { width: '100%', height: `${itemMainSize}px` }"
       role="group"
       :aria-label="itemLabel(i)"
