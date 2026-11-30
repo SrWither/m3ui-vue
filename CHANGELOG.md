@@ -18,6 +18,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`MNavigationDrawer`'s `side` defaults to `'start'`, `MBadge`'s `position` to `'top-end'` and `MMenu`'s `align` to `'end'`: the same as before left to right, mirrored right to left**
 
 ### Fixed
+- **Tooltips on the library's own buttons are the M3 plain tooltip instead of the browser's native `title` box**: `MWindow`'s title bar, `MRichTextEditor`'s toolbar, a collapsed `MNavigationDrawer` (beside the item, toward the content), `MCodeEditor`'s copy button, `MEmojiSelector`, the color pickers' original swatch, `MPosKeypad`, `MProductConfigurator`, `MSeatMap`, `MTrackingTimeline`, the overflow chip of `MMultiSelect`/`MMultiAutocomplete` and the map controls. `MRichTextEditor`'s toolbar buttons and `MCodeEditor`'s copy button get an accessible name (the `title` was their only one), and `MCodeEditor`'s copy text is translated (new `codeCopy`/`codeCopied` locale keys)
 - A page with `dir="rtl"` was shifted sideways as a whole, with a horizontal scrollbar, as soon as the stylesheet loaded: `MListDetail`'s right-to-left pane offsets were applied to `<html>` instead of the panes
 
 ## [1.8.1] - 2026-11-28
