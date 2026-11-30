@@ -1,17 +1,17 @@
 # Graph Report - m3ui-vue  (2026-11-29)
 
 ## Corpus Check
-- 597 files · ~660,028 words
+- 598 files · ~660,816 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .css 3)
 
 ## Summary
-- 8647 nodes · 17059 edges · 390 communities (319 shown, 71 thin omitted)
+- 8660 nodes · 17078 edges · 364 communities (307 shown, 57 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 864 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `152d0cfe`
+- Built from commit: `1961f74e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,12 +42,12 @@
 - MScheduler
 - MShader Renderer
 - flow.ts
-- map.ts
-- MMap Core (maplibre)
+- MMapHover.vue
+- MScheme.vue
 - MGantt.vue
 - MMultiSelect
 - Layout Primitives (MBox/MText)
-- MConfirmDialog.vue
+- MDateRangePicker.vue
 - Carousel Keyline Strategy
 - MSeekBar Core
 - MCalendarHeatmap.vue
@@ -63,7 +63,7 @@
 - MMapCluster.vue
 - exports
 - MMenu
-- ResourceTimelineContext
+- _colorUtils.ts
 - MMap.test.ts
 - MCreditCardInput.vue
 - flowFormats.ts
@@ -77,7 +77,7 @@
 - MMenuItem
 - MScrollField
 - MSelect
-- MSimpleCarousel
+- MSimpleCarousel.vue
 - MTopAppBar
 - Progress Bars & Page Progress
 - MCircleProgressBar
@@ -90,7 +90,7 @@
 - useFireworks.ts
 - _MFilterGroup.vue
 - useLocale.ts
-- MFormRenderer.vue
+- fieldsValidation.test.ts
 - _MPdfPage.vue
 - ganttSchedule.ts
 - MBottomSheetScaffold.vue
@@ -102,8 +102,8 @@
 - FloorPlanContext
 - MDashboardGrid.vue
 - _MFlowNodeShell.vue
-- vue
-- MMapSearch.vue
+- MTagInput.vue
+- map.ts
 - MFlowMinimap.vue
 - MAudioPlayer.vue
 - useColorPalette.ts
@@ -113,7 +113,7 @@
 - MFormBuilder.vue
 - MTour
 - FlowContext
-- MJsonViewer.vue
+- ganttFormats.ts
 - MIconButton
 - MCronField.vue
 - MAddressField.vue
@@ -156,21 +156,21 @@
 - emit
 - MMeterGroup.vue
 - startTransfer
-- MSlider Centered Geometry
+- MNavigationSuite.vue
 - MTabs.vue
 - vScrollElevation.ts
 - Type Build Config
-- MFloorPlan.test.ts
-- ganttFormats.ts
+- MFloorPlanToolbar.vue
+- gantt.ts
 - MMaskField.vue
 - Docs Examples & Gotchas
 - _useFieldValidation.ts
-- _useSpring.ts
+- MTransition.vue
 - MProgressBar.vue
 - MQRCode
 - MPdfSigner.vue
 - _MFlowEdge.vue
-- Release 0.6.0
+- MCommandPalette.vue
 - MChip.vue
 - MList.vue
 - MDialog.vue
@@ -184,28 +184,28 @@
 - MMapLayers.vue
 - MSwipeToDismiss.vue
 - spreadsheetFormula.ts
-- commit
-- MMapRoute.test.ts
+- MSpotlightSearch.vue
+- MExpansionPanel.vue
 - Release 0.1.10
 - MSlider Keyboard
 - MQRScanner.vue
 - plugin.ts
 - pdfMock.ts
-- timeAt
+- _MTreeNode.vue
 - onGridKeydown
 - Release 0.8.6
 - NPM Scripts
 - MTypewriter.vue
 - MAvailabilityCalendar.vue
-- MEmojiButton.vue
+- Release 1.1.0
 - MGrid
-- useConfetti.ts
+- _useScrollLock.ts
 - usePdf.ts
 - MSearchField.vue
 - raw
 - peerDependenciesMeta
 - MPosKeypad.vue
-- MScrollable.vue
+- toDrawSvg
 - MForm.vue
 - MCountdown.vue
 - useToast.ts
@@ -214,7 +214,7 @@
 - MHotkeys.vue
 - MMasonry
 - Keyline Pivot Builder
-- show
+- _useEscapeStack.ts
 - MSlider Tests
 - Base TS Config
 - MAppBarWithSearch.vue
@@ -223,17 +223,17 @@
 - onPointerDown
 - MBeforeAfter.vue
 - MCarousel.test.ts
-- MDateRangePickerModal.vue
+- MTooltip.vue
 - MNotificationCenter.vue
 - phoneNumber.ts
 - MSpinner.vue
 - MVitalsChart.vue
 - usePdf
 - Change Landing Workflow
-- FakePopup
-- useReactions.ts
+- FakeMarker
+- vStateLayer.ts
 - pick
-- useScrollReveal.test.ts
+- useScrollReveal.ts
 - useMap.ts
 - MContainerTransform.test.ts
 - vSwipe.ts
@@ -243,18 +243,18 @@
 - MOrderTicket.vue
 - MTabs.test.ts
 - generate-emoji-data.mjs
-- MSlider Percent Math
+- MList.vue
 - MOrderBook.vue
 - Release 1.0.0
 - Entry Points & Optional Peers
-- onKey
-- fill
+- MBar.vue
+- boxOf
 - MReceipt.vue
 - MVideoPlayer.test.ts
 - MMortgageCalculator.vue
 - MPasswordMeter.vue
-- Slider Active Thumb
-- Slider Track Lengths
+- MKanban.test.ts
+- FakePopup
 - Optional Peer: @codemirror/lang-cpp
 - Release 0.8.1
 - Optional Peer: @codemirror/lang-html
@@ -279,14 +279,14 @@
 - Optional Peer: @tiptap/extension-link
 - Optional Peer: @tiptap/extension-placeholder
 - Optional Peer: @tiptap/extension-text-align
-- MTerminal.test.ts
-- Release 0.8.6
+- MStepper.vue
+- Release 1.1.3
 - Optional Peer: @tiptap/starter-kit
 - Optional Peer: @tiptap/vue-3
 - editable
 - Optional Peer: @xterm/addon-fit
 - Optional Peer: @xterm/xterm
-- Adaptive layouts (useWindowSizeClass, MNavigationSuite, MListDetail, MSupportingPane)
+- _fakeMaplibre.ts
 - MBodyMap.vue
 - TimelineControls
 - MVirtualTable.vue
@@ -296,55 +296,50 @@
 - Release 1.1.0
 - MMapDraw.test.ts
 - Release 1.2.0
-- isoDate
+- .load
 - env.d.ts, @xterm/xterm/css/xterm.css
 - dist/API.md API reference for AI agents
-- MMapTools.test.ts
+- useDevice.ts
 - MExportButton.vue
-- useThemeTokens.ts
+- _themeTransition.ts
 - handleClick
-- MImageCropper.test.ts
+- splitMenuGroups
 - vClickOutside.ts
 - _useSpring.ts
 - MPdfViewer.test.ts
 - Drag-and-drop: Pointer Events + springs + FLIP
-- MSwipeToDismiss.test.ts
-- MCard.vue
+- Evented
+- MCronField.test.ts
 - MDrawLayers.vue
 - DrawContext
 - MFabMenu.vue
-- MRadio.vue
+- xOf
 - @codemirror/commands
 - @codemirror/lang-json
 - MMap
-- MResult.vue
+- MSticky.vue
 - jsbarcode
 - pdfjs-dist
 - MDrawToolbar.vue
-- MResponsive.vue
+- onNestedControl
 - MCountrySelect.vue
 - MAbsolute.vue
-- MShape.vue
-- MPagination.vue
+- measure
+- emoji-names-es.ts
 - vSkeleton.ts
 - record
-- phoneCountry
-- MRelativeTime.vue
+- place
+- emoji-names-fr.ts
 - viewportHints.ts
 - MSpreadsheet.test.ts
-- vReveal.ts
-- MBarcode.vue
-- MCopyButton.vue
+- vLongPress.ts
+- attrsFallthrough.test.ts
+- emoji-names-ko.ts
 - emoji-names-pt.ts
-- MAlert.vue
-- MDragDropList.test.ts
-- _effectCanvas.ts
 - commit
-- stagePoint
-- frame
-- MSplitter.vue
+- animate
 - clampPan
-- MGanttControls.vue
+- MGantt.test.ts
 - generate-emoji-data.mjs
 - Release 0.9.2
 - steps
@@ -358,15 +353,11 @@
 - MAvailabilityCalendar.test.ts
 - publish
 - MCameraCapture.test.ts
-- _carouselStrategy.ts keyline engine
-- MChart.test.ts
-- fmt
-- MMenu.test.ts
+- vue
 - ./barcode
 - ./chart
 - ./code-editor
 - ./draw
-- MSparkline.test.ts
 - ./flow
 - ./gantt
 - ./locales
@@ -382,22 +373,14 @@
 - ./qrcode
 - ./rich-text-editor
 - ./terminal
-- toPx
 - onCopy
 - emoji-names-zh.ts
-- FakeWatcher
-- MDiffViewer.test.ts
-- MNavigationRail.test.ts
-- MOverlay.test.ts
-- MPosKeypad.test.ts
-- MTimeline.test.ts
-- emit
 - el
 - hasClickListener
 - emoji-names-de.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `vue` - 392 edges
+1. `vue` - 393 edges
 2. `vitest` - 195 edges
 3. `@vue/test-utils` - 166 edges
 4. `useLocale()` - 138 edges
@@ -411,14 +394,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `cells` --calls--> `push`  [INFERRED]
   src/components/MAnimatedNumber.vue → .github/workflows/publish.yml
-- `measureLabels` --calls--> `sides`  [INFERRED]
-  src/components/MFloorPlan.vue → src/components/MFlowNode.vue
 - `_carouselStrategy.ts keyline engine` --conceptually_related_to--> `Apache License 2.0 (Copyright 2021 Google LLC)`  [INFERRED]
   CLAUDE.md → scripts/licenses/apache-2.0.txt
 - `Bundled third-party code and dist/THIRD_PARTY_LICENSES.md` --references--> `Apache License 2.0 (Copyright 2021 Google LLC)`  [INFERRED]
   README.md → scripts/licenses/apache-2.0.txt
 - `Bundled third-party code and dist/THIRD_PARTY_LICENSES.md` --references--> `Unicode License v3`  [INFERRED]
   README.md → scripts/licenses/unicode-license-v3.txt
+- `length()` --indirect_call--> `store()`  [INFERRED]
+  src/__tests__/setup.ts → src/components/MEmojiSelector.vue
 
 ## Import Cycles
 - 2-file cycle: `src/components/MSnackbar.vue -> src/composables/useToast.ts -> src/components/MSnackbar.vue`
@@ -432,23 +415,23 @@
 - **Spring motion infrastructure** — claude_raf_spring_convention, claude_spring_substeps, claude_springanimation_composable, claude_web_animations_exception, claude_usesheetmotion [EXTRACTED 1.00]
 - **Bundled third-party code licensing** — readme_third_party_licenses, scripts_licenses_apache_2_0_apache_license_2_0, scripts_licenses_unicode_license_v3_unicode_license_v3, claude_carouselstrategy, scripts_generate_emoji_data [INFERRED 0.85]
 
-## Communities (390 total, 71 thin omitted)
+## Communities (364 total, 57 thin omitted)
 
 ### Community 0 - "vitest"
-Cohesion: 0.03
-Nodes (11): vitest, @vue/test-utils, T0, sampleData, items, items, items, items (+3 more)
+Cohesion: 0.02
+Nodes (17): vitest, @vue/test-utils, options, T0, after, before, sampleData, items (+9 more)
 
 ### Community 1 - "MKanban Board"
-Cohesion: 0.05
-Nodes (58): activate(), announcement, areaEls, boardEl, cancelKeyboard(), cancelPress(), captureRects(), cardEls (+50 more)
+Cohesion: 0.06
+Nodes (53): activate(), announcement, areaEls, boardEl, cancelKeyboard(), cancelPress(), captureRects(), cardEls (+45 more)
 
 ### Community 2 - "MContainerTransform.vue"
-Cohesion: 0.11
-Nodes (15): anchor, anchorElement(), anims, clip, CloseWatcherLike, ctl, mounted, openFromSlot() (+7 more)
+Cohesion: 0.10
+Nodes (29): anchor, anchorElement(), anims, clearRun(), clip, closed(), CloseWatcherLike, ctl (+21 more)
 
 ### Community 3 - "Toolbar & Bottom App Bar"
 Cohesion: 0.07
-Nodes (33): alignClass, animate(), attachScroll(), body, collapsible, colorClasses, expanded, fabBox (+25 more)
+Nodes (34): velocity(), alignClass, animate(), attachScroll(), body, collapsible, colorClasses, expanded (+26 more)
 
 ### Community 4 - "MWindow Desktop Windows"
 Cohesion: 0.07
@@ -475,8 +458,8 @@ Cohesion: 0.08
 Nodes (41): CarouselFlingBehavior, CarouselItem, CarouselVariant, clampIndex(), clampScroll(), currentIndex, emit, endPress() (+33 more)
 
 ### Community 10 - "vTooltip.ts"
-Cohesion: 0.07
-Nodes (22): iSize(), itemStyle(), DrawerItem, open(), props, reposition(), tipEl, tipStyle (+14 more)
+Cohesion: 0.10
+Nodes (14): iSize(), itemStyle(), DrawerItem, TooltipPlacement, TooltipTriggerOptions, addDescribedBy(), close(), open() (+6 more)
 
 ### Community 11 - "MTransferList"
 Cohesion: 0.06
@@ -484,7 +467,7 @@ Nodes (39): activateSource(), activateTarget(), checkedSource, checkedTarget, em
 
 ### Community 12 - "MAutocomplete Dropdown"
 Cohesion: 0.06
-Nodes (46): activeOption, closeDropdown(), computeDropPos(), { debounced: setFilterQuery }, { debounced: setModalFilterQuery }, displayValue, dropdownEl, dropPos (+38 more)
+Nodes (45): activeOption, closeDropdown(), computeDropPos(), { debounced: setFilterQuery }, { debounced: setModalFilterQuery }, displayValue, dropdownEl, dropPos (+37 more)
 
 ### Community 13 - "MLoadingIndicator Shapes"
 Cohesion: 0.06
@@ -496,31 +479,31 @@ Nodes (44): animateTo(), beginDrag(), bindModal(), close(), collapsedRef, Drawer
 
 ### Community 15 - "Rich Text Editor (tiptap)"
 Cohesion: 0.04
-Nodes (30): @tiptap/extension-color@^3.35.0, @tiptap/extension-image@^3.35.0, @tiptap/extension-text-align@^3.35.0, @tiptap/extension-underline@^3.35.0, @tiptap/starter-kit@^3.35.0, @tiptap/vue-3@^3.35.0, @tiptap/extension-color, @tiptap/extension-image (+22 more)
+Nodes (30): @tiptap/extension-image@^3.35.0, @tiptap/extension-link@^3.35.0, @tiptap/extension-text-align@^3.35.0, @tiptap/extension-text-style@^3.35.0, @tiptap/starter-kit@^3.35.0, @tiptap/vue-3@^3.35.0, @tiptap/extension-image, @tiptap/extension-link (+22 more)
 
 ### Community 16 - "MDragDropList"
-Cohesion: 0.10
-Nodes (32): activate(), announcement, cancelKeyboard(), cancelPress(), commit(), draggingId, DragState, emit (+24 more)
+Cohesion: 0.08
+Nodes (33): activate(), announcement, cancelKeyboard(), cancelPress(), commit(), DragDropItem, draggingId, DragState (+25 more)
 
 ### Community 17 - "MFlow.vue"
 Cohesion: 0.03
-Nodes (114): addEdges(), addNodes(), announce(), announcement, applyRemove(), applySnapshot(), asArray(), branching (+106 more)
+Nodes (108): addEdges(), addNodes(), announce(), announcement, applyRemove(), applySnapshot(), asArray(), branching (+100 more)
 
 ### Community 18 - "Publish Workflow"
 Cohesion: 0.10
 Nodes (17): Cell, Column, columns, DATE_DIGITS, durationParts(), frame(), initialStyles, kind (+9 more)
 
 ### Community 19 - "MImageCropper.vue"
-Cohesion: 0.07
-Nodes (27): box, CropAspect, CropOutputOptions, crossOrigin, dragging, fit, flip, frame (+19 more)
+Cohesion: 0.05
+Nodes (45): chairsOf(), animateTo(), applyRotation(), box, clampRect(), commit(), CropAspect, CropOutputOptions (+37 more)
 
 ### Community 20 - "MListItem"
 Cohesion: 0.05
 Nodes (37): activeIconClass, activeTextClass, childrenId, containerClasses, expressiveRadii, focused, hasDivider, hovered (+29 more)
 
 ### Community 21 - "MSlider Core"
-Cohesion: 0.05
-Nodes (35): activeColorMap, displayValue, dragging, endDotHidden, endPieceHidden, focused, focusedThumb, freePct (+27 more)
+Cohesion: 0.04
+Nodes (59): activeColorMap, centeredActiveSize(), centeredActiveStart(), centeredFarInactiveSize(), centeredNearInactiveSize(), centerPct, clampedPos(), ct (+51 more)
 
 ### Community 22 - "Code Editor (CodeMirror)"
 Cohesion: 0.08
@@ -536,19 +519,19 @@ Nodes (33): activeRenderer, canvasRef, containerRef, createWebGLBackend(), build
 
 ### Community 25 - "flow.ts"
 Cohesion: 0.07
-Nodes (55): pathFor(), FlowDotExportOptions, FlowExportOptions, FlowGraph, FlowImportOptions, FlowLayout, FlowLayoutDirection, FlowLayoutOptions (+47 more)
+Nodes (52): pathFor(), FlowDotExportOptions, FlowExportOptions, FlowGraph, FlowImportOptions, FlowLayout, FlowLayoutDirection, FlowLayoutOptions (+44 more)
 
-### Community 26 - "map.ts"
-Cohesion: 0.10
-Nodes (30): t, bind(), bound, corner, emit, hoverLayers, leave(), lngLat (+22 more)
+### Community 26 - "MMapHover.vue"
+Cohesion: 0.08
+Nodes (22): MapControlPosition, credits, end, html, maxWidth, { on, onReady }, open, props (+14 more)
 
-### Community 27 - "MMap Core (maplibre)"
-Cohesion: 0.07
-Nodes (30): activeTool, added, container, context, ControlName, CONTROLS, emit, hideTip() (+22 more)
+### Community 27 - "MScheme.vue"
+Cohesion: 0.09
+Nodes (21): @material/material-color-utilities@^0.4.0, @material/material-color-utilities, activeSeed, emit, imageSeed, imageSeeds, paletteAttr, paletteSeed (+13 more)
 
 ### Community 28 - "MGantt.vue"
 Cohesion: 0.02
-Nodes (133): activate(), addTasks(), addWindow(), allColumns, announce(), axis, barAt(), barEls (+125 more)
+Nodes (131): activate(), addTasks(), addWindow(), allColumns, announce(), axis, barAt(), barEls (+123 more)
 
 ### Community 29 - "MMultiSelect"
 Cohesion: 0.07
@@ -558,25 +541,25 @@ Nodes (37): chipsExpanded, close(), computeDropPos(), displayChips, dropdownEl, 
 Cohesion: 0.06
 Nodes (30): MBox, MText, Release 0.1.9, classes, elevationClasses, paddingClasses, props, roundedClasses (+22 more)
 
-### Community 31 - "MConfirmDialog.vue"
-Cohesion: 0.33
-Nodes (4): MConfirmDialog, emit, locale, props
+### Community 31 - "MDateRangePicker.vue"
+Cohesion: 0.07
+Nodes (24): clear(), DateRange, displayValue, dropPos, emit, hovered, localeStrings, onFocusOut (+16 more)
 
 ### Community 32 - "Carousel Keyline Strategy"
 Cohesion: 0.10
 Nodes (30): strategy, Alignment, Arrangement, arrangementCost(), calculateMediumChildSize(), createCenterAlignedKeylineList(), createLeftAlignedKeylineList(), EMPTY (+22 more)
 
 ### Community 33 - "MSeekBar Core"
-Cohesion: 0.06
-Nodes (33): baseAt, bubbleEl, bubbleW, bufferedRanges, chapterAt(), colors, current, dur (+25 more)
+Cohesion: 0.05
+Nodes (60): advancing(), ampTarget(), baseAt, begin(), bubbleEl, bubbleW, bufferedRanges, chapterAt() (+52 more)
 
 ### Community 34 - "MCalendarHeatmap.vue"
 Cohesion: 0.07
 Nodes (31): baseColor, Cell, cellAt(), dateFormat, emit, focusDate, grid, HeatmapCell (+23 more)
 
 ### Community 35 - "Changelog Concepts & Mechanisms"
-Cohesion: 0.12
-Nodes (26): CHANGELOG, createM3UI, MDataTable, MLightbox, MScheduler, MShader, MTimePicker, Release 0.1.0 (+18 more)
+Cohesion: 0.10
+Nodes (31): CHANGELOG, Contrast levels, createM3UI, dist/API.md, MDataTable, MHotkeys, MLightbox, MNotificationHost (+23 more)
 
 ### Community 36 - "API.md Generator"
 Cohesion: 0.05
@@ -595,12 +578,12 @@ Cohesion: 0.10
 Nodes (20): chart.js@^4.6.1, vue-chartjs@^5.3.7, chart.js, vue-chartjs, chartComponent, ChartType, componentMap, deepMerge() (+12 more)
 
 ### Community 40 - "_MColorPanel.vue"
-Cohesion: 0.05
-Nodes (55): a, alphaEl, alphaField, areaEl, canEyedrop, clamp(), commit(), dragging (+47 more)
+Cohesion: 0.06
+Nodes (48): a, alphaEl, alphaField, areaEl, canEyedrop, clamp(), commit(), dragging (+40 more)
 
 ### Community 41 - "MEmojiSelector.vue"
-Cohesion: 0.04
-Nodes (40): activeSection, cancelPress(), categoryLabel, englishNames, firstKey, focusKey, gridColumns, gridEl (+32 more)
+Cohesion: 0.05
+Nodes (37): activeSection, cancelPress(), categoryLabel, englishNames, firstKey, focusKey, gridColumns, gridEl (+29 more)
 
 ### Community 42 - "MTimePickerModal"
 Cohesion: 0.09
@@ -620,15 +603,15 @@ Nodes (5): exports, ./palettes, ./palettes-contrast, ./styles, ./theme
 
 ### Community 46 - "MMenu"
 Cohesion: 0.09
-Nodes (29): close(), computePos(), dropdownEl, dropStyle, flattenVNodes(), focusableItems(), focusFirstItem(), groups (+21 more)
+Nodes (29): close(), computePos(), dropdownEl, dropStyle, focusableItems(), focusFirstItem(), groups, isGrouped (+21 more)
 
-### Community 47 - "ResourceTimelineContext"
-Cohesion: 0.08
-Nodes (9): GanttScale, RESOURCE_TIMELINE_KEY, ResourceTimelineContext, TimelineEvent, TimelineResource, useResourceTimeline(), events(), resources (+1 more)
+### Community 47 - "_colorUtils.ts"
+Cohesion: 0.12
+Nodes (23): cancel(), confirm(), draft, emit, props, t, defaultColorPresets, Hsl (+15 more)
 
 ### Community 48 - "MMap.test.ts"
-Cohesion: 0.10
-Nodes (14): Control, created, fakeModule, Listener, mountExpanding(), mountMap(), setup(), Style (+6 more)
+Cohesion: 0.12
+Nodes (13): created, mountExpanding(), mountMap(), Style, switchStyle(), frame(), inBubbles(), live() (+5 more)
 
 ### Community 49 - "MCreditCardInput.vue"
 Cohesion: 0.07
@@ -639,56 +622,56 @@ Cohesion: 0.09
 Nodes (39): absolute(), asDirection(), DOT_EDGE_OWN, DOT_KEYWORDS, DOT_NODE_OWN, dotAttrs(), dotColor(), dotEdge() (+31 more)
 
 ### Community 51 - "MMapMeasure.vue"
-Cohesion: 0.08
-Nodes (46): clear(), collection(), corner, count, draft, emit, ensureLayers(), Feature (+38 more)
+Cohesion: 0.07
+Nodes (56): build(), clear(), collection(), corner, count, draft, emit, ensureLayers() (+48 more)
 
 ### Community 52 - "MNavigationRail"
 Cohesion: 0.12
-Nodes (26): close(), emit, expandedWidth, finishSlide(), itemLink, longestLabel, measureLabels(), onPanelEnter() (+18 more)
+Nodes (25): close(), emit, expandedWidth, finishSlide(), itemLink, longestLabel, measureLabels(), onPanelEnter() (+17 more)
 
 ### Community 53 - "MMapIdentify.vue"
 Cohesion: 0.07
-Nodes (35): MMapMarker, MMapPopup, maplibre-gl@^6.19.0, maplibre-gl, bindCursor(), emit, enter(), hovered (+27 more)
+Nodes (33): MMapMarker, MMapPopup, maplibre-gl@^6.19.0, maplibre-gl, bindCursor(), emit, enter(), hovered (+25 more)
 
 ### Community 54 - "MTable"
 Cohesion: 0.09
 Nodes (27): MTable, allOnPageSelected, currentPage, emit, emitFetch(), extraCols, hasActions, internalPage (+19 more)
 
 ### Community 55 - "MPhoneInput.vue"
-Cohesion: 0.07
-Nodes (34): active, allCountries, buttonEl, choose(), closeList(), e164, examplePlaceholder, fieldEl (+26 more)
+Cohesion: 0.08
+Nodes (28): active, allCountries, buttonEl, e164, examplePlaceholder, fieldEl, fold(), id (+20 more)
 
 ### Community 56 - "MVideoPlayer.vue"
 Cohesion: 0.04
-Nodes (50): allSources, chapterTitle, compact, emit, errorText, fast, fitClass, flash (+42 more)
+Nodes (62): allSources, chapterTitle, compact, emit, endFast(), errorText, fast, fitClass (+54 more)
 
 ### Community 57 - "MSparkline"
 Cohesion: 0.09
 Nodes (26): areaPath, bars, baselineY, curve(), domain, dotIndex, emit, height (+18 more)
 
 ### Community 58 - "MMenuItem"
-Cohesion: 0.08
-Nodes (25): checkable, controlEl, emit, handleClick(), hasChildren, iconSlotEl, itemEl, menuClose (+17 more)
+Cohesion: 0.07
+Nodes (32): checkable, controlEl, emit, expressive, handleClick(), hasChildren, iconClass, iconSlotEl (+24 more)
 
 ### Community 59 - "MScrollField"
 Cohesion: 0.10
 Nodes (26): animateTo(), custom, emit, EMPHASIS, frame(), itemEls, kick(), mod() (+18 more)
 
 ### Community 60 - "MSelect"
-Cohesion: 0.05
-Nodes (46): labelClasses, labelClasses, labelClasses, labelClasses, labelClasses, computeDropPos(), dropdownEl, dropPos (+38 more)
+Cohesion: 0.06
+Nodes (37): computeDropPos(), dropdownEl, dropPos, emit, eq(), fieldEl, focused, hasValue (+29 more)
 
-### Community 61 - "MSimpleCarousel"
-Cohesion: 0.10
-Nodes (26): activeIndex, activePage, dirSign(), emit, imageTransforms, isPageBased, itemEls, itemStyle() (+18 more)
+### Community 61 - "MSimpleCarousel.vue"
+Cohesion: 0.05
+Nodes (51): onToneKeydown(), onPanelPointerDown(), activeIndex, activePage, dirSign(), emit, imageTransforms, isPageBased (+43 more)
 
 ### Community 62 - "MTopAppBar"
 Cohesion: 0.12
 Nodes (28): attach(), barEl, bigTitleEl, bottomRowEl, collapsedHalf, detach(), expandedHeight, fastOutLinearIn (+20 more)
 
 ### Community 63 - "Progress Bars & Page Progress"
-Cohesion: 0.10
-Nodes (24): MBar, MPageProgress, Release 0.6.2, usePageProgress, emit, hasAnyControl, iconIsImage, onDblclick() (+16 more)
+Cohesion: 0.18
+Nodes (15): MBar, MPageProgress, Release 0.6.2, usePageProgress, colorMap, { progress, isActive, start, done }, props, unregister (+7 more)
 
 ### Community 64 - "MCircleProgressBar"
 Cohesion: 0.09
@@ -703,8 +686,8 @@ Cohesion: 0.09
 Nodes (28): BG, current, diff, emit, expanded, Line, MARK, modeOptions (+20 more)
 
 ### Community 67 - "MContextMenu"
-Cohesion: 0.10
-Nodes (26): adjustedPos, flattenVNodes(), focusableItems(), groups, hide(), isGapDivider(), isGrouped, moveFocus() (+18 more)
+Cohesion: 0.11
+Nodes (24): adjustedPos, focusableItems(), hide(), isGrouped, moveFocus(), { navStack, currentNav, navBox, navSlideEnter, navSlideLeave, pushNav, popNav, onNavPointerDown }, onDocMouseDown(), onKeydown() (+16 more)
 
 ### Community 68 - "MPdfViewer.vue"
 Cohesion: 0.03
@@ -719,20 +702,20 @@ Cohesion: 0.13
 Nodes (7): createShiftedKeylineListForContentPadding(), findLastIndex(), getEndKeylineSteps(), getStartKeylineSteps(), KeylineList, keylineListWithPivot(), moveKeylineAndCreateShiftedKeylineList()
 
 ### Community 71 - "useFireworks.ts"
-Cohesion: 0.10
-Nodes (21): themeColors(), Burst, bursts, DEFAULT_SHAPES, easeOut(), emitters, FireworkShape, FireworksOptions (+13 more)
+Cohesion: 0.05
+Nodes (62): EffectLayer, EffectOrigin, ensureCanvas(), frame(), layers, originPoint(), reducedMotion(), __resetEffectCanvas() (+54 more)
 
 ### Community 72 - "_MFilterGroup.vue"
 Cohesion: 0.06
 Nodes (50): emit, empty, props, root, addGroup(), addRule(), combinators, emit (+42 more)
 
 ### Community 73 - "useLocale.ts"
-Cohesion: 0.11
-Nodes (18): appLocale, defaultLocale, M3_LOCALE_KEY, M3Locale, arLocale, deLocale, esLocale, frLocale (+10 more)
+Cohesion: 0.07
+Nodes (30): MResult, emit, pageLabel, props, rangeLabel, t, totalPages, config (+22 more)
 
-### Community 74 - "MFormRenderer.vue"
-Cohesion: 0.10
-Nodes (21): conditionFields, control(), emit, emptyValue(), fieldVisible(), form, FormFieldCondition, FormFieldOption (+13 more)
+### Community 74 - "fieldsValidation.test.ts"
+Cohesion: 0.08
+Nodes (24): emit, iconClasses, inputEl, isPressed, props, stateLayerBg, stateLayerStyle, thumbClasses (+16 more)
 
 ### Community 75 - "_MPdfPage.vue"
 Cohesion: 0.08
@@ -740,15 +723,15 @@ Nodes (39): canvasHost, currentHit, drawing, drawingPath, emit, eraseAt(), erase
 
 ### Community 76 - "ganttSchedule.ts"
 Cohesion: 0.09
-Nodes (58): cellText(), dateAt(), dragTo(), durationText(), extent, formatShort(), rolled, shiftTask() (+50 more)
+Nodes (57): cellText(), dateAt(), dragTo(), durationText(), extent, formatShort(), shiftTask(), snapStep() (+49 more)
 
 ### Community 77 - "MBottomSheetScaffold.vue"
 Cohesion: 0.14
-Nodes (21): anchors(), animateTo(), BottomSheetValue, contentEl, emit, frame(), handleLabel, locale (+13 more)
+Nodes (22): anchors(), animateTo(), BottomSheetValue, contentEl, emit, frame(), handleLabel, locale (+14 more)
 
 ### Community 78 - "MFileUpload"
-Cohesion: 0.11
-Nodes (20): acceptList, clear(), dragging, emit, files, inputRef, internalFiles, isAccepted() (+12 more)
+Cohesion: 0.14
+Nodes (19): acceptList, clear(), dragging, emit, files, inputRef, internalFiles, isAccepted() (+11 more)
 
 ### Community 79 - "MRating"
 Cohesion: 0.11
@@ -759,16 +742,16 @@ Cohesion: 0.11
 Nodes (22): appBar, barEl, close(), computePanelPos(), contained, emit, expanded, fullscreen (+14 more)
 
 ### Community 81 - "MMapDraw.vue"
-Cohesion: 0.07
-Nodes (55): add(), byId(), clear(), clone(), collection(), commit(), corner, draft (+47 more)
+Cohesion: 0.08
+Nodes (52): add(), byId(), clear(), clone(), collection(), commit(), corner, draft (+44 more)
 
 ### Community 82 - "MDrawCanvas.vue"
 Cohesion: 0.04
 Nodes (52): activeLayer, clampZoom(), color, corners, cursor, draft, editing, editingId (+44 more)
 
 ### Community 83 - "FloorPlanContext"
-Cohesion: 0.07
-Nodes (27): FloorArea, FloorDecor, FloorDecorKind, FloorMeasure, FloorMerge, FloorPick, FloorStatus, FloorTable (+19 more)
+Cohesion: 0.12
+Nodes (14): FloorArea, FloorDecor, FloorDecorKind, FloorMeasure, FloorMerge, FloorPick, FloorStatus, FloorTable (+6 more)
 
 ### Community 84 - "MDashboardGrid.vue"
 Cohesion: 0.05
@@ -778,25 +761,25 @@ Nodes (59): activate(), animate(), announcement, canEdit, cellX(), cellY(), clea
 Cohesion: 0.05
 Nodes (41): deletable, geo, locale, props, selected, TONES, canConnect, candidate (+33 more)
 
-### Community 86 - "vue"
-Cohesion: 0.04
-Nodes (43): vue, mirrored, props, el, borderRadius, props, STEPS, iconBg (+35 more)
+### Community 86 - "MTagInput.vue"
+Cohesion: 0.11
+Nodes (23): addTag(), canAddMore, { debounced: emitDebounced, cancel: cancelDebounce }, emit, fieldEl, focused, hasValue, id (+15 more)
 
-### Community 87 - "MMapSearch.vue"
-Cohesion: 0.09
-Nodes (23): provider, clear(), emit, loading, { map }, onInput(), open, picked (+15 more)
+### Community 87 - "map.ts"
+Cohesion: 0.06
+Nodes (49): provider, MapDrawCollection, MapDrawFeature, MapDrawMode, t, move(), Measurement, MapRouteStop (+41 more)
 
 ### Community 88 - "MFlowMinimap.vue"
-Cohesion: 0.11
-Nodes (19): canDelete, deletable, flow, locale, props, vertical, blocks, box (+11 more)
+Cohesion: 0.10
+Nodes (20): canDelete, deletable, flow, locale, props, vertical, blocks, box (+12 more)
 
 ### Community 89 - "MAudioPlayer.vue"
 Cohesion: 0.10
 Nodes (21): activeColor, allSources, audioEl, cycleRepeat(), emit, hasFile, hasNext, hasPrevious (+13 more)
 
 ### Community 90 - "useColorPalette.ts"
-Cohesion: 0.04
-Nodes (70): @material/material-color-utilities, activeSeed, emit, imageSeed, imageSeeds, paletteAttr, paletteSeed, props (+62 more)
+Cohesion: 0.09
+Nodes (40): schemeToCss(), SeedOptions, readCookie(), activeContrast, ActiveSeed, activeSeed, applyAttribute(), applyContrast() (+32 more)
 
 ### Community 91 - "Repo Conventions (docs)"
 Cohesion: 0.10
@@ -807,8 +790,8 @@ Cohesion: 0.15
 Nodes (18): Box, CLOSE_MS, containerFrame(), containerFrames(), emphasized(), ENTER, Frame, lerp() (+10 more)
 
 ### Community 93 - "MMapControl"
-Cohesion: 0.08
-Nodes (30): MapControlPosition, credits, end, html, maxWidth, { on, onReady }, open, props (+22 more)
+Cohesion: 0.14
+Nodes (21): close(), control, el, emit, finish(), from, grow(), measure() (+13 more)
 
 ### Community 94 - "MFormBuilder.vue"
 Cohesion: 0.07
@@ -818,13 +801,13 @@ Nodes (38): add(), condition, conditionChoices, conditionSource, copied, duplica
 Cohesion: 0.09
 Nodes (28): arrowStyle, clearHighlight(), close(), currentStep, emit, follow(), goNext(), highlightTarget() (+20 more)
 
-### Community 97 - "MJsonViewer.vue"
-Cohesion: 0.10
-Nodes (18): MCircleProgressBar, MCodeEditor, MJsonEditor, MJsonViewer, MMarkdown, Release 0.5.2, Release 0.8.3, bracketClose (+10 more)
+### Community 97 - "ganttFormats.ts"
+Cohesion: 0.12
+Nodes (24): child(), CSV_ALIASES, CSV_COLUMNS, csvCell(), csvDate(), decodeXml(), depsFromText(), depToText() (+16 more)
 
 ### Community 98 - "MIconButton"
-Cohesion: 0.11
-Nodes (16): colorStyle, disabledContainerClasses, emit, isToggle, onClick(), paintStyle(), pressed, props (+8 more)
+Cohesion: 0.10
+Nodes (17): colorStyle, disabledContainerClasses, emit, isToggle, onClick(), paintStyle(), pressed, props (+9 more)
 
 ### Community 99 - "MCronField.vue"
 Cohesion: 0.07
@@ -832,23 +815,23 @@ Nodes (28): compactDays(), customPicked, dayOfMonth, emit, every, fields, FREQS,
 
 ### Community 100 - "MAddressField.vue"
 Cohesion: 0.08
-Nodes (29): active, anchorEl, clear(), emit, field, fieldError, focused, listEl (+21 more)
+Nodes (28): active, anchorEl, clear(), emit, field, fieldError, focused, listEl (+20 more)
 
 ### Community 101 - "MTimeScroll.vue"
 Cohesion: 0.11
 Nodes (22): commit(), emit, formatHour(), formatMinute(), hour, hourCount, hourIndex, isPm (+14 more)
 
 ### Community 102 - "shape-morph & v-sparkle"
-Cohesion: 0.17
-Nodes (10): active(), pathFor(), paths, schedule(), SparkleOptions, SparkleState, SparkleValue, spawn() (+2 more)
+Cohesion: 0.13
+Nodes (13): dependencies, shape-morph@^0.4.0, shape-morph, active(), pathFor(), paths, schedule(), SparkleOptions (+5 more)
 
 ### Community 103 - "getSize"
 Cohesion: 0.16
 Nodes (26): ancestors(), beginNodeDrag(), boundsOf(), circleOf(), depthOf(), descendants(), endNodeDrag(), getAbsolutePosition() (+18 more)
 
 ### Community 104 - "MNumberField.vue"
-Cohesion: 0.13
-Nodes (20): clamp(), { debounced: emitDebounced }, decrement(), emit, fieldBgEl, hasValue, id, increment() (+12 more)
+Cohesion: 0.10
+Nodes (27): labelClasses, labelClasses, labelClasses, labelClasses, clamp(), { debounced: emitDebounced }, decrement(), emit (+19 more)
 
 ### Community 105 - "MSignaturePad"
 Cohesion: 0.14
@@ -860,11 +843,11 @@ Nodes (30): blockedSet, categoryMap, columns, emit, focusedId, formatPrice(), ga
 
 ### Community 108 - "MDateRangePicker.vue"
 Cohesion: 0.04
-Nodes (68): clear(), displayValue, dropPos, emit, followAnchor(), localeStrings, onFocusOut, open (+60 more)
+Nodes (46): place(), clear(), displayValue, dropPos, emit, followAnchor(), localeStrings, onFocusOut (+38 more)
 
 ### Community 109 - "MButton.vue"
-Cohesion: 0.11
-Nodes (17): customStyle, disabledContainerClasses, iconSize, isCustomColor, isError, NAMED_COLORS, NamedColor, props (+9 more)
+Cohesion: 0.08
+Nodes (22): customStyle, disabledContainerClasses, iconSize, isCustomColor, isError, NAMED_COLORS, NamedColor, props (+14 more)
 
 ### Community 110 - "MButtonGroup"
 Cohesion: 0.15
@@ -872,19 +855,19 @@ Nodes (15): ButtonGroupOption, buttons, emit, eq(), isSelected(), measureWidths(
 
 ### Community 111 - "MResourceTimeline.vue"
 Cohesion: 0.03
-Nodes (100): onSplitDown(), ACCENT, activate(), addEvents(), addWindow(), announce(), announceMove(), axis (+92 more)
+Nodes (102): onSplitDown(), ACCENT, activate(), addEvents(), addWindow(), announce(), announceMove(), axis (+94 more)
 
 ### Community 112 - "MMapRoute.vue"
-Cohesion: 0.06
-Nodes (46): Measurement, add(), arrived(), bearingNow, computeTarget(), dashAt(), data(), emit (+38 more)
+Cohesion: 0.05
+Nodes (57): add(), arrived(), bearingNow, computeTarget(), cum, dashAt(), data(), emit (+49 more)
 
 ### Community 113 - "validation.ts"
-Cohesion: 0.14
-Nodes (22): rulesFor(), email(), isEmpty(), isStandardSchema(), lengthOf(), max(), maxLength(), min() (+14 more)
+Cohesion: 0.07
+Nodes (40): conditionFields, control(), emit, emptyValue(), fieldVisible(), form, FormFieldCondition, FormFieldOption (+32 more)
 
 ### Community 114 - "Release 0.8.0"
-Cohesion: 0.15
-Nodes (22): Color palettes, MButton, MButtonGroup, MCard, MCheckbox, MContainerTransform, MFab, MFabMenu (+14 more)
+Cohesion: 0.07
+Nodes (35): Color palettes, MButton, MButtonGroup, MCard, MCheckbox, MContainerTransform, MFab, MFabMenu (+27 more)
 
 ### Community 115 - "cron.ts"
 Cohesion: 0.16
@@ -899,8 +882,8 @@ Cohesion: 0.12
 Nodes (14): initials, props, accentMap, bubbleClasses, colorMap, isRight, micClass, props (+6 more)
 
 ### Community 118 - "useNotification.ts"
-Cohesion: 0.19
-Nodes (18): dismiss(), ensureMounted(), error(), info(), loading(), Notification, NotificationAction, NotificationOptions (+10 more)
+Cohesion: 0.18
+Nodes (19): dismiss(), ensureMounted(), error(), info(), loading(), Notification, NotificationAction, NotificationOptions (+11 more)
 
 ### Community 119 - "MPinInput"
 Cohesion: 0.15
@@ -908,43 +891,43 @@ Nodes (17): allowedPattern, boxClasses, charsToValue(), digits, emit, focusInput
 
 ### Community 120 - "MFloorPlan.vue"
 Cohesion: 0.03
-Nodes (66): v, areaDraft, areas, base, BUILTIN_DECOR, coarse, context, Corner (+58 more)
+Nodes (64): v, areaDraft, areas, base, BUILTIN_DECOR, coarse, context, Corner (+56 more)
 
 ### Community 121 - "MCalendar.vue"
 Cohesion: 0.12
 Nodes (13): CalendarDay, calendarDays, CalendarEvent, emit, eventColor, fmt(), localeStrings, monthLabel (+5 more)
 
 ### Community 122 - "MMapGeoJson"
-Cohesion: 0.19
-Nodes (16): add(), added, addLayers(), defaultLayers, DistributiveOmit, emit, is(), layers (+8 more)
+Cohesion: 0.10
+Nodes (25): add(), added, addLayers(), defaultLayers, DistributiveOmit, emit, is(), layers (+17 more)
 
 ### Community 123 - "MToggleButton"
-Cohesion: 0.13
-Nodes (14): velocity(), animate(), applyRadius(), containerClasses, disabledContainerClasses, emit, pressed, props (+6 more)
+Cohesion: 0.14
+Nodes (13): animate(), applyRadius(), containerClasses, disabledContainerClasses, emit, pressed, props, rootEl (+5 more)
 
 ### Community 124 - "MSpreadsheet.vue"
 Cohesion: 0.04
 Nodes (47): activeId, anchor, barInput, bodyRows, cellId(), cellInput, cellStyle(), colCount (+39 more)
 
 ### Community 125 - "Sheet Motion (Web Animations)"
-Cohesion: 0.27
-Nodes (16): sampleAt(), useSheetMotion(), animate(), bind(), dragEnd(), dragMove(), dragStart(), maybeSettle() (+8 more)
+Cohesion: 0.16
+Nodes (27): SpringSpec, playSamples(), prefersReducedMotion(), sampleAt(), samplesDuration(), sampleSpring(), MenuNavEntry, settleBack() (+19 more)
 
 ### Community 126 - "devDependencies"
 Cohesion: 0.04
-Nodes (83): description, devDependencies, codemirror@^6.0.2, @codemirror/commands@^6.11.1, @codemirror/lang-cpp@^6.0.3, @codemirror/lang-css@^6.3.1, @codemirror/lang-html@^6.4.12, @codemirror/lang-javascript@^6.2.5 (+75 more)
+Nodes (80): description, devDependencies, codemirror@^6.0.2, @codemirror/commands@^6.11.1, @codemirror/lang-cpp@^6.0.3, @codemirror/lang-css@^6.3.1, @codemirror/lang-html@^6.4.12, @codemirror/lang-javascript@^6.2.5 (+72 more)
 
 ### Community 127 - "MTrackingTimeline.vue"
-Cohesion: 0.06
-Nodes (37): emit, onEnd(), props, rendered, settle(), bodyId, emit, internal (+29 more)
+Cohesion: 0.09
+Nodes (25): accent, detailsId, done, dotClass(), dotIcon(), emit, etaLine, formatTime() (+17 more)
 
 ### Community 128 - "MTreeTable"
 Cohesion: 0.15
 Nodes (11): collectIds(), emit, expandAll(), expanded, FlatRow, flatRows, isExpanded(), locale (+3 more)
 
 ### Community 129 - "edgeGeometry"
-Cohesion: 0.21
-Nodes (19): edgeCorners(), edgeEnds(), edgeGeometry(), edgeRoute(), findInsert(), freeRun(), getEdgeAt(), isCircleEdge() (+11 more)
+Cohesion: 0.15
+Nodes (24): circleGeometry(), connectionPath, edgeCorners(), edgeEnds(), edgeGeometry(), edgeRenderer(), edgeRoute(), edgeType() (+16 more)
 
 ### Community 130 - "MMentionField.vue"
 Cohesion: 0.08
@@ -955,40 +938,40 @@ Cohesion: 0.15
 Nodes (7): highlight.js@^11.12.0, markdown-it@^15.0.3, highlight.js, markdown-it, md, props, rendered
 
 ### Community 132 - "Terminal (xterm)"
-Cohesion: 0.15
-Nodes (9): @xterm/addon-fit@^0.11.0, @xterm/xterm@^6.0.0, @xterm/addon-fit, @xterm/xterm, applyTheme(), containerRef, emit, getThemeColors() (+1 more)
+Cohesion: 0.08
+Nodes (10): @xterm/addon-fit@^0.11.0, @xterm/xterm@^6.0.0, @xterm/addon-fit, @xterm/xterm, applyTheme(), containerRef, emit, getThemeColors() (+2 more)
 
 ### Community 133 - "License Allowlist Script"
 Cohesion: 0.18
 Nodes (11): ALLOWED, bundled, config, externals, imported, isExternal(), licenseOf(), other (+3 more)
 
 ### Community 134 - "MColorPicker.vue"
-Cohesion: 0.09
-Nodes (29): buttonEl, close(), colorPanel, dropPos, emit, onFocusOut, onOut(), onPanelFocusOut() (+21 more)
+Cohesion: 0.11
+Nodes (25): buttonEl, close(), colorPanel, dropPos, emit, onFocusOut, onOut(), onPanelFocusOut() (+17 more)
 
 ### Community 135 - "MDatePickerModal.vue"
-Cohesion: 0.11
-Nodes (20): applyInput(), cancel(), confirm(), dateFormat, dateInput, datePattern, displayToIso(), emit (+12 more)
+Cohesion: 0.05
+Nodes (46): pickYear(), applyInput(), cancel(), confirm(), dateFormat, dateInput, datePattern, displayToIso() (+38 more)
 
 ### Community 136 - "go"
-Cohesion: 0.18
-Nodes (24): animate(), clampPanTargets(), close(), currentImg(), go(), hide(), measure(), next() (+16 more)
+Cohesion: 0.19
+Nodes (18): clampPanTargets(), close(), currentImg(), emit, go(), hide(), next(), onKeydown() (+10 more)
 
 ### Community 137 - "emit"
 Cohesion: 0.09
-Nodes (40): addWindowListeners(), autoPan(), blockTouchScroll(), cancelGesture(), clampZoom(), endPinch(), fitView(), flowToScreen() (+32 more)
+Nodes (41): addWindowListeners(), autoPan(), blockTouchScroll(), cancelGesture(), clampZoom(), endPinch(), fitView(), flowToScreen() (+33 more)
 
 ### Community 138 - "MMeterGroup.vue"
 Cohesion: 0.09
 Nodes (23): ariaText, colorOf(), CYCLE, emit, fmt(), gapPx, hasTrack, hovered (+15 more)
 
 ### Community 139 - "startTransfer"
-Cohesion: 0.09
-Nodes (37): addTable(), boxOf(), cellReach(), chairsOf(), clamp(), commitMoves(), crosses(), dragTables() (+29 more)
-
-### Community 140 - "MSlider Centered Geometry"
 Cohesion: 0.14
-Nodes (14): centeredActiveSize(), centeredActiveStart(), centeredFarInactiveSize(), centeredNearInactiveSize(), clampedPos(), fillActiveSize(), fillInactiveSize(), rangeActiveSize() (+6 more)
+Nodes (26): addTable(), cellReach(), clamp(), commitMoves(), dragTables(), duplicate(), emit, onClick() (+18 more)
+
+### Community 140 - "MNavigationSuite.vue"
+Cohesion: 0.12
+Nodes (15): NavRailItem, isBar, isRail, NavigationSuiteItem, NavigationSuiteLayout, props, resolved, root (+7 more)
 
 ### Community 141 - "MTabs.vue"
 Cohesion: 0.11
@@ -996,67 +979,67 @@ Nodes (27): contentEl, emit, ensureRaf(), getTabRect(), indicatorLeft, indicator
 
 ### Community 142 - "vScrollElevation.ts"
 Cohesion: 0.19
-Nodes (8): attach(), resolve(), ScrollElevationOptions, ScrollElevationState, ScrollElevationValue, setScrolled(), states, vScrollElevation
+Nodes (7): attach(), resolve(), ScrollElevationOptions, ScrollElevationState, ScrollElevationValue, setScrolled(), states
 
 ### Community 143 - "Type Build Config"
 Cohesion: 0.14
 Nodes (13): compilerOptions, declaration, declarationDir, emitDeclarationOnly, noEmit, noUncheckedIndexedAccess, outDir, rootDir (+5 more)
 
-### Community 144 - "MFloorPlan.test.ts"
-Cohesion: 0.47
-Nodes (3): base(), plan(), setup()
+### Community 144 - "MFloorPlanToolbar.vue"
+Cohesion: 0.11
+Nodes (16): canDelete, canDuplicate, ctx, decorKinds, FloorTablePreset, injected, locale, presetName() (+8 more)
 
-### Community 145 - "ganttFormats.ts"
-Cohesion: 0.06
-Nodes (35): LinkInfo, child(), CSV_ALIASES, CSV_COLUMNS, csvCell(), csvDate(), decodeXml(), depsFromText() (+27 more)
+### Community 145 - "gantt.ts"
+Cohesion: 0.04
+Nodes (28): LinkInfo, coarse, injected, locale, NAMES, options, props, showList (+20 more)
 
 ### Community 146 - "MMaskField.vue"
-Cohesion: 0.10
-Nodes (24): { debounced: emitDebounced, cancel: cancelDebounce }, emit, fieldBgEl, hasTrailing, id, inputClasses, inputEl, locale (+16 more)
+Cohesion: 0.09
+Nodes (23): { debounced: emitDebounced, cancel: cancelDebounce }, emit, fieldBgEl, hasTrailing, id, inputClasses, inputEl, locale (+15 more)
 
 ### Community 147 - "Docs Examples & Gotchas"
 Cohesion: 0.19
 Nodes (9): Docs full-screen example apps (Desktop, Chat, Store, Mail, ...), MCarousel (port of Compose carousel keyline engine), MEmojiSelector and generated emoji data, MLightbox (beta, Google Photos-style viewer), MSimpleCarousel (autoplay/arrows/dots, non-M3), MWindow (desktop-style window, GNOME reference), _springAnimation.ts (sampleSpring, playSamples, sampleAt), _useSheetMotion.ts (MBottomSheet, MSideSheet) (+1 more)
 
 ### Community 148 - "_useFieldValidation.ts"
-Cohesion: 0.04
-Nodes (70): checkedBgClasses, checkedClasses, emit, inputEl, props, validation, emit, formatJson() (+62 more)
+Cohesion: 0.06
+Nodes (49): checkedBgClasses, checkedClasses, emit, inputEl, props, validation, emit, formatJson() (+41 more)
 
-### Community 149 - "_useSpring.ts"
-Cohesion: 0.12
-Nodes (24): useScrollReveal, AXIS_FADE, clear(), Motion, onEnter(), onLeave(), props, run() (+16 more)
+### Community 149 - "MTransition.vue"
+Cohesion: 0.26
+Nodes (11): AXIS_FADE, clear(), Motion, onEnter(), onLeave(), props, run(), running (+3 more)
 
 ### Community 150 - "MProgressBar.vue"
 Cohesion: 0.11
 Nodes (20): Anim, appearAnim, buildWavePath(), clampedValue, colorVars, easeInOut(), effectiveThickness, initAndStart() (+12 more)
 
 ### Community 151 - "MQRCode"
-Cohesion: 0.17
-Nodes (11): cells, containerRadius, error, moduleCount, moduleSize, props, qr, result (+3 more)
+Cohesion: 0.14
+Nodes (13): qrcode-generator@^2.0.4, qrcode-generator, cells, containerRadius, error, moduleCount, moduleSize, props (+5 more)
 
 ### Community 152 - "MPdfSigner.vue"
-Cohesion: 0.08
-Nodes (25): adopted, apply(), byPage, canApply, complete, cropped(), currentPage, dialog (+17 more)
+Cohesion: 0.07
+Nodes (38): addField(), adopted, apply(), byPage, canApply, clamp(), complete, cropped() (+30 more)
 
 ### Community 153 - "_MFlowEdge.vue"
 Cohesion: 0.12
-Nodes (18): rerouted(), geo, highlighted, label, labelBox(), locale, marker(), markerEnd (+10 more)
+Nodes (19): rerouted(), geo, highlighted, label, labelBox(), locale, marker(), markerEnd (+11 more)
 
-### Community 154 - "Release 0.6.0"
+### Community 154 - "MCommandPalette.vue"
 Cohesion: 0.17
-Nodes (11): M3Locale, MKbd, MPasswordMeter, MPinInput, MQRCode, MRelativeTime, MSignaturePad, Release 0.6.0 (+3 more)
+Nodes (16): MCommandPalette, activeIndex, close(), CommandItem, emit, filtered, grouped, inputRef (+8 more)
 
 ### Community 155 - "MChip.vue"
 Cohesion: 0.10
 Nodes (21): checkEl, customStyle, emit, hasAvatar, hasTrailing, isCustomColor, leadingIconClass, locale (+13 more)
 
 ### Community 156 - "MList.vue"
-Cohesion: 0.11
-Nodes (17): MList, MListGroup, classes, emit, keepTabStop(), listEl, onKeydown(), options() (+9 more)
+Cohesion: 0.20
+Nodes (8): MListGroup, groupEl, nav, parent, segmented, segmentPosition, SegmentPosition, useSegmentRuns()
 
 ### Community 157 - "MDialog.vue"
-Cohesion: 0.04
-Nodes (61): MCommandPalette, MSpotlightSearch, activeIndex, close(), CommandItem, emit, filtered, grouped (+53 more)
+Cohesion: 0.06
+Nodes (18): MConfirmDialog, emit, locale, props, close(), contentEl, contentInnerEl, emit (+10 more)
 
 ### Community 158 - "createTooltipTrigger"
 Cohesion: 0.24
@@ -1079,16 +1062,16 @@ Cohesion: 0.26
 Nodes (15): arrangementClass, attach(), colorClass, detach(), frame(), innerEl, limit(), onScroll() (+7 more)
 
 ### Community 163 - "useWindowSizeClass.ts"
-Cohesion: 0.04
-Nodes (53): MSupportingPane, back(), detailHidden, emit, listHidden, props, root, twoPane (+45 more)
+Cohesion: 0.06
+Nodes (37): MSupportingPane, back(), detailHidden, emit, listHidden, props, root, twoPane (+29 more)
 
 ### Community 164 - "drawGeometry.ts"
 Cohesion: 0.14
-Nodes (35): geometryOf(), ordered, constrain(), DrawBox, DrawItem, DrawItemBase, DrawPen, DrawPoint (+27 more)
+Nodes (31): eraseUnder(), onPointerMove(), strokeFrom(), constrain(), DrawBox, DrawItem, DrawItemBase, DrawPen (+23 more)
 
 ### Community 165 - "MMapLayers.vue"
-Cohesion: 0.11
-Nodes (22): emit, { isVisible, toggle, opacityOf, setOpacity }, t, expanded, groups, matches(), { model, layersOf, isVisible, groupState, setGroupVisible }, props (+14 more)
+Cohesion: 0.10
+Nodes (23): emit, { isVisible, toggle, opacityOf, setOpacity }, t, expanded, groups, matches(), { model, layersOf, isVisible, groupState, setGroupVisible }, props (+15 more)
 
 ### Community 166 - "MSwipeToDismiss.vue"
 Cohesion: 0.12
@@ -1098,13 +1081,13 @@ Nodes (22): along(), anchorOf(), animateTo(), computeTarget(), contentEl, direct
 Cohesion: 0.10
 Nodes (31): evaluator, rangeName, Arg, bool(), cellName(), columnIndex(), columnName(), compare() (+23 more)
 
-### Community 168 - "commit"
-Cohesion: 0.21
-Nodes (16): animateTo(), applyRotation(), clampRect(), commit(), dragRect(), emit, fitAspect(), flipX() (+8 more)
+### Community 168 - "MSpotlightSearch.vue"
+Cohesion: 0.17
+Nodes (16): MSpotlightSearch, activeIndex, close(), emit, emitSearch(), grouped, hasQuery, inputRef (+8 more)
 
-### Community 169 - "MMapRoute.test.ts"
-Cohesion: 0.12
-Nodes (18): cum, headingAt(), bearing(), bounds(), cumulative(), headingFrom(), pointAlong(), segmentAt() (+10 more)
+### Community 169 - "MExpansionPanel.vue"
+Cohesion: 0.15
+Nodes (12): emit, onEnd(), props, rendered, settle(), bodyId, emit, internal (+4 more)
 
 ### Community 170 - "Release 0.1.10"
 Cohesion: 0.33
@@ -1119,24 +1102,24 @@ Cohesion: 0.15
 Nodes (17): cam, emit, errorText, hit, last, nativeClass(), NativeDetector, props (+9 more)
 
 ### Community 173 - "plugin.ts"
-Cohesion: 0.09
-Nodes (40): Hsl, Hsv, pushRecentColor(), readRecents(), recentColors, docRtl, M3_DIR_KEY, useDocumentRtl() (+32 more)
+Cohesion: 0.08
+Nodes (37): isHydrating(), M3_HYDRATING_KEY, enableCookies(), M3_INITIAL_STATE_KEY, M3InitialState, ResolvedInitialState, ssrValue(), trackViewport() (+29 more)
 
 ### Community 174 - "pdfMock.ts"
 Cohesion: 0.12
 Nodes (10): fakeDoc, FakePage, getDocument, GlobalWorkerOptions, page(), PasswordResponses, PDFDateString, TextLayer (+2 more)
 
-### Community 175 - "timeAt"
-Cohesion: 0.20
-Nodes (16): visibleFrom, visibleTo, begin(), commit(), emit, end(), now(), onHover() (+8 more)
+### Community 175 - "_MTreeNode.vue"
+Cohesion: 0.12
+Nodes (9): checkedLeafCount, hasChildren, isChecked, isExpanded, isIndeterminate, isSelected, leafIds, locale (+1 more)
 
 ### Community 176 - "onGridKeydown"
 Cohesion: 0.22
 Nodes (10): baseOf(), buttons(), focusButton(), keepVisible(), onEmojiContextMenu(), onEmojiPointerDown(), onGridKeydown(), onSearchKeydown() (+2 more)
 
 ### Community 177 - "Release 0.8.6"
-Cohesion: 0.19
-Nodes (15): MDragDropList, MFileUpload, MKanban, MListDetail, MNavigationRail, MNavigationSuite, MPagination, MRating (+7 more)
+Cohesion: 0.14
+Nodes (20): MChatBubble, MDragDropList, MFileUpload, MKanban, MListDetail, MNavigationRail, MNavigationSuite, MPagination (+12 more)
 
 ### Community 178 - "NPM Scripts"
 Cohesion: 0.20
@@ -1150,24 +1133,24 @@ Nodes (16): afterTyped(), commonPrefix(), el, emit, erase(), index, jitter(), ph
 Cohesion: 0.09
 Nodes (43): addDays(), canCheckIn(), canCheckOut(), canNext, canPrev, Cell, clear(), dayLabel() (+35 more)
 
-### Community 181 - "MEmojiButton.vue"
-Cohesion: 0.19
-Nodes (12): displayed, emit, getPool(), onClick(), onEnter(), props, allEmojis, emojiCategories (+4 more)
+### Community 181 - "Release 1.1.0"
+Cohesion: 0.18
+Nodes (16): Escape stack, MDatePickerModal, MDateRangePickerModal, MDialog, MScrollField, MSeekBar, MTimePickerModal, MTimeScroll (+8 more)
 
 ### Community 182 - "MGrid"
 Cohesion: 0.20
 Nodes (9): alignClasses, classes, colClasses, gapClasses, lgColClasses, mdColClasses, props, smColClasses (+1 more)
 
-### Community 183 - "useConfetti.ts"
-Cohesion: 0.11
-Nodes (17): reducedMotion(), ConfettiOptions, ConfettiOrigin, DEFAULT_SHAPES, Emitter, emitters, fireConfetti(), layer (+9 more)
+### Community 183 - "_useScrollLock.ts"
+Cohesion: 0.23
+Nodes (10): MOverlay, close(), emit, fade, props, style, lock(), unlock() (+2 more)
 
 ### Community 184 - "usePdf.ts"
 Cohesion: 0.19
 Nodes (15): pdfjs-dist@^6.5.438, pdfjs-dist, PdfZoom, loadPdfjs(), PdfDocument, PdfjsModule, PdfMetadata, PdfOptions (+7 more)
 
 ### Community 185 - "MSearchField.vue"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (12): attrs, clear(), emit, iconSize, inputAttrs, inputEl, locale, onInput() (+4 more)
 
 ### Community 186 - "raw"
@@ -1182,9 +1165,9 @@ Nodes (11): optional, optional, optional, peerDependenciesMeta, chart.js, codemi
 Cohesion: 0.10
 Nodes (27): actionIsDisabled, amount, apply(), balance, bindGlobal(), bottomLeft, decimals, digitCount() (+19 more)
 
-### Community 189 - "MScrollable.vue"
-Cohesion: 0.19
-Nodes (13): classes, draw(), fadeOut(), hThumb, onScroll(), overflowClasses, props, rootEl (+5 more)
+### Community 189 - "toDrawSvg"
+Cohesion: 0.25
+Nodes (11): exportPng(), exportSvg(), geometryOf(), esc(), itemSvg(), r2(), radii(), shapePath() (+3 more)
 
 ### Community 190 - "MForm.vue"
 Cohesion: 0.15
@@ -1204,11 +1187,11 @@ Nodes (9): HlsLike, HlsModule, VideoPlayerSlotProps, VideoSource, VideoTrack, Me
 
 ### Community 194 - "MTextField.vue"
 Cohesion: 0.09
-Nodes (30): { debounced: emitDebounced, cancel: cancelDebounce }, emit, fieldBgEl, fieldEl, id, inputClasses, inputOnlyEl, locale (+22 more)
+Nodes (26): { debounced: emitDebounced, cancel: cancelDebounce }, emit, fieldBgEl, fieldEl, id, inputClasses, inputOnlyEl, locale (+18 more)
 
 ### Community 195 - "MHotkeys.vue"
-Cohesion: 0.16
-Nodes (13): dist/API.md, MHotkeys, MNotificationHost, MProgressBar, Release 0.4.7, Release 0.9.1, useNotification, useToast (+5 more)
+Cohesion: 0.32
+Nodes (5): HotkeyBinding, matchesEvent(), onKeydown(), parseCombo(), props
 
 ### Community 196 - "MMasonry"
 Cohesion: 0.29
@@ -1218,9 +1201,9 @@ Nodes (7): activeCols, containerRef, gapPx, getActiveCols(), layout(), props, sl
 Cohesion: 0.36
 Nodes (4): createKeylinesWithPivot(), isCutoffLeft(), isCutoffRight(), KeylineListBuilder
 
-### Community 198 - "show"
+### Community 198 - "_useEscapeStack.ts"
 Cohesion: 0.24
-Nodes (14): clearRun(), closed(), hide(), hideSource(), makeGhost(), opened(), play(), shadeTransition() (+6 more)
+Nodes (9): close(), emit, locale, motion, props, onKeydown(), stack, useEscapeStack() (+1 more)
 
 ### Community 199 - "MSlider Tests"
 Cohesion: 0.39
@@ -1231,8 +1214,8 @@ Cohesion: 0.25
 Nodes (7): compilerOptions, composite, noUncheckedIndexedAccess, tsBuildInfoFile, extends, include, @vue/tsconfig/tsconfig.dom.json
 
 ### Community 201 - "MAppBarWithSearch.vue"
-Cohesion: 0.20
-Nodes (17): attach(), barEl, detach(), emit, frame(), locale, onScroll(), props (+9 more)
+Cohesion: 0.22
+Nodes (16): attach(), barEl, detach(), emit, frame(), locale, onScroll(), props (+8 more)
 
 ### Community 202 - "MQuiz.vue"
 Cohesion: 0.07
@@ -1243,8 +1226,8 @@ Cohesion: 0.31
 Nodes (14): useMediaPlayer(), claimSession(), pause(), play(), readAll(), readRanges(), releaseSession(), runClock() (+6 more)
 
 ### Community 204 - "onPointerDown"
-Cohesion: 0.15
-Nodes (21): editText(), eraseUnder(), handleAt(), isPen(), isShape(), local(), offsetOf(), onDblclick() (+13 more)
+Cohesion: 0.21
+Nodes (13): editText(), handleAt(), isPen(), isShape(), offsetOf(), onDblclick(), onPointerDown(), onPointerUp() (+5 more)
 
 ### Community 205 - "MBeforeAfter.vue"
 Cohesion: 0.13
@@ -1254,21 +1237,21 @@ Nodes (19): afterText, beforeClip, beforeText, clamp(), dragging, emit, endDrag(
 Cohesion: 0.16
 Nodes (7): maxScroll, snaps, clamp(), maxScrollOffset(), snapPositionOffset(), snapScrollOffset(), items
 
-### Community 207 - "MDateRangePickerModal.vue"
-Cohesion: 0.11
-Nodes (17): cancel(), confirm(), DateRange, emit, end, hovered, locale, onDialog() (+9 more)
+### Community 207 - "MTooltip.vue"
+Cohesion: 0.22
+Nodes (8): open(), props, reposition(), tipEl, tipStyle, triggerEl, visible, placeTooltip()
 
 ### Community 208 - "MNotificationCenter.vue"
-Cohesion: 0.14
-Nodes (21): dayKey(), dismiss(), emit, end(), groups, list, markAll(), onKey() (+13 more)
+Cohesion: 0.13
+Nodes (22): dayKey(), dismiss(), emit, end(), groups, InboxNotification, list, markAll() (+14 more)
 
 ### Community 209 - "phoneNumber.ts"
-Cohesion: 0.21
-Nodes (16): display, valid, applyMask(), BY_DIAL, BY_ISO, formatNational(), formatPhone(), isValidNational() (+8 more)
+Cohesion: 0.20
+Nodes (17): display, valid, applyMask(), BY_DIAL, BY_ISO, formatNational(), formatPhone(), isValidNational() (+9 more)
 
 ### Community 210 - "MSpinner.vue"
-Cohesion: 0.08
-Nodes (24): MSnackbar, createObserver(), emit, locale, props, sentinelRef, containerClass, isTop (+16 more)
+Cohesion: 0.04
+Nodes (45): MSnackbar, config, emit, locale, props, mirrored, props, createObserver() (+37 more)
 
 ### Community 211 - "MVitalsChart.vue"
 Cohesion: 0.08
@@ -1282,37 +1265,33 @@ Nodes (17): src(), fold(), parseDate(), usePdf(), blobUrl(), download(), getPage
 Cohesion: 0.33
 Nodes (4): CLAUDE.md (repo guidance), m3ui-vue-docs sibling repo (m3ui.dev), @m3ui-vue/m3ui-vue library, README.md (M3UI Vue)
 
-### Community 214 - "FakePopup"
-Cohesion: 0.06
-Nodes (7): Evented, FakeMarker, FakePopup, mountCluster(), mountDraw(), mountRoute(), mountMap()
-
-### Community 215 - "useReactions.ts"
-Cohesion: 0.21
-Nodes (14): EffectOrigin, originPoint(), easeOut(), ensureLayer(), fireReaction(), floatFrames(), ReactionContent, ReactionOptions (+6 more)
+### Community 215 - "vStateLayer.ts"
+Cohesion: 0.22
+Nodes (5): StateLayerOptions, StateLayerState, StateLayerValue, states, vStateLayer
 
 ### Community 216 - "pick"
 Cohesion: 0.25
 Nodes (8): chooseTone(), emit, onEmojiClick(), pick(), show(), store(), withSkinTone(), length()
 
-### Community 217 - "useScrollReveal.test.ts"
-Cohesion: 0.17
-Nodes (5): useScrollReveal(), delays, FakeIO, list(), observers
+### Community 217 - "useScrollReveal.ts"
+Cohesion: 0.09
+Nodes (18): useScrollReveal, hide(), hiddenStyle(), OFFSET, RevealEffect, ScrollRevealOptions, Target, useScrollReveal() (+10 more)
 
 ### Community 218 - "useMap.ts"
-Cohesion: 0.08
-Nodes (30): { baseLayers, baseLayer, setBaseLayer }, props, t, emit, found, local, { onReady, styleVersion }, options (+22 more)
+Cohesion: 0.04
+Nodes (60): activeTool, added, container, context, ControlName, CONTROLS, emit, hideTip() (+52 more)
 
 ### Community 219 - "MContainerTransform.test.ts"
-Cohesion: 0.20
-Nodes (10): ContainerTransformController, ContainerTransformOrigin, useContainerTransform(), animations(), card, finishAll(), flush(), page (+2 more)
+Cohesion: 0.14
+Nodes (11): ContainerTransformController, ContainerTransformOrigin, useContainerTransform(), animations(), card, FakeWatcher, finishAll(), flush() (+3 more)
 
 ### Community 220 - "vSwipe.ts"
 Cohesion: 0.15
 Nodes (9): applyTouchAction(), axes(), states, SwipeDirection, SwipeInfo, SwipeOptions, SwipeState, SwipeValue (+1 more)
 
 ### Community 221 - "src/index.ts"
-Cohesion: 0.04
-Nodes (42): MBadge, MNavigationBar, useDevice, useDevice() (ref-counted resize listener), colorMap, props, style, props (+34 more)
+Cohesion: 0.03
+Nodes (56): MBadge, MNavigationBar, colorMap, props, style, props, style, BadgeOverlap (+48 more)
 
 ### Community 222 - "MPdfSigner.test.ts"
 Cohesion: 0.23
@@ -1330,49 +1309,45 @@ Nodes (12): allDone, doneSet, elapsed, elapsedText, emit, level, now, OrderItem 
 Cohesion: 0.10
 Nodes (13): vite@^8.3.8, @vitejs/plugin-vue@^6.0.11, vite, @vitejs/plugin-vue, block(), camel(), colors, levels (+5 more)
 
-### Community 227 - "MSlider Percent Math"
-Cohesion: 0.50
-Nodes (4): centerPct, pctHi, pctLo, toPct()
+### Community 227 - "MList.vue"
+Cohesion: 0.24
+Nodes (9): MList, classes, emit, keepTabStop(), listEl, onKeydown(), options(), props (+1 more)
 
 ### Community 228 - "MOrderBook.vue"
 Cohesion: 0.10
 Nodes (21): askList, askRows, bidRows, bucket(), build(), direction, emit, flashes (+13 more)
 
 ### Community 229 - "Release 1.0.0"
-Cohesion: 0.16
-Nodes (17): Contrast levels, MAppBarWithSearch, MBottomAppBar, MBottomSheetScaffold, MChip, MLoadingIndicator, Motion tokens, MPullToRefresh (+9 more)
+Cohesion: 0.15
+Nodes (18): M3Locale, MAppBarWithSearch, MBottomAppBar, MBottomSheetScaffold, MChip, MLoadingIndicator, Motion tokens, MPullToRefresh (+10 more)
 
-### Community 231 - "onKey"
-Cohesion: 0.23
-Nodes (12): endFast(), onKey(), onSurfaceUp(), poke(), seconds(), setSpeed(), show(), skip() (+4 more)
+### Community 231 - "MBar.vue"
+Cohesion: 0.22
+Nodes (9): emit, hasAnyControl, iconIsImage, onDblclick(), props, showClose, showControls, showMaximize (+1 more)
 
-### Community 232 - "fill"
-Cohesion: 0.19
-Nodes (13): addField(), clamp(), emit, fill(), initialsOf(), mine(), onFieldKey(), onFieldMove() (+5 more)
+### Community 232 - "boxOf"
+Cohesion: 0.22
+Nodes (10): boxOf(), crosses(), measured(), measureLabels, overlapping, rectCorners(), rotationOf(), tableAt() (+2 more)
 
 ### Community 233 - "MReceipt.vue"
 Cohesion: 0.09
 Nodes (25): accent, CertificateSignature, dateText, locale, print(), props, ROLES, rootEl (+17 more)
 
 ### Community 235 - "MMortgageCalculator.vue"
-Cohesion: 0.06
-Nodes (25): downPercent, emit, extrasTotal, fmt, fmtCents, interestShare, loan, locale (+17 more)
+Cohesion: 0.12
+Nodes (15): downPercent, emit, extrasTotal, fmt, fmtCents, interestShare, loan, locale (+7 more)
 
 ### Community 236 - "MPasswordMeter.vue"
-Cohesion: 0.18
-Nodes (11): barColor, COLORS, emit, filledCount, hasValue, label, props, score (+3 more)
+Cohesion: 0.05
+Nodes (36): MBarcode, MCopyButton, MKbd, MPasswordMeter, MPinInput, MQRCode, MRelativeTime, MSignaturePad (+28 more)
 
-### Community 237 - "Slider Active Thumb"
-Cohesion: 0.67
-Nodes (3): ct, resolveActive(), thumbCt
-
-### Community 238 - "Slider Track Lengths"
-Cohesion: 0.67
-Nodes (3): endLen, posPx(), startLen
+### Community 237 - "MKanban.test.ts"
+Cohesion: 0.28
+Nodes (5): KanbanColumn, board(), layout(), mountBoard(), rect()
 
 ### Community 241 - "Release 0.8.1"
-Cohesion: 0.11
-Nodes (24): Dynamic color (seed), MAnimatedNumber, MCalendar, MDatePicker, MMultiSelect, MScheme, MSelect, MShape (+16 more)
+Cohesion: 0.12
+Nodes (22): MCalendar, MCarousel, MCodeEditor, MDatePicker, MJsonEditor, MJsonViewer, MScheduler, MShape (+14 more)
 
 ### Community 246 - "commitEdit"
 Cohesion: 0.17
@@ -1382,17 +1357,21 @@ Nodes (15): cancelEdit(), clampPos(), commitEdit(), move(), onEditorBlur(), onEd
 Cohesion: 0.10
 Nodes (26): activePages, closeEditing(), closeSearch(), commitPageInput(), emit, goTo(), onKey(), onLink() (+18 more)
 
-### Community 265 - "Release 0.8.6"
-Cohesion: 0.14
-Nodes (13): MAutocomplete, MChatBubble, MMenuDivider, MMenuItem, MMultiAutocomplete, MTagInput, MTerminal, MTreeTable (+5 more)
+### Community 264 - "MStepper.vue"
+Cohesion: 0.33
+Nodes (5): canClick, emit, props, select(), StepItem
+
+### Community 265 - "Release 1.1.3"
+Cohesion: 0.17
+Nodes (13): Dynamic color (seed), MAnimatedNumber, MAutocomplete, MIcon, MMultiAutocomplete, MMultiSelect, MScheme, MSelect (+5 more)
 
 ### Community 268 - "editable"
 Cohesion: 0.23
-Nodes (12): clear(), commit(), deleteSelection(), editable(), emit, finishText(), layerOf(), newText() (+4 more)
+Nodes (12): clear(), commit(), deleteSelection(), editable(), emit, layerOf(), onKeydown(), ordered (+4 more)
 
-### Community 271 - "Adaptive layouts (useWindowSizeClass, MNavigationSuite, MListDetail, MSupportingPane)"
-Cohesion: 0.18
-Nodes (6): MDialog generic modal shell, MFabMenu, MotionSchemeKeyTokens (Standard vs Expressive springs), _useItemLink.ts (RouterLink / a / button resolution), Composables list (useTheme, useColorPalette, useSpring, useWindowSizeClass, ...), Motion tokens (motionSprings, motionEasings, motionDurations, cubicBezier)
+### Community 271 - "_fakeMaplibre.ts"
+Cohesion: 0.29
+Nodes (3): Control, fakeModule, Listener
 
 ### Community 272 - "MBodyMap.vue"
 Cohesion: 0.09
@@ -1408,87 +1387,91 @@ Nodes (3): button(), FakeRecorder, record()
 
 ### Community 276 - "useMenuNav"
 Cohesion: 0.24
-Nodes (14): useMenuNav(), levelEl(), onCancel(), onMove(), onNavPointerDown(), onUp(), popNav(), pushNav() (+6 more)
+Nodes (13): useMenuNav(), levelEl(), onCancel(), onMove(), onNavPointerDown(), onUp(), popNav(), pushNav() (+5 more)
 
 ### Community 277 - "MTree.vue"
-Cohesion: 0.07
-Nodes (24): buildInitialExpanded(), checkedSet, emit, expandAll(), expandedIds, getAllIds(), getDescendantIds(), getLeafIds() (+16 more)
+Cohesion: 0.16
+Nodes (15): buildInitialExpanded(), checkedSet, emit, expandAll(), expandedIds, getAllIds(), getDescendantIds(), getLeafIds() (+7 more)
 
 ### Community 278 - "Release 1.1.0"
-Cohesion: 0.16
-Nodes (25): Escape stack, Fragment-root attrs fallthrough, MBottomSheet, MContextMenu, MDatePickerModal, MDateRangePickerModal, MDialog, Menu panel registry (+17 more)
+Cohesion: 0.17
+Nodes (20): Fragment-root attrs fallthrough, MBottomSheet, MContextMenu, Menu panel registry, MMarkdown, MMenu, MMenuDivider, MMenuItem (+12 more)
 
 ### Community 279 - "MMapDraw.test.ts"
 Cohesion: 0.20
 Nodes (5): button(), click(), Collection, press(), click()
 
 ### Community 280 - "Release 1.2.0"
-Cohesion: 0.16
-Nodes (15): MCarousel, MChart, MRichTextEditor, MSegmentedButton, MSimpleCarousel, MSkeleton, MTimeline, Release 1.2.0 (+7 more)
+Cohesion: 0.13
+Nodes (18): MChart, MCircleProgressBar, MProgressBar, MRichTextEditor, MSegmentedButton, MSkeleton, MTextField, MTimeline (+10 more)
 
-### Community 281 - "isoDate"
-Cohesion: 0.24
-Nodes (8): pickYear(), pickYear(), pickYear(), pickYear(), CalendarDay, isoDate(), useCalendarMonth(), showYear()
+### Community 281 - ".load"
+Cohesion: 0.29
+Nodes (4): mountCluster(), mountDraw(), mountRoute(), mountMap()
 
-### Community 285 - "MMapTools.test.ts"
-Cohesion: 0.38
-Nodes (10): build(), point(), centroid(), closeRing(), distance(), midpoint(), pathLength(), ringArea() (+2 more)
+### Community 285 - "useDevice.ts"
+Cohesion: 0.40
+Nodes (5): useDevice, useDevice() (ref-counted resize listener), isMobile, update(), useDevice()
 
 ### Community 286 - "MExportButton.vue"
 Cohesion: 0.39
 Nodes (7): MExportButton, download(), emit, escapeCsvField(), onClick(), props, toCsv()
 
-### Community 287 - "useThemeTokens.ts"
-Cohesion: 0.12
-Nodes (14): STYLE_ID, COLOR_TOKENS, hasProperty(), isGecko(), THEME_TRANSITION_MS, themeTransition(), ease, mix() (+6 more)
+### Community 287 - "_themeTransition.ts"
+Cohesion: 0.31
+Nodes (4): COLOR_TOKENS, hasProperty(), isGecko(), themeTransition()
 
 ### Community 288 - "handleClick"
-Cohesion: 0.25
-Nodes (9): emit, handleClick(), handleTrailingToggle(), onHeaderKeyDown(), onNestedControl(), onPointerDown(), onPointerMove(), onRowKeyDown() (+1 more)
+Cohesion: 0.40
+Nodes (6): emit, handleClick(), handleTrailingToggle(), onHeaderKeyDown(), onRowKeyDown(), toggleExpand()
+
+### Community 289 - "splitMenuGroups"
+Cohesion: 0.47
+Nodes (5): groups, subGroups, flattenVNodes(), isGapDivider(), splitMenuGroups()
 
 ### Community 290 - "vClickOutside.ts"
 Cohesion: 0.20
-Nodes (5): ClickOutsideOptions, ClickOutsideState, ClickOutsideValue, states, vClickOutside
+Nodes (4): ClickOutsideOptions, ClickOutsideState, ClickOutsideValue, states
 
 ### Community 291 - "_useSpring.ts"
-Cohesion: 0.16
-Nodes (16): active, barEl, pressed, props, { snap }, cubicBezier(), motionDurations, motionEasings (+8 more)
+Cohesion: 0.09
+Nodes (28): active, barEl, pressed, props, { snap }, classes, draw(), fadeOut() (+20 more)
 
 ### Community 292 - "MPdfViewer.test.ts"
 Cohesion: 0.20
 Nodes (8): near(), eraseAt(), eraseFrom(), PdfAnnotation, pageBox(), pages(), settle(), viewer()
 
-### Community 295 - "MCard.vue"
-Cohesion: 0.25
-Nodes (6): clickableClasses, containerClasses, fieldBgByVariant, isInteractive, props, resolvedVariant
+### Community 293 - "Drag-and-drop: Pointer Events + springs + FLIP"
+Cohesion: 0.15
+Nodes (4): FLIP reorder animation (onBeforeUpdate/onUpdated), MTransferList, _useItemLink.ts (RouterLink / a / button resolution), Composables list (useTheme, useColorPalette, useSpring, useWindowSizeClass, ...)
 
 ### Community 296 - "MDrawLayers.vue"
-Cohesion: 0.15
-Nodes (10): add(), draw, input, list, locale, patch(), rename(), renaming (+2 more)
+Cohesion: 0.13
+Nodes (12): finishText(), newText(), add(), draw, input, list, locale, patch() (+4 more)
 
 ### Community 298 - "MFabMenu.vue"
-Cohesion: 0.25
-Nodes (6): colorMap, FabMenuItem, iconSize, props, revealClass, sizeClasses
+Cohesion: 0.14
+Nodes (10): MDialog generic modal shell, MFabMenu, MotionSchemeKeyTokens (Standard vs Expressive springs), Motion tokens (motionSprings, motionEasings, motionDurations, cubicBezier), colorMap, FabMenuItem, iconSize, props (+2 more)
 
-### Community 299 - "MRadio.vue"
-Cohesion: 0.25
-Nodes (7): checkedBgColor, checkedColor, emit, iconColorClasses, id, isChecked, props
+### Community 299 - "xOf"
+Cohesion: 0.50
+Nodes (4): baselineGeo(), geometry, xOf(), geometry
 
 ### Community 302 - "MMap"
 Cohesion: 0.33
 Nodes (9): MMap, MMapControl, MMapFilter, MMapLayers, MMapMeasure, MMapSearch, orvianAdapter, PaletteId (+1 more)
 
-### Community 303 - "MResult.vue"
-Cohesion: 0.29
-Nodes (6): MResult, config, httpCode, props, STATUS_STYLE, t
+### Community 303 - "MSticky.vue"
+Cohesion: 0.67
+Nodes (3): props, style, toUnit()
 
 ### Community 306 - "MDrawToolbar.vue"
-Cohesion: 0.12
+Cohesion: 0.15
 Nodes (10): draw, GROUPS, INFO, isCustom, isShape, last, locale, picking (+2 more)
 
-### Community 307 - "MResponsive.vue"
-Cohesion: 0.33
-Nodes (5): Breakpoint, classes, hideClasses, props, showClasses
+### Community 307 - "onNestedControl"
+Cohesion: 0.67
+Nodes (3): onNestedControl(), onPointerDown(), onPointerMove()
 
 ### Community 308 - "MCountrySelect.vue"
 Cohesion: 0.21
@@ -1498,29 +1481,17 @@ Nodes (10): ALL, emit, nameOf(), names, options, props, t, flagEmoji() (+2 more)
 Cohesion: 0.27
 Nodes (8): MAbsolute, Placement, props, style, toUnit(), props, style, toUnit()
 
-### Community 310 - "MShape.vue"
-Cohesion: 0.29
-Nodes (5): dependencies, shape-morph@^0.4.0, shape-morph, pathD, props
-
-### Community 311 - "MPagination.vue"
-Cohesion: 0.29
-Nodes (6): emit, pageLabel, props, rangeLabel, t, totalPages
-
 ### Community 312 - "vSkeleton.ts"
-Cohesion: 0.25
-Nodes (8): apply(), clear(), normalize(), SkeletonOptions, SkeletonState, SkeletonValue, states, vSkeleton
+Cohesion: 0.27
+Nodes (7): apply(), clear(), normalize(), SkeletonOptions, SkeletonState, SkeletonValue, states
 
 ### Community 313 - "record"
-Cohesion: 0.11
-Nodes (40): addDecor(), boxAround(), distinct(), drawByFinger(), duplicate(), finishWall(), follow(), inPlan() (+32 more)
+Cohesion: 0.09
+Nodes (44): addDecor(), boxAround(), distinct(), drawByFinger(), edgePan(), finishWall(), follow(), inPlan() (+36 more)
 
-### Community 314 - "phoneCountry"
-Cohesion: 0.67
-Nodes (3): country, localeRegion(), phoneCountry()
-
-### Community 315 - "MRelativeTime.vue"
+### Community 314 - "place"
 Cohesion: 0.20
-Nodes (9): absolute, appLocale, date, DIVISIONS, formatted, now, props, resolvedLocale (+1 more)
+Nodes (11): choose(), closeList(), country, localeRegion(), onDocDown(), onSearchKey(), openList(), place() (+3 more)
 
 ### Community 316 - "viewportHints.ts"
 Cohesion: 0.29
@@ -1530,57 +1501,33 @@ Nodes (10): VIEWPORT_KEY, fromCookie(), guess(), GUESSES, header(), RequestHeade
 Cohesion: 0.29
 Nodes (3): Snapshot, SpreadsheetChange, SpreadsheetCell
 
-### Community 318 - "vReveal.ts"
-Cohesion: 0.07
-Nodes (19): ScrollRevealOptions, LongPressOptions, LongPressState, LongPressValue, states, vLongPress, attach(), engineFor() (+11 more)
+### Community 318 - "vLongPress.ts"
+Cohesion: 0.22
+Nodes (5): LongPressOptions, LongPressState, LongPressValue, states, vLongPress
 
-### Community 319 - "MBarcode.vue"
-Cohesion: 0.33
-Nodes (4): MBarcode, error, props, svgEl
-
-### Community 320 - "MCopyButton.vue"
-Cohesion: 0.40
-Nodes (5): MCopyButton, copied, emit, onClick(), props
-
-### Community 322 - "MAlert.vue"
-Cohesion: 0.33
-Nodes (4): config, emit, locale, props
-
-### Community 324 - "_effectCanvas.ts"
-Cohesion: 0.29
-Nodes (10): EffectLayer, ensureCanvas(), frame(), layers, __resetEffectCanvas(), resize(), runLayer(), teardown() (+2 more)
+### Community 319 - "attrsFallthrough.test.ts"
+Cohesion: 0.13
+Nodes (7): error, props, svgEl, borderRadius, props, STEPS, cases
 
 ### Community 325 - "commit"
-Cohesion: 0.22
-Nodes (10): caretAfterDigits(), commit(), emit, onFocusOut, onInput(), onKeydown(), phoneRule(), setCountry() (+2 more)
+Cohesion: 0.25
+Nodes (8): caretAfterDigits(), commit(), emit, onFocusOut, onInput(), onKeydown(), phoneRule(), validation
 
-### Community 326 - "stagePoint"
-Cohesion: 0.33
-Nodes (6): dragging(), onPointerMove(), onWheel(), stagePoint(), step(), write()
-
-### Community 327 - "frame"
-Cohesion: 0.33
-Nodes (6): advancing(), ampTarget(), drawWave(), frame(), kick(), syncPos()
-
-### Community 328 - "MSplitter.vue"
-Cohesion: 0.09
-Nodes (19): onToneKeydown(), onKeydown(), containerRef, dragging, isHorizontal, onKeydown(), onPointerMove(), panelAStyle (+11 more)
+### Community 326 - "animate"
+Cohesion: 0.28
+Nodes (13): animate(), dragging(), onPointerMove(), onWheel(), reducedMotion(), setNow(), settleZoom(), stagePoint() (+5 more)
 
 ### Community 329 - "clampPan"
-Cohesion: 0.31
-Nodes (10): centerOn(), clampPan(), onFingerDown(), onFingerMove(), onFingerUp(), onWheel(), startGesture(), startPan() (+2 more)
-
-### Community 330 - "MGanttControls.vue"
-Cohesion: 0.11
-Nodes (11): coarse, injected, locale, NAMES, options, props, showList, size (+3 more)
+Cohesion: 0.36
+Nodes (9): centerOn(), clampPan(), onFingerDown(), onFingerMove(), onFingerUp(), onWheel(), startGesture(), viewSize() (+1 more)
 
 ### Community 331 - "generate-emoji-data.mjs"
-Cohesion: 0.15
-Nodes (11): bases, byName, CATEGORIES, LANGS, root, text, TONE_NAMES, toneable (+3 more)
+Cohesion: 0.12
+Nodes (15): _carouselStrategy.ts keyline engine, MIT license, Bundled third-party code and dist/THIRD_PARTY_LICENSES.md, bases, byName, CATEGORIES, LANGS, root (+7 more)
 
 ### Community 332 - "Release 0.9.2"
-Cohesion: 0.12
-Nodes (18): MColorPicker, MColorPickerModal, MDragHandle, MIcon, MIconButton, MScrollable, MScrollField, MSplitter (+10 more)
+Cohesion: 0.22
+Nodes (10): MColorPicker, MColorPickerModal, MDragHandle, MListItem, MScrollable, MSplitter, MSwipeToDismiss, Release 0.5.1 (+2 more)
 
 ### Community 333 - "steps"
 Cohesion: 0.25
@@ -1607,12 +1554,12 @@ Cohesion: 0.40
 Nodes (5): peerDependencies, maplibre-gl@^5.0.0 || ^6.0.0, tailwindcss@^4.0.0, vue@^3.5.0, tailwindcss
 
 ### Community 340 - "MNotificationCenter.test.ts"
-Cohesion: 0.38
-Nodes (6): InboxNotification, items(), mountCenter(), now, row(), rows()
+Cohesion: 0.47
+Nodes (5): items(), mountCenter(), now, row(), rows()
 
 ### Community 341 - "MTimePicker.vue"
-Cohesion: 0.10
-Nodes (23): clear(), displayValue, dropPos, emit, followAnchor(), hours, locale, minutes (+15 more)
+Cohesion: 0.08
+Nodes (30): clear(), displayValue, dropPos, emit, followAnchor(), hours, locale, minutes (+22 more)
 
 ### Community 342 - "MAvailabilityCalendar.test.ts"
 Cohesion: 0.40
@@ -1622,13 +1569,9 @@ Nodes (4): base, day(), Range, state()
 Cohesion: 0.33
 Nodes (6): publish, contents, id-token, environment, permissions, runs-on
 
-### Community 345 - "_carouselStrategy.ts keyline engine"
-Cohesion: 0.40
-Nodes (5): _carouselStrategy.ts keyline engine, MIT license, Bundled third-party code and dist/THIRD_PARTY_LICENSES.md, Apache License 2.0 (Copyright 2021 Google LLC), Unicode License v3
-
-### Community 348 - "fmt"
-Cohesion: 0.40
-Nodes (5): endText, fmt(), pad(), startText, valueText
+### Community 346 - "vue"
+Cohesion: 0.03
+Nodes (10): vue, UploadFile, pathD, props, received, Stub, items, slowDrag() (+2 more)
 
 ### Community 352 - "./barcode"
 Cohesion: 0.67
@@ -1690,17 +1633,9 @@ Nodes (3): ./rich-text-editor, import, types
 Cohesion: 0.67
 Nodes (3): ./terminal, import, types
 
-### Community 373 - "toPx"
-Cohesion: 0.50
-Nodes (4): pieces, previewX, thumbX, toPx()
-
 ### Community 374 - "onCopy"
 Cohesion: 0.67
 Nodes (4): onCopy(), onCut(), onPaste(), owns()
-
-### Community 385 - "emit"
-Cohesion: 1.00
-Nodes (3): emit, open(), setIndex()
 
 ### Community 386 - "el"
 Cohesion: 0.67
@@ -1711,24 +1646,24 @@ Cohesion: 0.67
 Nodes (3): hasClickListener(), isButton, isClickable
 
 ## Knowledge Gaps
-- **34 isolated node(s):** `@vue/tsconfig/tsconfig.dom.json`, `@vue/tsconfig/tsconfig.dom.json`, `Color palettes`, `CLAUDE.md (repo guidance)`, `README.md (M3UI Vue)` (+29 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4087 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **71 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **34 isolated node(s):** `@vue/tsconfig/tsconfig.dom.json`, `@vue/tsconfig/tsconfig.dom.json`, `Color palettes`, `THIRD_PARTY_LICENSES`, `CLAUDE.md (repo guidance)` (+29 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4099 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **57 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vue` connect `vue` to `vitest`, `MKanban Board`, `MContainerTransform.vue`, `Toolbar & Bottom App Bar`, `MWindow Desktop Windows`, `MDataTable`, `ssr.test.ts`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `vTooltip.ts`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `MNavigationDrawer`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MListItem`, `MSlider Core`, `Code Editor (CodeMirror)`, `MScheduler`, `MShader Renderer`, `flow.ts`, `map.ts`, `MMap Core (maplibre)`, `MGantt.vue`, `MMultiSelect`, `Layout Primitives (MBox/MText)`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MFab`, `MTimeline`, `MChart & Theme Tokens`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `MMenu`, `ResourceTimelineContext`, `MMap.test.ts`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MNavigationRail`, `MMapIdentify.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MMenuItem`, `MScrollField`, `MSelect`, `MSimpleCarousel`, `MTopAppBar`, `Progress Bars & Page Progress`, `MCircleProgressBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MContextMenu`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `MFormRenderer.vue`, `_MPdfPage.vue`, `ganttSchedule.ts`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MRating`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `FloorPlanContext`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `MMapSearch.vue`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `useColorPalette.ts`, `MMapControl`, `MFormBuilder.vue`, `MTour`, `MJsonViewer.vue`, `MIconButton`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `shape-morph & v-sparkle`, `MNumberField.vue`, `MSignaturePad`, `MSeatMap.vue`, `MDateRangePicker.vue`, `MButton.vue`, `MButtonGroup`, `MResourceTimeline.vue`, `MMapRoute.vue`, `validation.ts`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `useNotification.ts`, `MPinInput`, `MFloorPlan.vue`, `MCalendar.vue`, `MMapGeoJson`, `MToggleButton`, `MSpreadsheet.vue`, `devDependencies`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `Markdown (markdown-it)`, `Terminal (xterm)`, `MColorPicker.vue`, `MDatePickerModal.vue`, `MMeterGroup.vue`, `MTabs.vue`, `vScrollElevation.ts`, `MFloorPlan.test.ts`, `ganttFormats.ts`, `MMaskField.vue`, `_useFieldValidation.ts`, `_useSpring.ts`, `MProgressBar.vue`, `MQRCode`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `Release 0.6.0`, `MChip.vue`, `MList.vue`, `MDialog.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MBottomAppBar.vue`, `useWindowSizeClass.ts`, `drawGeometry.ts`, `MMapLayers.vue`, `MSwipeToDismiss.vue`, `MMapRoute.test.ts`, `MQRScanner.vue`, `plugin.ts`, `MTypewriter.vue`, `MAvailabilityCalendar.vue`, `MEmojiButton.vue`, `MGrid`, `usePdf.ts`, `MSearchField.vue`, `MPosKeypad.vue`, `MScrollable.vue`, `MForm.vue`, `MCountdown.vue`, `useToast.ts`, `media.ts`, `MTextField.vue`, `MHotkeys.vue`, `MMasonry`, `MSlider Tests`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MCarousel.test.ts`, `MDateRangePickerModal.vue`, `MNotificationCenter.vue`, `phoneNumber.ts`, `MSpinner.vue`, `MVitalsChart.vue`, `useScrollReveal.test.ts`, `useMap.ts`, `MContainerTransform.test.ts`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `MOrderTicket.vue`, `MOrderBook.vue`, `MReceipt.vue`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MPasswordMeter.vue`, `MBodyMap.vue`, `MVirtualTable.vue`, `MTree.vue`, `MMapDraw.test.ts`, `isoDate`, `MMapTools.test.ts`, `useThemeTokens.ts`, `MImageCropper.test.ts`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MSwipeToDismiss.test.ts`, `MCard.vue`, `MDrawLayers.vue`, `MFabMenu.vue`, `MRadio.vue`, `MResult.vue`, `MDrawToolbar.vue`, `MResponsive.vue`, `MCountrySelect.vue`, `MAbsolute.vue`, `MShape.vue`, `MPagination.vue`, `vSkeleton.ts`, `MRelativeTime.vue`, `MSpreadsheet.test.ts`, `vReveal.ts`, `MBarcode.vue`, `MCopyButton.vue`, `MDragDropList.test.ts`, `MSplitter.vue`, `MGanttControls.vue`, `MFlex.vue`, `MStack.vue`, `peerDependencies`, `MAppBarWithSearch.test.ts`, `MNotificationCenter.test.ts`, `MTimePicker.vue`, `MCameraCapture.test.ts`, `MListItemNestedControl.test.ts`, `MChart.test.ts`, `MColorPicker.test.ts`, `MMenu.test.ts`, `MPullToRefresh.test.ts`, `MListItemShape.test.ts`, `MTimeline.test.ts`, `MToolbar.test.ts`, `MWindow.test.ts`?**
-  _High betweenness centrality (0.471) - this node is a cross-community bridge._
+- **Why does `vue` connect `vue` to `vitest`, `MKanban Board`, `MContainerTransform.vue`, `Toolbar & Bottom App Bar`, `MWindow Desktop Windows`, `MDataTable`, `ssr.test.ts`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `vTooltip.ts`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `MNavigationDrawer`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MListItem`, `MSlider Core`, `Code Editor (CodeMirror)`, `MScheduler`, `MShader Renderer`, `flow.ts`, `MMapHover.vue`, `MScheme.vue`, `MGantt.vue`, `MMultiSelect`, `Layout Primitives (MBox/MText)`, `MDateRangePicker.vue`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MFab`, `MTimeline`, `MChart & Theme Tokens`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `MMenu`, `_colorUtils.ts`, `MMap.test.ts`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MNavigationRail`, `MMapIdentify.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MMenuItem`, `MScrollField`, `MSelect`, `MSimpleCarousel.vue`, `MTopAppBar`, `Progress Bars & Page Progress`, `MCircleProgressBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MContextMenu`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `fieldsValidation.test.ts`, `_MPdfPage.vue`, `ganttSchedule.ts`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MRating`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `FloorPlanContext`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `MTagInput.vue`, `map.ts`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `useColorPalette.ts`, `MMapControl`, `MFormBuilder.vue`, `MTour`, `MIconButton`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `shape-morph & v-sparkle`, `MNumberField.vue`, `MSignaturePad`, `MSeatMap.vue`, `MDateRangePicker.vue`, `MButton.vue`, `MButtonGroup`, `MResourceTimeline.vue`, `MMapRoute.vue`, `validation.ts`, `Release 0.8.0`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `useNotification.ts`, `MPinInput`, `MFloorPlan.vue`, `MCalendar.vue`, `MMapGeoJson`, `MToggleButton`, `MSpreadsheet.vue`, `Sheet Motion (Web Animations)`, `devDependencies`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `Markdown (markdown-it)`, `Terminal (xterm)`, `MColorPicker.vue`, `MDatePickerModal.vue`, `MMeterGroup.vue`, `MNavigationSuite.vue`, `MTabs.vue`, `vScrollElevation.ts`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MMaskField.vue`, `_useFieldValidation.ts`, `MProgressBar.vue`, `MQRCode`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `MCommandPalette.vue`, `MChip.vue`, `MList.vue`, `MDialog.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MBottomAppBar.vue`, `useWindowSizeClass.ts`, `drawGeometry.ts`, `MMapLayers.vue`, `MSwipeToDismiss.vue`, `MSpotlightSearch.vue`, `MExpansionPanel.vue`, `MQRScanner.vue`, `plugin.ts`, `_MTreeNode.vue`, `MTypewriter.vue`, `MAvailabilityCalendar.vue`, `MGrid`, `_useScrollLock.ts`, `usePdf.ts`, `MSearchField.vue`, `MPosKeypad.vue`, `MForm.vue`, `MCountdown.vue`, `useToast.ts`, `media.ts`, `MTextField.vue`, `MHotkeys.vue`, `MMasonry`, `_useEscapeStack.ts`, `MSlider Tests`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MCarousel.test.ts`, `MTooltip.vue`, `MNotificationCenter.vue`, `phoneNumber.ts`, `MSpinner.vue`, `MVitalsChart.vue`, `vStateLayer.ts`, `useScrollReveal.ts`, `useMap.ts`, `MContainerTransform.test.ts`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `MOrderTicket.vue`, `MList.vue`, `MOrderBook.vue`, `MBar.vue`, `MReceipt.vue`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MPasswordMeter.vue`, `MKanban.test.ts`, `MStepper.vue`, `MBodyMap.vue`, `MVirtualTable.vue`, `MTree.vue`, `MMapDraw.test.ts`, `useDevice.ts`, `splitMenuGroups`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MCronField.test.ts`, `MDrawLayers.vue`, `MFabMenu.vue`, `MSticky.vue`, `MDrawToolbar.vue`, `MCountrySelect.vue`, `MAbsolute.vue`, `vSkeleton.ts`, `MSpreadsheet.test.ts`, `vLongPress.ts`, `attrsFallthrough.test.ts`, `MGantt.test.ts`, `MFlex.vue`, `MStack.vue`, `peerDependencies`, `MNotificationCenter.test.ts`, `MTimePicker.vue`, `MCameraCapture.test.ts`?**
+  _High betweenness centrality (0.474) - this node is a cross-community bridge._
 - **What connects `@vue/tsconfig/tsconfig.dom.json`, `@vue/tsconfig/tsconfig.dom.json`, `Color palettes` to the rest of the system?**
   _34 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `vitest` be split into smaller, more focused modules?**
-  _Cohesion score 0.029499626587005227 - nodes in this community are weakly interconnected._
-- **Why does `useLocale()` connect `MSpinner.vue` to `MKanban Board`, `MWindow Desktop Windows`, `MDataTable`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MSlider Core`, `Code Editor (CodeMirror)`, `MScheduler`, `map.ts`, `MMap Core (maplibre)`, `MGantt.vue`, `MMultiSelect`, `MConfirmDialog.vue`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MTimeline`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MSelect`, `MSimpleCarousel`, `MTopAppBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `MFormRenderer.vue`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `FloorPlanContext`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `vue`, `MMapSearch.vue`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `MMapControl`, `MFormBuilder.vue`, `MTour`, `MJsonViewer.vue`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `MSeatMap.vue`, `MDateRangePicker.vue`, `MResourceTimeline.vue`, `MMapRoute.vue`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `MFloorPlan.vue`, `MCalendar.vue`, `MSpreadsheet.vue`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `MColorPicker.vue`, `MDatePickerModal.vue`, `MMeterGroup.vue`, `MMaskField.vue`, `_useFieldValidation.ts`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `MChip.vue`, `MDialog.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MMapLayers.vue`, `MQRScanner.vue`, `MAvailabilityCalendar.vue`, `MSearchField.vue`, `MPosKeypad.vue`, `MCountdown.vue`, `MTextField.vue`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MDateRangePickerModal.vue`, `MNotificationCenter.vue`, `MVitalsChart.vue`, `useMap.ts`, `src/index.ts`, `MOrderBook.vue`, `MReceipt.vue`, `MMortgageCalculator.vue`, `MBodyMap.vue`, `MTree.vue`, `MDrawLayers.vue`, `MResult.vue`, `MDrawToolbar.vue`, `MCountrySelect.vue`, `MPagination.vue`, `MRelativeTime.vue`, `MAlert.vue`, `MGanttControls.vue`, `MTimePicker.vue`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+  _Cohesion score 0.023949579831932775 - nodes in this community are weakly interconnected._
+- **Why does `useLocale()` connect `MSpinner.vue` to `MKanban Board`, `MWindow Desktop Windows`, `MDataTable`, `MLightbox Viewer`, `MMultiAutocomplete`, `MCarousel Component`, `MTransferList`, `MAutocomplete Dropdown`, `MLoadingIndicator Shapes`, `Rich Text Editor (tiptap)`, `MDragDropList`, `MFlow.vue`, `Publish Workflow`, `MImageCropper.vue`, `MSlider Core`, `Code Editor (CodeMirror)`, `MScheduler`, `MMapHover.vue`, `MGantt.vue`, `MMultiSelect`, `MDateRangePicker.vue`, `MSeekBar Core`, `MCalendarHeatmap.vue`, `MTimeline`, `_MColorPanel.vue`, `MEmojiSelector.vue`, `MTimePickerModal`, `MCandlestickChart.vue`, `MMapCluster.vue`, `_colorUtils.ts`, `MCreditCardInput.vue`, `MMapMeasure.vue`, `MTable`, `MPhoneInput.vue`, `MVideoPlayer.vue`, `MSparkline`, `MSelect`, `MSimpleCarousel.vue`, `MTopAppBar`, `MAudioRecorder.vue`, `MDiffViewer.vue`, `MPdfViewer.vue`, `MBottomSheet`, `_MFilterGroup.vue`, `useLocale.ts`, `fieldsValidation.test.ts`, `MBottomSheetScaffold.vue`, `MFileUpload`, `MSearchBar.vue`, `MMapDraw.vue`, `MDrawCanvas.vue`, `MDashboardGrid.vue`, `_MFlowNodeShell.vue`, `MTagInput.vue`, `map.ts`, `MFlowMinimap.vue`, `MAudioPlayer.vue`, `MFormBuilder.vue`, `MTour`, `MCronField.vue`, `MAddressField.vue`, `MTimeScroll.vue`, `MSeatMap.vue`, `MDateRangePicker.vue`, `MResourceTimeline.vue`, `MMapRoute.vue`, `validation.ts`, `MFloorPlanInspector.vue`, `MAvatar & MChatBubble`, `MFloorPlan.vue`, `MCalendar.vue`, `MSpreadsheet.vue`, `MTrackingTimeline.vue`, `MTreeTable`, `MMentionField.vue`, `MColorPicker.vue`, `MDatePickerModal.vue`, `MMeterGroup.vue`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MMaskField.vue`, `_useFieldValidation.ts`, `MPdfSigner.vue`, `_MFlowEdge.vue`, `MCommandPalette.vue`, `MChip.vue`, `MDialog.vue`, `MQRScanner.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `MMapLayers.vue`, `MSpotlightSearch.vue`, `MQRScanner.vue`, `_MTreeNode.vue`, `MAvailabilityCalendar.vue`, `MSearchField.vue`, `MPosKeypad.vue`, `MCountdown.vue`, `MTextField.vue`, `_useEscapeStack.ts`, `MAppBarWithSearch.vue`, `MQuiz.vue`, `MBeforeAfter.vue`, `MNotificationCenter.vue`, `MVitalsChart.vue`, `useMap.ts`, `src/index.ts`, `MOrderBook.vue`, `MReceipt.vue`, `MMortgageCalculator.vue`, `MPasswordMeter.vue`, `MBodyMap.vue`, `MTree.vue`, `MDrawLayers.vue`, `MDrawToolbar.vue`, `MCountrySelect.vue`, `MTimePicker.vue`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Should `MKanban Board` be split into smaller, more focused modules?**
-  _Cohesion score 0.05328218243819267 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `MKanban Board`, `ssr.test.ts`, `vTooltip.ts`, `MTransferList`, `MAutocomplete Dropdown`, `MNavigationDrawer`, `MScheduler`, `flow.ts`, `MConfirmDialog.vue`, `ResourceTimelineContext`, `MMap.test.ts`, `MCreditCardInput.vue`, `flowFormats.ts`, `MMapIdentify.vue`, `Progress Bars & Page Progress`, `MDiffViewer.vue`, `useFireworks.ts`, `_MFilterGroup.vue`, `useLocale.ts`, `MFormRenderer.vue`, `ganttSchedule.ts`, `MFileUpload`, `MDashboardGrid.vue`, `vue`, `MMapSearch.vue`, `useColorPalette.ts`, `MTour`, `shape-morph & v-sparkle`, `MNumberField.vue`, `MDateRangePicker.vue`, `validation.ts`, `useNotification.ts`, `devDependencies`, `MMentionField.vue`, `MColorPicker.vue`, `vScrollElevation.ts`, `MFloorPlan.test.ts`, `ganttFormats.ts`, `MMaskField.vue`, `_useFieldValidation.ts`, `MDialog.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `useWindowSizeClass.ts`, `drawGeometry.ts`, `spreadsheetFormula.ts`, `MMapRoute.test.ts`, `plugin.ts`, `pdfMock.ts`, `useConfetti.ts`, `MSearchField.vue`, `media.ts`, `MTextField.vue`, `MSlider Tests`, `MQuiz.vue`, `MCarousel.test.ts`, `phoneNumber.ts`, `MVitalsChart.vue`, `useReactions.ts`, `useScrollReveal.test.ts`, `MContainerTransform.test.ts`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `MTabs.test.ts`, `generate-emoji-data.mjs`, `MOrderBook.vue`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MTerminal.test.ts`, `MBodyMap.vue`, `FakeRecorder`, `MMapDraw.test.ts`, `isoDate`, `MMapTools.test.ts`, `useThemeTokens.ts`, `MImageCropper.test.ts`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MSwipeToDismiss.test.ts`, `MDrawToolbar.vue`, `vSkeleton.ts`, `viewportHints.ts`, `MSpreadsheet.test.ts`, `vReveal.ts`, `MAlert.vue`, `MDragDropList.test.ts`, `MGanttControls.vue`, `MAppBarWithSearch.test.ts`, `MNotificationCenter.test.ts`, `MAvailabilityCalendar.test.ts`, `MCameraCapture.test.ts`, `MListItemNestedControl.test.ts`, `MChart.test.ts`, `MColorPicker.test.ts`, `MMenu.test.ts`, `MPullToRefresh.test.ts`, `MSparkline.test.ts`, `MListItemShape.test.ts`, `MBottomSheetScaffold.test.ts`, `MDiffViewer.test.ts`, `MNavigationRail.test.ts`, `MOverlay.test.ts`, `MPosKeypad.test.ts`, `MTimeline.test.ts`, `MToolbar.test.ts`, `MWindow.test.ts`, `MButtonGroup.test.ts`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+  _Cohesion score 0.06384180790960452 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `ssr.test.ts`, `vTooltip.ts`, `MTransferList`, `MNavigationDrawer`, `MDragDropList`, `MImageCropper.vue`, `MScheduler`, `flow.ts`, `MScheme.vue`, `MDateRangePicker.vue`, `MCalendarHeatmap.vue`, `_colorUtils.ts`, `MMap.test.ts`, `MCreditCardInput.vue`, `flowFormats.ts`, `MMapMeasure.vue`, `Progress Bars & Page Progress`, `MDiffViewer.vue`, `useFireworks.ts`, `_MFilterGroup.vue`, `useLocale.ts`, `fieldsValidation.test.ts`, `ganttSchedule.ts`, `MDashboardGrid.vue`, `map.ts`, `useColorPalette.ts`, `MTour`, `ganttFormats.ts`, `shape-morph & v-sparkle`, `MDateRangePicker.vue`, `MButton.vue`, `MMapRoute.vue`, `validation.ts`, `MAvatar & MChatBubble`, `useNotification.ts`, `MMapGeoJson`, `devDependencies`, `MMentionField.vue`, `Terminal (xterm)`, `MDatePickerModal.vue`, `vScrollElevation.ts`, `MFloorPlanToolbar.vue`, `gantt.ts`, `MMaskField.vue`, `MDialog.vue`, `MOdontogram.vue`, `MProductConfigurator.vue`, `useWindowSizeClass.ts`, `drawGeometry.ts`, `spreadsheetFormula.ts`, `MExpansionPanel.vue`, `plugin.ts`, `pdfMock.ts`, `media.ts`, `MTextField.vue`, `MSlider Tests`, `MQuiz.vue`, `MCarousel.test.ts`, `phoneNumber.ts`, `MVitalsChart.vue`, `vStateLayer.ts`, `useScrollReveal.ts`, `MContainerTransform.test.ts`, `vSwipe.ts`, `src/index.ts`, `MPdfSigner.test.ts`, `MTabs.test.ts`, `generate-emoji-data.mjs`, `MOrderBook.vue`, `MVideoPlayer.test.ts`, `MMortgageCalculator.vue`, `MPasswordMeter.vue`, `MKanban.test.ts`, `MBodyMap.vue`, `FakeRecorder`, `MMapDraw.test.ts`, `_themeTransition.ts`, `vClickOutside.ts`, `_useSpring.ts`, `MPdfViewer.test.ts`, `MCronField.test.ts`, `vSkeleton.ts`, `viewportHints.ts`, `MSpreadsheet.test.ts`, `vLongPress.ts`, `attrsFallthrough.test.ts`, `MGantt.test.ts`, `MNotificationCenter.test.ts`, `MAvailabilityCalendar.test.ts`, `MCameraCapture.test.ts`, `vue`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Should `MContainerTransform.vue` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09982174688057041 - nodes in this community are weakly interconnected._
