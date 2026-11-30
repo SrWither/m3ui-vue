@@ -48,8 +48,10 @@ const props = withDefaults(
      * tertiary. Vibrant menus stand out more, so use them sparingly
      */
     color?: 'standard' | 'vibrant'
+    /** Tallest the panel gets before it scrolls, in px (Compose's 400dp); it also stays inside the window */
+    maxHeight?: number
   }>(),
-  { align: 'end', submenuMode: 'flyout', variant: 'standard', color: 'standard' },
+  { align: 'end', submenuMode: 'flyout', variant: 'standard', color: 'standard', maxHeight: 400 },
 )
 
 const slots = useSlots()
@@ -230,7 +232,7 @@ function computePos() {
   // Below for now, at full height so the enter hook can measure it; placeY() picks the side
   openAbove.value = false
   dropStyle.value = {
-    maxHeight: `${MAX_HEIGHT}px`,
+    maxHeight: `${props.maxHeight}px`,
     maxWidth: `${window.innerWidth - 2 * POPUP_MARGIN}px`,
     left: '0px',
     top: `${rect.bottom + GAP}px`,
@@ -238,19 +240,18 @@ function computePos() {
 }
 
 const GAP = 4
-const MAX_HEIGHT = 400
 // The vertical side, once the panel can be measured (Compose's DropdownMenuPositionProvider: below if the whole
 // menu fits there, else above if it fits there, else the roomier side, scrolling). Deciding from the trigger
 // alone (it used to open above only with under 200px below) opened a taller menu below and made it scroll.
 function placeY(el: HTMLElement) {
   if (!anchorRect || !navBox.value) return
-  const height = Math.min(navBox.value.scrollHeight, MAX_HEIGHT)
+  const height = Math.min(navBox.value.scrollHeight, props.maxHeight)
   const below = window.innerHeight - anchorRect.bottom - GAP - POPUP_MARGIN
   const above = anchorRect.top - GAP - POPUP_MARGIN
   openAbove.value = height > below && (height <= above || above > below)
   const style: Record<string, string> = {
     ...dropStyle.value,
-    maxHeight: `${Math.min(openAbove.value ? above : below, MAX_HEIGHT)}px`,
+    maxHeight: `${Math.min(openAbove.value ? above : below, props.maxHeight)}px`,
   }
   delete style.top
   delete style.bottom

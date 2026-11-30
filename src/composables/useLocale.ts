@@ -349,6 +349,28 @@ export interface M3Locale {
   codeCopy: string
   /** MCodeEditor: shown once the code is copied */
   codeCopied: string
+  /** Pane resize handle of MListDetail / MSupportingPane */
+  paneResize: string
+  /** Composer placeholder of MCommentThread */
+  commentPlaceholder: string
+  /** Reply composer label of MCommentThread ({name}) */
+  commentReplyTo: string
+  commentReply: string
+  commentEdit: string
+  commentDelete: string
+  commentSave: string
+  commentSend: string
+  commentEdited: string
+  commentActions: string
+  commentShowReply: string
+  /** MCommentThread collapsed replies ({count}) */
+  commentShowReplies: string
+  commentHideReplies: string
+  reactionAdd: string
+  /** Accessible label of an MReactions chip ({emoji}, {count}) */
+  reactionCount: string
+  /** MAvatarGroup overflow chip label ({count}) */
+  avatarGroupMore: string
   /** MFormBuilder: what the preview submitted */
   formBuilderSubmitted: string
   /** MFormBuilder: the inspector with nothing selected */
@@ -1188,6 +1210,22 @@ export const defaultLocale: M3Locale = {
   formBuilderCopied: 'Copied',
   codeCopy: 'Copy code',
   codeCopied: 'Copied',
+  paneResize: 'Resize panes',
+  commentPlaceholder: 'Add a comment…',
+  commentReplyTo: 'Reply to {name}…',
+  commentReply: 'Reply',
+  commentEdit: 'Edit',
+  commentDelete: 'Delete',
+  commentSave: 'Save',
+  commentSend: 'Send',
+  commentEdited: 'edited',
+  commentActions: 'Comment actions',
+  commentShowReply: 'View 1 reply',
+  commentShowReplies: 'View {count} replies',
+  commentHideReplies: 'Hide replies',
+  reactionAdd: 'Add reaction',
+  reactionCount: '{emoji}: {count}',
+  avatarGroupMore: '{count} more',
   formBuilderSubmitted: 'Submitted values',
   formBuilderSelectField: 'Select a field to edit it',
   formFieldText: 'Text',
