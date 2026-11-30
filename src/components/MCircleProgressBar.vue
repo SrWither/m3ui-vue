@@ -131,6 +131,37 @@ watch(clampedValue, (v, prev) => {
 
 // ── Template refs for direct DOM updates ─────────────────────────────────
 const maskCircleEl  = ref<SVGCircleElement  | null>(null);
+const indetArcEl    = ref<SVGCircleElement  | null>(null);
+const rotateEl      = ref<SVGGElement       | null>(null);
+
+// Indeterminate → determinate (CircularWavyProgressModifiers, Nov 2026): from where the spinning arc is, the ring
+// rotates forward into alignment with the start of the track while the sweep eases into the progress, over
+// 300–600ms depending on the rotation left (EmphasizedDecelerate).
+const handoff = { t0: -1, dur: 0, rot: 0, sweep: 0 };
+const emphasizedDecelerate = (() => {
+  const at = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  return (x: number) => {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (at(0.05, 0.1, m) < x) lo = m; else hi = m; }
+    return at(0.7, 1, (lo + hi) / 2);
+  };
+})();
+function captureHandoff() {
+  const el = indetArcEl.value;
+  if (!el || typeof getComputedStyle !== "function") return;
+  const cs = getComputedStyle(el);
+  const m = cs.transform && cs.transform !== "none" ? cs.transform.match(/matrix\(([^)]+)\)/) : null;
+  const [a, b] = m ? m[1]!.split(",").map(Number) : [1, 0];
+  const spin = (Math.atan2(b!, a!) * 180) / Math.PI;
+  const sweep = parseFloat(cs.strokeDasharray) || 0;
+  const offset = parseFloat(cs.strokeDashoffset) || 0;
+  // Where the arc starts, clockwise from 12 o'clock (the track's start)
+  const start = ((((spin + (-offset / CIRC) * 360 + 90) % 360) + 360) % 360) || 360;
+  handoff.rot = start;
+  handoff.sweep = Math.min(sweep, CIRC);
+  handoff.dur = 300 + 300 * ((360 - start) / 360);
+  handoff.t0 = performance.now();
+}
 const trackCircleEl = ref<SVGCircleElement  | null>(null);
 const wavePath      = ref(buildPath(R * AMP_FRAC, 0));
 
@@ -147,11 +178,20 @@ function tick(now: number) {
   // 1. Advance wave phase (crest travels right-to-left along the ring, matching Material)
   animPhase += dt * PHASE_PER_MS;
 
-  // 2. Smooth arc (exponential: 90% in ≈300ms, equivalent feel to CSS ease-out)
-  if (dt > 0) {
+  // 2. Smooth arc (exponential: 90% in ≈300ms, equivalent feel to CSS ease-out); right after an
+  //    indeterminate run, the handoff eases the sweep and the rotation instead
+  let rotation = 0;
+  if (handoff.t0 >= 0) {
+    const t = Math.min(1, (now - handoff.t0) / handoff.dur);
+    const f = t >= 1 ? 1 : emphasizedDecelerate(t);
+    displayedArcLen = handoff.sweep + (arcLen.value - handoff.sweep) * f;
+    rotation = handoff.rot + (360 - handoff.rot) * f;
+    if (t >= 1) { handoff.t0 = -1; rotation = 0; }
+  } else if (dt > 0) {
     const k = 1 - Math.exp(-dt / ARC_TAU);
     displayedArcLen += (arcLen.value - displayedArcLen) * k;
   }
+  rotateEl.value?.setAttribute("transform", `rotate(${(rotation % 360).toFixed(2)}, 50, 50)`);
 
   // 3. Advance appearance animation
   appearanceF = tickAnim(appearAnim, now);
@@ -246,9 +286,15 @@ watch(() => props.variant, (v) => {
   if (v === "wavy" && !props.indeterminate) { initWavy(); startRaf(); }
   else stopRaf();
 });
+// Runs before the DOM update, while the spinning arc can still be read
 watch(() => props.indeterminate, (v) => {
-  if (v) stopRaf();
-  else if (props.variant === "wavy") { initWavy(); startRaf(); }
+  if (v) { stopRaf(); handoff.t0 = -1; }
+  else if (props.variant === "wavy") {
+    initWavy();
+    captureHandoff();
+    if (handoff.t0 >= 0) displayedArcLen = handoff.sweep;
+    startRaf();
+  }
 });
 
 const maskId = useId();
@@ -272,7 +318,7 @@ const maskId = useId();
           <circle cx="50" cy="50" :r="R" fill="none" :stroke-width="strokeW"
             :style="{ stroke: svgColor.track }"
           />
-          <circle cx="50" cy="50" :r="R" fill="none" :stroke-width="strokeW"
+          <circle ref="indetArcEl" cx="50" cy="50" :r="R" fill="none" :stroke-width="strokeW"
             stroke-linecap="round"
             :style="{ stroke: svgColor.fill, transformOrigin: '50px 50px', animation: 'm3-cpb-spin 1.4s linear infinite, m3-cpb-arc 3s ease-in-out infinite' }"
           />
@@ -293,22 +339,24 @@ const maskId = useId();
             </mask>
           </defs>
 
-          <circle
-            ref="trackCircleEl"
-            cx="50" cy="50" :r="R"
-            fill="none" :stroke-width="strokeW"
-            :style="{ stroke: svgColor.track }"
-            stroke-dasharray="251 0"
-            transform="rotate(-90, 50, 50)"
-          />
+          <g ref="rotateEl">
+            <circle
+              ref="trackCircleEl"
+              cx="50" cy="50" :r="R"
+              fill="none" :stroke-width="strokeW"
+              :style="{ stroke: svgColor.track }"
+              stroke-dasharray="251 0"
+              transform="rotate(-90, 50, 50)"
+            />
 
-          <path
-            :d="wavePath"
-            fill="none" :stroke-width="strokeW"
-            stroke-linecap="round" stroke-linejoin="round"
-            :mask="`url(#${maskId})`"
-            :style="{ stroke: svgColor.fill }"
-          />
+            <path
+              :d="wavePath"
+              fill="none" :stroke-width="strokeW"
+              stroke-linecap="round" stroke-linejoin="round"
+              :mask="`url(#${maskId})`"
+              :style="{ stroke: svgColor.fill }"
+            />
+          </g>
         </template>
 
         <!-- ── Circle variant ────────────────────────────────────────── -->

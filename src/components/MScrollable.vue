@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
- * A constrained scroll area — vertical, horizontal, or both directions. Shows the browser's scrollbar, or with
- * `scrollbar="indicator"` M3's thin visual-only scrollbar (Compose's `Modifier.nonInteractiveScrollbar`), which
- * appears while scrolling and fades out after.
+ * A constrained scroll area — vertical, horizontal, or both directions. Shows the browser's scrollbar, or M3's
+ * own: `scrollbar="indicator"` is the thin visual-only one (Compose's `Modifier.nonInteractiveScrollbar`),
+ * `scrollbar="interactive"` the 8dp one you can drag or click to jump (`Modifier.interactiveScrollbar`). Both
+ * appear while scrolling and fade out after; hovering the interactive one keeps it visible.
  *
  * @slot default The scrolling content.
  */
@@ -19,10 +20,11 @@ const props = withDefaults(
     maxHeight?: string
     /**
      * `native`: the browser's scrollbar. `indicator`: M3's thin scrollbar, visual only (scroll with the wheel,
-     * touch or keys). `none`: no scrollbar at all.
+     * touch or keys). `interactive`: M3's 8dp scrollbar; drag its thumb, or press the track to jump there.
+     * `none`: no scrollbar at all.
      */
-    scrollbar?: 'native' | 'indicator' | 'none'
-    /** With `scrollbar="indicator"`: show it only while scrolling, fading out after (false keeps it visible) */
+    scrollbar?: 'native' | 'indicator' | 'interactive' | 'none'
+    /** With `scrollbar="indicator"` or `"interactive"`: show it only while scrolling, fading out after (false keeps it visible) */
     scrollbarFade?: boolean
   }>(),
   { direction: 'vertical', scrollbar: 'native', scrollbarFade: true },
@@ -44,8 +46,7 @@ const style = computed(() => ({
   maxHeight: props.maxHeight,
 }))
 
-// ── Indicator (NonInteractiveScrollbarDefaults) ─────────────────────────────────────────────────
-const THICKNESS = 4
+// ── M3 scrollbars: NonInteractiveScrollbarDefaults ('indicator') and InteractiveScrollbarDefaults ('interactive')
 const MIN_LENGTH = 24
 const MAX_FRACTION = 0.9
 const MAIN_INSET = 2
@@ -53,24 +54,34 @@ const FADE_DELAY = 400
 const FADE_DURATION = 250
 
 const rootEl = ref<HTMLElement>()
+const vTrack = ref<HTMLElement>()
+const hTrack = ref<HTMLElement>()
 const vThumb = ref<HTMLElement>()
 const hThumb = ref<HTMLElement>()
-const showV = computed(() => props.scrollbar === 'indicator' && props.direction !== 'horizontal')
-const showH = computed(() => props.scrollbar === 'indicator' && props.direction !== 'vertical')
+const own = computed(() => props.scrollbar === 'indicator' || props.scrollbar === 'interactive')
+const interactive = computed(() => props.scrollbar === 'interactive')
+const showV = computed(() => own.value && props.direction !== 'horizontal')
+const showH = computed(() => own.value && props.direction !== 'vertical')
+const thickness = () => (interactive.value ? 8 : 4)
+const crossInset = () => (interactive.value ? 2 : 0)
 
 let alpha = props.scrollbarFade ? 0 : 1
 let fadeTimer = 0
 let fadeRaf = 0
 let rtl = false
+// Interactive: the pointer over a track keeps it visible; a captured pointer drags the thumb
+const hovered = ref<'v' | 'h' | null>(null)
+const thumbHover = ref<'v' | 'h' | null>(null)
+const pressed = ref<'v' | 'h' | null>(null)
 
-// One axis: thumb length and offset along a track inset by MAIN_INSET at both ends
+// One axis: track length, thumb length and the thumb's offset along the track
 function thumb(viewport: number, content: number, offset: number) {
   if (content <= viewport || viewport === 0) return null
   const track = viewport - 2 * MAIN_INSET
   if (track <= 0 || track < MIN_LENGTH) return null
-  const length = Math.min(Math.max(track * (viewport / content), MIN_LENGTH), track * MAX_FRACTION)
+  const length = Math.min(Math.max(track * (viewport / content), MIN_LENGTH), Math.max(track * MAX_FRACTION, MIN_LENGTH))
   const max = content - viewport
-  return { length, offset: MAIN_INSET + (max > 0 ? (offset / max) * (track - length) : 0) }
+  return { track, length, offset: max > 0 ? (offset / max) * (track - length) : 0 }
 }
 
 function draw() {
@@ -79,39 +90,56 @@ function draw() {
   const { scrollTop, scrollHeight, clientHeight, clientWidth, scrollWidth } = el
   // scrollLeft is negative (or reversed) in RTL; work with the distance from the start
   const scrollLeft = Math.abs(el.scrollLeft)
-  if (vThumb.value) {
+  const thick = thickness()
+  const cross = crossInset()
+  if (vTrack.value && vThumb.value) {
     const t = thumb(clientHeight, scrollHeight, scrollTop)
-    const s = vThumb.value.style
+    const s = vTrack.value.style
     s.display = t ? '' : 'none'
     if (t) {
-      // The thumb lives in the scrolled content, so it's moved back by the scroll offset
-      const x = el.scrollLeft
-      s.height = `${t.length}px`
-      s.transform = `translate(${x}px, ${scrollTop + t.offset}px)`
+      // The track lives in the scrolled content, so it's moved back by the scroll offset; it sits at the end edge
+      const x = el.scrollLeft + (rtl ? cross : clientWidth - cross - thick)
+      s.width = `${thick}px`
+      s.height = `${t.track}px`
+      s.transform = `translate(${x}px, ${scrollTop + MAIN_INSET}px)`
       s.opacity = String(alpha)
+      vThumb.value.style.height = `${t.length}px`
+      vThumb.value.style.transform = `translateY(${t.offset}px)`
     }
   }
-  if (hThumb.value) {
+  if (hTrack.value && hThumb.value) {
     const t = thumb(clientWidth, scrollWidth, scrollLeft)
-    const s = hThumb.value.style
+    const s = hTrack.value.style
     s.display = t ? '' : 'none'
     if (t) {
-      const start = rtl ? clientWidth - t.offset - t.length : t.offset
-      s.width = `${t.length}px`
-      s.transform = `translate(${el.scrollLeft + start}px, ${scrollTop + clientHeight - THICKNESS}px)`
+      s.width = `${t.track}px`
+      s.height = `${thick}px`
+      s.transform = `translate(${el.scrollLeft + MAIN_INSET}px, ${scrollTop + clientHeight - cross - thick}px)`
       s.opacity = String(alpha)
+      const start = rtl ? t.track - t.offset - t.length : t.offset
+      hThumb.value.style.width = `${t.length}px`
+      hThumb.value.style.transform = `translateX(${start}px)`
     }
   }
 }
 
-// Shown at full opacity while scrolling; FADE_DELAY after the last scroll it fades out over FADE_DURATION
+function show() {
+  cancelAnimationFrame(fadeRaf)
+  clearTimeout(fadeTimer)
+  alpha = 1
+}
+// FADE_DELAY after the last scroll (and once no pointer is on or holding the scrollbar) it fades out
+function scheduleFade() {
+  if (!props.scrollbarFade || hovered.value || pressed.value) return
+  clearTimeout(fadeTimer)
+  fadeTimer = window.setTimeout(fadeOut, FADE_DELAY)
+}
+
 function onScroll() {
-  if (props.scrollbar !== 'indicator') return
+  if (!own.value) return
   if (props.scrollbarFade) {
-    cancelAnimationFrame(fadeRaf)
-    alpha = 1
-    clearTimeout(fadeTimer)
-    fadeTimer = window.setTimeout(fadeOut, FADE_DELAY)
+    show()
+    scheduleFade()
   }
   draw()
 }
@@ -127,6 +155,96 @@ function fadeOut() {
   }
   fadeRaf = requestAnimationFrame(step)
 }
+
+// ── Interactive: pointer handling (InteractiveScrollbar.kt's onPointerEvent) ──
+let grab = 0 // where along the thumb it was grabbed, px from its start
+let pressAt = 0 // a track press: where, to start dragging only once the thumb is under it
+let dragging = false
+
+function axisPos(axis: 'v' | 'h', e: PointerEvent) {
+  const track = (axis === 'v' ? vTrack : hTrack).value!
+  const r = track.getBoundingClientRect()
+  const p = axis === 'v' ? e.clientY - r.top : e.clientX - r.left
+  return axis === 'h' && rtl ? r.width - p : p
+}
+function metrics(axis: 'v' | 'h') {
+  const el = rootEl.value!
+  return axis === 'v'
+    ? { t: thumb(el.clientHeight, el.scrollHeight, el.scrollTop), max: el.scrollHeight - el.clientHeight }
+    : { t: thumb(el.clientWidth, el.scrollWidth, Math.abs(el.scrollLeft)), max: el.scrollWidth - el.clientWidth }
+}
+function scrollToFraction(axis: 'v' | 'h', f: number) {
+  const el = rootEl.value!
+  const { max } = metrics(axis)
+  if (axis === 'v') el.scrollTop = f * max
+  else el.scrollLeft = (rtl ? -1 : 1) * f * max
+}
+function inThumb(axis: 'v' | 'h', pos: number) {
+  const { t } = metrics(axis)
+  return !!t && pos >= t.offset && pos <= t.offset + t.length
+}
+
+function onTrackDown(axis: 'v' | 'h', e: PointerEvent) {
+  if (!interactive.value || e.button !== 0) return
+  // Touch can't wake a faded-out scrollbar (no hover first)
+  if (alpha === 0 && !hovered.value) return
+  e.preventDefault()
+  e.stopPropagation()
+  ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+  show()
+  pressed.value = axis
+  dragging = false
+  const pos = axisPos(axis, e)
+  const { t } = metrics(axis)
+  if (!t) return
+  if (inThumb(axis, pos)) {
+    grab = Math.min(Math.max(pos - t.offset, 0), t.length)
+    dragging = true
+  } else {
+    // Jump so the thumb centers on the press
+    pressAt = pos
+    const span = t.track - t.length
+    const start = Math.min(Math.max(pos - t.length / 2, 0), span)
+    scrollToFraction(axis, span > 0 ? start / span : 0)
+  }
+  draw()
+}
+function onTrackMove(axis: 'v' | 'h', e: PointerEvent) {
+  if (pressed.value !== axis) {
+    if (e.pointerType === 'mouse' && interactive.value) thumbHover.value = inThumb(axis, axisPos(axis, e)) ? axis : null
+    return
+  }
+  const { t } = metrics(axis)
+  if (!t) return
+  if (!dragging) {
+    // A track press drags only once the jump put the thumb under the press point
+    if (!inThumb(axis, pressAt)) return
+    grab = Math.min(Math.max(pressAt - t.offset, 0), t.length)
+    dragging = true
+  }
+  const span = t.track - t.length
+  const start = Math.min(Math.max(axisPos(axis, e) - grab, 0), span)
+  scrollToFraction(axis, span > 0 ? start / span : 0)
+}
+function onTrackUp() {
+  pressed.value = null
+  dragging = false
+  scheduleFade()
+}
+function onTrackEnter(axis: 'v' | 'h') {
+  if (!interactive.value) return
+  hovered.value = axis
+  show()
+  draw()
+}
+function onTrackLeave() {
+  hovered.value = null
+  thumbHover.value = null
+  scheduleFade()
+}
+// InteractiveScrollbarDefaults: Outline at 70% idle, 80% hovered, 95% pressed or dragged
+const thumbOpacity = (axis: 'v' | 'h') =>
+  pressed.value === axis ? 95 : thumbHover.value === axis ? 80 : 70
 
 let resizeObserver: ResizeObserver | undefined
 onMounted(() => {
@@ -153,16 +271,34 @@ watch(() => [props.scrollbar, props.scrollbarFade, props.direction], () => {
     <slot />
     <span
       v-if="showV"
-      ref="vThumb"
+      ref="vTrack"
       aria-hidden="true"
-      class="m3-scrollable-thumb m3-scrollable-thumb-v"
-    />
+      class="m3-scrollable-track"
+      :class="interactive && 'm3-scrollable-track-interactive'"
+      @pointerdown="onTrackDown('v', $event)"
+      @pointermove="onTrackMove('v', $event)"
+      @pointerup="onTrackUp"
+      @pointercancel="onTrackUp"
+      @pointerenter="onTrackEnter('v')"
+      @pointerleave="onTrackLeave"
+    >
+      <span ref="vThumb" class="m3-scrollable-thumb" :style="interactive ? { '--m3-thumb-alpha': `${thumbOpacity('v')}%` } : undefined" />
+    </span>
     <span
       v-if="showH"
-      ref="hThumb"
+      ref="hTrack"
       aria-hidden="true"
-      class="m3-scrollable-thumb m3-scrollable-thumb-h"
-    />
+      class="m3-scrollable-track"
+      :class="interactive && 'm3-scrollable-track-interactive'"
+      @pointerdown="onTrackDown('h', $event)"
+      @pointermove="onTrackMove('h', $event)"
+      @pointerup="onTrackUp"
+      @pointercancel="onTrackUp"
+      @pointerenter="onTrackEnter('h')"
+      @pointerleave="onTrackLeave"
+    >
+      <span ref="hThumb" class="m3-scrollable-thumb" :style="interactive ? { '--m3-thumb-alpha': `${thumbOpacity('h')}%` } : undefined" />
+    </span>
   </div>
 </template>
 
@@ -173,22 +309,27 @@ watch(() => [props.scrollbar, props.scrollbarFade, props.direction], () => {
 .m3-scrollable-hidden::-webkit-scrollbar {
   display: none;
 }
+.m3-scrollable-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+.m3-scrollable-track-interactive {
+  pointer-events: auto;
+  touch-action: none;
+}
 .m3-scrollable-thumb {
   position: absolute;
   top: 0;
-  border-radius: 9999px;
-  /* NonInteractiveScrollbarDefaults.thumbColor: Outline at 70% */
-  background: color-mix(in srgb, var(--color-outline) 70%, transparent);
-  pointer-events: none;
-  opacity: 0;
-}
-/* Thickness 4dp; the vertical one sits at the end edge, the horizontal one at the bottom */
-.m3-scrollable-thumb-v {
-  inset-inline-end: 0;
-  width: 4px;
-}
-.m3-scrollable-thumb-h {
   left: 0;
-  height: 4px;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  /* Outline at 70% (NonInteractiveScrollbarDefaults; the interactive one goes 80% hovered, 95% pressed) */
+  background: color-mix(in srgb, var(--color-outline) var(--m3-thumb-alpha, 70%), transparent);
+  transition: background-color 150ms linear;
 }
 </style>

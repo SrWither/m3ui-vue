@@ -21,13 +21,16 @@ const props = withDefaults(defineProps<{
   label?: string
   /** Text for each item (also what screen readers announce). Defaults to the index with at least 2 digits. */
   format?: (index: number) => string
-  /** Height in px; three items fit in the default 200 (ScrollFieldDefaults.ScrollFieldHeight) */
+  /** Height in px. The default 120 (ScrollFieldDefaults.ScrollFieldHeight) shows the selected item with its neighbors cut off; taller shows more */
   height?: number
+  /** Distance between the centers of adjacent items in px. The default 52 (ScrollFieldDefaults.ItemHeight) leaves a 16px gap between them; 200 / 3 gives the pre-1.10 spacing */
+  itemHeight?: number
   /** Disables the field */
   disabled?: boolean
 }>(), {
   format: (index: number) => String(index).padStart(2, '0'),
-  height: 200,
+  height: 120,
+  itemHeight: 52,
   disabled: false,
 })
 
@@ -35,8 +38,8 @@ const emit = defineEmits<{ 'update:modelValue': [number] }>()
 const slots = defineSlots<{ item?: (props: { index: number; selected: boolean }) => unknown }>()
 const custom = computed(() => !!slots.item)
 
-// Pager pages are a fixed ScrollFieldHeight / 3, whatever the field's own height
-const ITEM = 200 / 3
+// Pager pages are a fixed itemHeight (PageSize.Fixed), whatever the field's own height
+const item = () => props.itemHeight
 // PagerDefaults: the snap after a fling is spring(StiffnessMediumLow); animateScrollToPage uses spring()
 const SNAP = { stiffness: 400, dampingRatio: 1 }
 const SCROLL_TO = { stiffness: 1500, dampingRatio: 1 }
@@ -53,7 +56,7 @@ let vel = 0
 let target: number | null = null
 let spec = SNAP
 const selectedPage = ref(Math.round(pos))
-const range = computed(() => Math.ceil(props.height / 2 / ITEM) + 1)
+const range = computed(() => Math.ceil(props.height / 2 / item()) + 1)
 const pages = shallowRef<number[]>([])
 
 function updatePages() {
@@ -73,9 +76,9 @@ function setItemEl(page: number, el: unknown) {
 }
 
 function write() {
-  const center = props.height / 2 - ITEM / 2
+  const center = props.height / 2 - item() / 2
   for (const [page, el] of itemEls) {
-    el.style.transform = `translateY(${center + (page - pos) * ITEM}px)`
+    el.style.transform = `translateY(${center + (page - pos) * item()}px)`
     if (custom.value) continue
     const f = emphasis.get(page)?.f ?? (page === selectedPage.value ? 1 : 0)
     const text = el.firstElementChild as HTMLElement | null
@@ -181,7 +184,7 @@ watch(() => props.modelValue, (v) => {
 })
 
 watch(pages, () => nextTick(write))
-watch(() => [props.height, props.disabled], () => { updatePages(); nextTick(write) })
+watch(() => [props.height, props.itemHeight, props.disabled], () => { updatePages(); nextTick(write) })
 
 // ── Pointer ─────────────────────────────────────────────────────────────────────────────────────
 const rootEl = ref<HTMLElement>()
@@ -206,7 +209,7 @@ function onPointerDown(e: PointerEvent) {
 function onPointerMove(e: PointerEvent) {
   if (!dragging) return
   if (Math.abs(e.clientY - startY) > 4) moved = true
-  pos = startPos - (e.clientY - startY) / ITEM
+  pos = startPos - (e.clientY - startY) / item()
   samples.push({ t: e.timeStamp, y: e.clientY })
   samples = samples.filter((s) => e.timeStamp - s.t < 100)
 }
@@ -217,7 +220,7 @@ function onPointerUp(e: PointerEvent) {
   if (!moved) {
     // A click scrolls the clicked item to the center
     const rect = rootEl.value!.getBoundingClientRect()
-    animateTo(Math.round(pos + (e.clientY - rect.top - props.height / 2) / ITEM))
+    animateTo(Math.round(pos + (e.clientY - rect.top - props.height / 2) / item()))
     return
   }
   // VelocityTracker: the last 100ms of movement, none if the pointer had stopped for 40ms before release
@@ -226,7 +229,7 @@ function onPointerUp(e: PointerEvent) {
   const lastSample = recent[recent.length - 1]
   const dt = first && lastSample && e.timeStamp - lastSample.t <= 40 ? (lastSample.t - first.t) / 1000 : 0
   const vy = dt > 0 ? (lastSample!.y - first!.y) / dt : 0
-  vel = -vy / ITEM
+  vel = -vy / item()
   // PagerSnapDistance.atMost(1): a fling moves on to the next item in its direction, no further
   let page: number
   if (Math.abs(vy) > FLING_VELOCITY) page = vy < 0 ? Math.floor(pos) + 1 : Math.ceil(pos) - 1
@@ -301,7 +304,7 @@ const sizer = computed(() => {
       :ref="(el) => setItemEl(page, el)"
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center"
-      :style="{ height: `${ITEM}px` }"
+      :style="{ height: `${item()}px` }"
     >
       <slot v-if="custom" name="item" :index="mod(page)" :selected="page === selectedPage" />
       <span v-else class="font-sans tabular-nums">{{ count > 0 ? format(mod(page)) : '' }}</span>

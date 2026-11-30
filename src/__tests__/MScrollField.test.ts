@@ -12,6 +12,22 @@ afterEach(() => {
 const wait = (ms = 600) => new Promise((r) => setTimeout(r, ms))
 
 describe('MScrollField', () => {
+  it('lays items 52px apart in a 120px field (ScrollFieldDefaults since Oct 2026), itemHeight overrides it', async () => {
+    wrapper = mount(MScrollField, { props: { modelValue: 5, count: 10 }, attachTo: document.body })
+    await wait(50)
+    const field = wrapper.find('[role="slider"]').element as HTMLElement
+    expect(field.style.height).toBe('120px')
+    const ys = () => Array.from(field.querySelectorAll<HTMLElement>('[style*="translateY"]'))
+      .map((el) => parseFloat(el.style.transform.slice(11))).sort((a, b) => a - b)
+    // The selected item's slot is centered: 60 − 26 = 34
+    expect(ys()).toContain(34)
+    expect(ys()).toContain(86)
+    await wrapper.setProps({ itemHeight: 60 })
+    await wait(50)
+    expect(ys()).toContain(30)
+    expect(ys()).toContain(90)
+  })
+
   it('formats with two digits and moves with the arrow keys, wrapping around', async () => {
     wrapper = mount(MScrollField, {
       props: { modelValue: 0, count: 60, label: 'Minute', 'onUpdate:modelValue': (v: number) => wrapper!.setProps({ modelValue: v }) },
