@@ -142,3 +142,42 @@ describe('hydrating MContainerTransform', () => {
     expect(document.body.querySelector('[role=dialog]')?.textContent).toBe('Detail')
   })
 })
+
+describe('hydrating a right-to-left page', () => {
+  const sections = [{ title: 'Mail', items: [{ value: 'inbox', label: 'Inbox', icon: 'inbox' }] }]
+
+  /** Server HTML of an inline drawer, then hydrated on a page with dir="rtl" */
+  async function hydrateDrawer(dir?: 'ltr' | 'rtl') {
+    // The "server": no dir on the page to read; while it renders, only createM3UI({ dir }) says which way it reads
+    vi.resetModules()
+    const server = {
+      createM3UI: (await import('../plugin')).createM3UI,
+      MNavigationDrawer: (await import('../components/MNavigationDrawer.vue')).default,
+    }
+    const props = { modelValue: true, modal: false, sections }
+    const html = await renderToString(createSSRApp({ render: () => h(server.MNavigationDrawer, props) }).use(server.createM3UI({ dir, isHydrating: () => true })))
+
+    vi.resetModules()
+    document.documentElement.setAttribute('dir', 'rtl')
+    const { createM3UI } = await import('../plugin')
+    const MNavigationDrawer = (await import('../components/MNavigationDrawer.vue')).default
+    const container = document.createElement('div')
+    container.innerHTML = html
+    document.body.appendChild(container)
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    let hydrating = true
+    createSSRApp({ render: () => h(MNavigationDrawer, props) }).use(createM3UI({ dir, isHydrating: () => hydrating })).mount(container)
+    hydrating = false
+    await nextTick()
+    document.documentElement.removeAttribute('dir')
+    return warn.mock.calls.map((c) => String(c[0])).filter((m) => m.includes('Hydration'))
+  }
+
+  it('with createM3UI({ dir }), the server puts the drawer on the page\'s side, so hydration matches', async () => {
+    expect(await hydrateDrawer('rtl')).toEqual([])
+  })
+
+  it('without it, the server renders left to right and hydration mismatches (what dir fixes)', async () => {
+    expect((await hydrateDrawer()).length).toBeGreaterThan(0)
+  })
+})

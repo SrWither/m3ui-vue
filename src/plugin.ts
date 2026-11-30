@@ -18,6 +18,7 @@ import { vClickOutside } from './directives/vClickOutside'
 import { vSkeleton } from './directives/vSkeleton'
 import { vSparkle } from './directives/vSparkle'
 import { M3_HYDRATING_KEY } from './composables/_hydration'
+import { M3_DIR_KEY } from './composables/_rtl'
 import { M3_INITIAL_STATE_KEY, enableCookies, readCookie, trackViewport, writeCookie, type M3InitialState, type ResolvedInitialState } from './composables/_ssrState'
 import { THEME_KEY, setStoragePrefix, storageKey } from './composables/_storageKeys'
 import type { Theme } from './composables/useTheme'
@@ -95,6 +96,14 @@ export interface M3UIOptions {
    * that window size instead of compact.
    */
   initialState?: M3InitialState
+  /**
+   * Server-side rendering of a right-to-left app: the page's reading direction (the `dir` its `<html>` gets). The
+   * server has no page to read it from, so without it what's placed by the direction at render time (which edge
+   * `MNavigationDrawer` sits on) renders left to right there and jumps once hydrated. Not needed in an app rendered
+   * only in the browser, where the components read `dir` from the page; a `dir` set on an inner element is still
+   * followed by layout either way.
+   */
+  dir?: 'ltr' | 'rtl'
 }
 
 function readStored(key: string): string | null {
@@ -138,6 +147,7 @@ export function createM3UI(options: M3UIOptions = {}) {
       // First: the stored choices below (and those the modules read when they loaded) are this app's own
       if (typeof window !== 'undefined') setStoragePrefix(options.storagePrefix ?? '')
       if (options.isHydrating) app.provide(M3_HYDRATING_KEY, options.isHydrating)
+      if (options.dir) app.provide(M3_DIR_KEY, options.dir)
       if (options.initialState) app.provide(M3_INITIAL_STATE_KEY, resolveInitialState(options))
       if (options.cookies && typeof window !== 'undefined') enableCookies()
       for (const custom of options.customPalettes ?? []) {

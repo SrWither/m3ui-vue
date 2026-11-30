@@ -1,4 +1,8 @@
-import { getCurrentInstance, onBeforeUnmount, readonly, ref, type Ref } from 'vue'
+import { getCurrentInstance, hasInjectionContext, inject, onBeforeUnmount, readonly, ref, type InjectionKey, type Ref } from 'vue'
+import { ssrValue } from './_ssrState'
+
+// Internal: `createM3UI({ dir })`, the page's direction as a server renders it
+export const M3_DIR_KEY: InjectionKey<'ltr' | 'rtl'> = Symbol('m3-dir')
 /**
  * Right-to-left helpers (internal). Layout mirrors through CSS logical properties (`ms-*`, `start-*`,
  * `text-start`…); what CSS can't mirror on its own (pointer math, `translateX`, directional icons) asks
@@ -19,7 +23,7 @@ export const MIRRORED_ICONS: ReadonlySet<string> = new Set([
   'format_indent_increase', 'format_indent_decrease', 'format_list_bulleted', 'format_list_numbered',
   'toc', 'notes', 'short_text', 'wrap_text', 'list', 'segment',
   'login', 'logout', 'exit_to_app', 'input', 'output', 'label', 'label_important',
-  'call_made', 'call_received', 'call_missed_outgoing', 'start',
+  'call_made', 'call_received', 'call_missed_outgoing', 'start', 'help', 'help_outline',
 ])
 
 /** Whether `el` (or the document, without one) lays out right to left */
@@ -39,10 +43,14 @@ let users = 0
 /**
  * Whether the page reads right to left, kept up to date when the `dir` attribute of `<html>` or `<body>`
  * changes. For things decided at render time (which edge a drawer sits on); pointer math should ask
- * `isRtl(el)` at the event instead, which also sees a `dir` set on a closer ancestor.
+ * `isRtl(el)` at the event instead, which also sees a `dir` set on a closer ancestor. Server-rendered apps pass
+ * `createM3UI({ dir })`, which the server renders and hydration starts from.
  */
 export function useDocumentRtl(): Readonly<Ref<boolean>> {
-  if (typeof window === 'undefined') return readonly(docRtl)
+  // With `createM3UI({ dir })`: what the server renders, and the client's first frame while hydrating
+  const dir = hasInjectionContext() ? inject(M3_DIR_KEY, undefined) : undefined
+  const initial = dir === undefined ? undefined : dir === 'rtl'
+  if (typeof window === 'undefined') return ssrValue(docRtl, initial)
   const update = () => { docRtl.value = isRtl(document.body ?? document.documentElement) }
   if (users++ === 0) {
     update()
@@ -55,7 +63,7 @@ export function useDocumentRtl(): Readonly<Ref<boolean>> {
       if (--users === 0) { observer?.disconnect(); observer = null }
     })
   }
-  return readonly(docRtl)
+  return ssrValue(readonly(docRtl) as Ref<boolean>, initial)
 }
 
 /**

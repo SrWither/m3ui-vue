@@ -118,6 +118,12 @@ describe('SSR', () => {
     await expect(render(lib.MButton, {}, options)).resolves.toContain('button')
   })
 
+  it('places a drawer by createM3UI({ dir }): the server has no page to read the direction from', async () => {
+    const props = { modelValue: true, modal: false, sections: [{ items: [{ value: 'a', label: 'A', icon: 'home' }] }] }
+    expect(await render(lib.MNavigationDrawer, props, {})).toContain('border-r ')
+    expect(await render(lib.MNavigationDrawer, props, { dir: 'rtl' })).toContain('border-l ')
+  })
+
   it('applies the app locale', async () => {
     expect(await render(lib.MPagination, { modelValue: 1, total: 50 }, { locale: lib.defaultLocale })).toBeTruthy()
   })
