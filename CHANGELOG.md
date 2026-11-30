@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.10.1] - 2026-11-30
+
+### Fixed
+- `MScaffold` measured the bottom bar only if it was there when it mounted: one added later (a navigation bar shown only on phones, after the app started wide) left the FAB over it
+
 ## [1.10.0] - 2026-11-30
 
 ### Added
