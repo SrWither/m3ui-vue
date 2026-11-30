@@ -8,6 +8,7 @@
  * @slot default Main content area (raw, no wrapper)
  * @slot actions Bottom action buttons (flex row, right-aligned)
  */
+import { vRipple } from '../directives/vRipple'
 import { computed } from 'vue'
 
 const props = withDefaults(
@@ -103,14 +104,14 @@ const clickableClasses: Record<string, string> = {
   outlined: 'hover:shadow-elevation-1 active:shadow-none focus-visible:outline-none focus-visible:border-on-surface',
 }
 
-// State layer (8% hover / 12% active), same before:-pseudo pattern as MButton/MFab.
+// State layer (StateLayerTokens: 8% hover, 10% focus and press), same before:-pseudo pattern as MButton/MFab.
 // Needed because the card has a real background to preserve underneath — unlike
 // MListItem, a plain hover:bg-on-surface/8 here would replace the card's own tone.
 const stateLayerClasses =
   'relative ' +
   "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
   'before:bg-on-surface before:opacity-0 before:transition-opacity before:duration-150 ' +
-  'hover:before:opacity-[0.08] active:before:opacity-[0.12]'
+  'hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1]'
 
 const isInteractive = computed(() => props.clickable && !props.disabled)
 
@@ -130,6 +131,7 @@ function onKeydown(event: KeyboardEvent) {
 
 <template>
   <div
+    v-ripple="isInteractive ? { disabled } : false"
     class="overflow-hidden rounded-md transition-shadow duration-150"
     :class="[
       containerClasses,

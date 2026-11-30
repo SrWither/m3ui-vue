@@ -161,14 +161,14 @@ function onClick() {
  * color outright, so hover/press need a separate semi-transparent layer painted on top,
  * tinted with the button's own content color (`before:bg-current`) — matches real M3's
  * per-variant Hovered/PressedColor tokens, which are all just the content color at a fixed
- * opacity (8%/12%), the same universal state-layer pattern across every variant.
+ * opacity (8% hover, 10% focus and press), the same universal state-layer pattern across every variant.
  */
 const base =
   'relative inline-flex shrink-0 items-center justify-center overflow-hidden transition-colors duration-150 cursor-pointer ' +
   'disabled:cursor-not-allowed disabled:text-on-surface/38 ' +
   "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
-  'enabled:hover:before:opacity-[0.08] enabled:active:before:opacity-[0.12]'
+  'enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]'
 
 // M3 disabled container opacity is 10% on-surface (DisabledContainerOpacity, Filled/Tonal
 // only — Outlined has no container). Outlined's border needs no separate disabled class:

@@ -102,7 +102,7 @@ const base =
   'disabled:cursor-not-allowed disabled:shadow-none disabled:text-on-surface/38 ' +
   "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
-  'enabled:hover:before:opacity-[0.08] enabled:active:before:opacity-[0.12]'
+  'enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]'
 
 // M3 disabled tokens: container at 10% on-surface opacity (DisabledContainerOpacity, same
 // across Filled/Tonal/Elevated), content/label always at 38% on-surface (handled in `base`

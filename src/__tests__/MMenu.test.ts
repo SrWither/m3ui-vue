@@ -192,11 +192,11 @@ describe('MMenu color', () => {
     document.body.innerHTML = ''
   })
 
-  async function openMenu(color?: 'standard' | 'vibrant') {
+  async function openMenu(color?: 'standard' | 'vibrant', variant?: 'standard' | 'expressive') {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(MMenu, { color }, {
+          h(MMenu, { color, variant }, {
             trigger: () => h('button', { class: 'trigger' }, 'open'),
             default: () => [
               h(MMenuItem, { icon: 'edit', class: 'plain' }, () => 'Edit'),
@@ -217,6 +217,13 @@ describe('MMenu color', () => {
     expect(document.querySelector('.bg-surface-container')).not.toBeNull()
     expect(document.querySelector('.bg-tertiary-container')).toBe(control('sel'))
     expect(control('plain').querySelector('.material-symbols-outlined, i, span')!.className).toContain('text-on-surface-variant')
+    w.unmount()
+  })
+
+  it('expressive standard: surface-container-low panel (StandardMenuTokens)', async () => {
+    const w = await openMenu('standard', 'expressive')
+    expect(document.querySelector('.bg-surface-container-low')).not.toBeNull()
+    expect(document.querySelector('.bg-surface-container')).toBeNull()
     w.unmount()
   })
 

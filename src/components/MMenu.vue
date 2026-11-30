@@ -327,7 +327,8 @@ function close() {
 provide('m-menu-close', close)
 provide('m-menu-color', computed(() => props.color))
 provide('m-menu-variant', computed(() => props.variant))
-const panelBg = computed(() => (props.color === 'vibrant' ? 'bg-tertiary-container' : 'bg-surface-container'))
+// MenuTokens (baseline) puts the panel on surface-container; the expressive StandardMenuTokens on surface-container-low
+const panelBg = computed(() => (props.color === 'vibrant' ? 'bg-tertiary-container' : props.variant === 'expressive' ? 'bg-surface-container-low' : 'bg-surface-container'))
 provide('m-menu-nav', { mode: props.submenuMode, push: pushNav })
 defineExpose({ close, open })
 

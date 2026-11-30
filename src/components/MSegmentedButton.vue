@@ -14,6 +14,7 @@ export interface SegmentedOption<V extends string | number = string | number> {
  * @event update:modelValue Emitted on selection change — powers v-model
  * @event blur Emitted when focus leaves the segments
  */
+import { vRipple } from '../directives/vRipple'
 import { ref } from 'vue'
 import MIcon from './MIcon.vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
@@ -111,8 +112,9 @@ function toggle(opt: SegmentedOption<V>, modelValue: M, multi: boolean) {
     <button
       v-for="(opt, i) in options"
       :key="opt.value"
+      v-ripple="{ disabled: opt.disabled }"
       type="button"
-      class="relative inline-flex grow items-center justify-center gap-2 text-label-large font-medium transition-[background-color,color] duration-150 outline-none before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity before:duration-150 enabled:hover:before:opacity-[0.08] enabled:active:before:opacity-[0.12]"
+      class="relative inline-flex grow items-center justify-center gap-2 text-label-large font-medium transition-[background-color,color] duration-150 outline-none before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity before:duration-150 enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]"
       :class="[
         density === 'compact' ? 'h-8 px-3' : density === 'comfortable' ? 'h-10 px-4' : 'h-10 px-6',
         i > 0 ? (opt.disabled ? 'border-s border-outline/12' : 'border-s border-outline') : '',

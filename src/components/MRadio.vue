@@ -5,7 +5,8 @@
  *
  * @event update:modelValue Emitted with `value` when the radio is selected.
  */
-import { computed, useId } from "vue";
+import { computed, ref, useId } from "vue";
+import { vRipple } from "../directives/vRipple";
 
 const props = withDefaults(
   defineProps<{
@@ -35,6 +36,9 @@ const checkedColor: Record<string, string> = {
   error: "text-error",
 };
 
+// The press ripple's layer: the 40dp circle around the control (Compose: an unbounded ripple, radius 20dp)
+const rippleEl = ref<HTMLElement | null>(null);
+
 // Just the fill color, reused for the hover/press state layer's tint below.
 const checkedBgColor: Record<string, string> = {
   primary: "bg-primary",
@@ -61,6 +65,7 @@ const iconColorClasses = computed(() => {
 
 <template>
   <label
+    v-ripple="{ disabled, layer: () => rippleEl, centered: true }"
     :for="id"
     class="group inline-flex items-center gap-3 select-none"
     :class="disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer'"
@@ -90,8 +95,15 @@ const iconColorClasses = computed(() => {
       />
       <span
         v-if="!disabled"
-        class="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.12] peer-focus-visible:opacity-[0.08]"
+        class="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.1] peer-focus-visible:opacity-[0.1]"
         :class="isChecked ? checkedBgColor[color] : 'bg-on-surface'"
+      />
+      <span
+        v-if="!disabled"
+        ref="rippleEl"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 rounded-full"
+        :class="isChecked ? checkedColor[color] : 'text-on-surface'"
       />
 
       <span class="relative flex h-5 w-5">

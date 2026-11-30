@@ -144,7 +144,7 @@ useSpring(
         role="radio"
         :aria-checked="(i === 1) === isPm"
         :disabled="disabled"
-        class="relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden text-title-medium transition-colors duration-150 disabled:cursor-default disabled:opacity-38 before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity before:content-[''] enabled:hover:before:opacity-[0.08] enabled:active:before:opacity-[0.12]"
+        class="relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden text-title-medium transition-colors duration-150 disabled:cursor-default disabled:opacity-38 before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity before:content-[''] enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]"
         :class="(i === 1) === isPm
           ? 'bg-primary-container font-bold text-on-primary-container'
           : 'bg-surface-container-lowest text-on-surface-variant'"

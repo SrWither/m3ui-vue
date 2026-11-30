@@ -13,6 +13,7 @@
  * @event update:trailingValue Fires when a trailing switch/checkbox is toggled (trailing='switch' | 'checkbox')
  * @event update:expanded Fires when an expandable item is toggled open/closed
  */
+import { vRipple } from '../directives/vRipple'
 import { computed, getCurrentInstance, h, inject, ref, useId, watch, type FunctionalComponent } from 'vue'
 import type { ComponentPublicInstance } from 'vue'
 import type { ComputedRef } from 'vue'
@@ -105,7 +106,19 @@ const list = inject<{
   dividers: ComputedRef<boolean | 'inset'>
   lines: ComputedRef<1 | 2 | 3 | undefined>
   select: (value: string | number) => void
+  multiSelect?: ComputedRef<boolean>
+  selecting?: ComputedRef<boolean>
+  isChecked?: (value: string | number) => boolean
+  toggle?: (value: string | number) => void
+  enterSelection?: (value: string | number) => void
+  register?: (el: Element, value: string | number) => void
+  unregister?: (el: Element) => void
 } | null>('m-list', null)
+
+// Multi-selection (MList multi-select): a checkable item, whether it's checked, whether the list is selecting
+const multi = computed(() => !!list?.multiSelect?.value && props.value != null && !props.href && !props.to && !props.expandable)
+const isChecked = computed(() => multi.value && !!list?.isChecked?.(props.value!))
+const selecting = computed(() => !!list?.selecting?.value)
 
 const resolvedLines = computed(() => {
   if (props.lines) return props.lines
@@ -116,18 +129,20 @@ const resolvedLines = computed(() => {
 })
 
 const isClickable = computed(() =>
-  props.clickable || props.href || props.to || hasClickListener() || list?.selectable.value || props.expandable,
+  props.clickable || props.href || props.to || hasClickListener() || list?.selectable.value || props.expandable || multi.value,
 )
 
 // What the row is for assistive technology and the keyboard. In a selectable list, an option of its listbox
 // (MList moves focus between them with the arrows); a link stays a link and a clickable row is a button, each
 // inside an <li> since a list can only hold list items; anything else is a plain list item.
-const isOption = computed(() => !!list?.selectable.value && props.value != null && !props.href && !props.to && !props.expandable)
+const isOption = computed(() => (!!list?.selectable.value || multi.value) && props.value != null && !props.href && !props.to && !props.expandable)
 const isLink = computed(() => !!(props.href || props.to))
 const isButton = computed(() => !isOption.value && !isLink.value && !props.expandable && (props.clickable || hasClickListener()))
 const wrapped = computed(() => isLink.value || isButton.value)
 const rowRole = computed(() => (isOption.value ? 'option' : isButton.value ? 'button' : isLink.value ? undefined : 'listitem'))
 const rowTabindex = computed(() => {
+  // A multi-select list is one Tab stop too: MList gives it to the first item, the arrows move it
+  if (isOption.value && multi.value) return -1
   if (isOption.value) return isActive.value && !props.disabled ? 0 : -1
   if (isButton.value) return props.disabled ? -1 : 0
   return undefined
@@ -136,11 +151,18 @@ function onRowKeyDown(e: KeyboardEvent) {
   if (!isOption.value && !isButton.value) return
   if ((e.key !== 'Enter' && e.key !== ' ') || e.target !== e.currentTarget) return
   e.preventDefault()
+  // Multi-select: Space checks (entering selection mode), Enter opens the item until the list is selecting
+  if (multi.value && !props.disabled && (e.key === ' ' || selecting.value)) {
+    if (selecting.value) list!.toggle!(props.value!)
+    else list!.enterSelection!(props.value!)
+    return
+  }
   handleClick(e as unknown as MouseEvent)
 }
 
 const isActive = computed(() => {
   if (props.active) return true
+  if (multi.value) return isChecked.value
   if (list?.selectable.value && props.value != null) return list.selected.value === props.value
   return false
 })
@@ -265,11 +287,11 @@ function onPointerLeave() { hovered.value = false; pressed.value = false }
 function onPointerDown(e: PointerEvent) { if (e.button === 0 && !onNestedControl(e)) pressed.value = true }
 function onPointerUp() { pressed.value = false }
 
-// The state layer (ListTokens: hover 8%, pressed 12% of the content color), drawn by JS so that pressing a nested
+// The state layer (StateLayerTokens: hover 8%, focus and pressed 10% of the content color), drawn by JS so that pressing a nested
 // control doesn't light up the row through CSS :active, which every ancestor of the pressed element matches
 const stateLayerOpacity = computed(() => {
   if (!isClickable.value || props.disabled) return 0
-  return pressed.value ? 0.12 : hovered.value ? 0.08 : 0
+  return pressed.value || focused.value ? 0.1 : hovered.value ? 0.08 : 0
 })
 const indentStyle = computed(() =>
   props.indent === undefined ? undefined : { paddingInlineStart: typeof props.indent === 'number' ? `${props.indent}px` : props.indent },
@@ -315,11 +337,24 @@ function handleClick(e: MouseEvent) {
     toggleExpand(e)
     return
   }
+  if (multi.value) {
+    // Selecting, a tap checks or unchecks; a tap on the leading avatar or icon starts selecting
+    if (selecting.value) { list!.toggle!(props.value!); return }
+    if ((e.target as Element | null)?.closest?.('[data-mli-leading]')) { list!.enterSelection!(props.value!); return }
+  }
   if (list?.selectable.value && props.value != null) {
     list.select(props.value)
   }
   emit('click', e)
 }
+
+// MList finds its items (for a long press dragged across them) through these
+watch([rootEl, () => props.value, multi], ([el, value, on], _, onCleanup) => {
+  if (!el || value == null || !on || !list?.register) return
+  const row = (el as HTMLElement)
+  list.register(row, value)
+  onCleanup(() => list.unregister?.(row))
+}, { immediate: true, flush: 'post' })
 
 function handleTrailingToggle() {
   emit('update:trailingValue', !props.trailingValue)
@@ -330,6 +365,7 @@ function handleTrailingToggle() {
   <li v-if="expandable" ref="rootEl" v-bind="$attrs" role="listitem">
     <div
       ref="shapeEl"
+      v-ripple="{ disabled }"
       role="button"
       :tabindex="disabled ? -1 : 0"
       :aria-expanded="isExpanded"
@@ -397,11 +433,13 @@ function handleTrailingToggle() {
   <RowWrapper v-else>
     <component
       :is="tag"
+      v-ripple="isClickable ? { disabled } : false"
       :class="containerClasses"
       ref="rootEl"
       v-bind="{ ...linkProps, ...$attrs }"
       :role="rowRole"
       :tabindex="rowTabindex"
+      :data-mli-value="multi ? '' : undefined"
       :aria-selected="isOption ? isActive : undefined"
       :aria-disabled="(isOption || isButton) && disabled ? 'true' : undefined"
       @click="handleClick"
@@ -429,8 +467,30 @@ function handleTrailingToggle() {
         :class="hasDivider === 'inset' ? 'start-16' : 'start-0'"
       />
 
-      <!-- Leading -->
-      <slot name="leading">
+      <!-- Leading. Checked in a multi-select list, an avatar/icon/image turns into a check (a tap on it starts selecting) -->
+      <span
+        v-if="multi && isChecked && resolvedLeading && resolvedLeading !== 'checkbox' && resolvedLeading !== 'radio' && !$slots.leading"
+        data-mli-leading
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary"
+      >
+        <MIcon name="check" :size="24" />
+      </span>
+      <span v-else-if="multi" data-mli-leading class="contents">
+        <slot name="leading" :checked="isChecked" :selecting="selecting">
+          <MIcon v-if="resolvedLeading === 'icon'" :name="icon!" :size="24" class="shrink-0" :class="activeIconClass" />
+          <div
+            v-else-if="resolvedLeading === 'icon-container'"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            :class="iconContainerClasses[iconContainerColor || 'primary']"
+          >
+            <MIcon :name="icon!" :size="24" />
+          </div>
+          <MAvatar v-else-if="resolvedLeading === 'avatar'" :name="avatarName!" :size="40" class="shrink-0" />
+          <img v-else-if="resolvedLeading === 'image'" :src="image" alt="" class="h-14 w-14 shrink-0 rounded-md object-cover">
+          <MCheckbox v-else-if="resolvedLeading === 'checkbox'" :model-value="isChecked" class="shrink-0" data-mli-part />
+        </slot>
+      </span>
+      <slot v-else name="leading" :checked="false" :selecting="false">
         <template v-if="resolvedLeading === 'icon'">
           <MIcon :name="icon!" :size="24" class="shrink-0" :class="activeIconClass" />
         </template>

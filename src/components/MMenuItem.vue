@@ -15,6 +15,7 @@
  *   with #children, since clicking those just opens/toggles the submenu instead.
  * @event update:checked Emitted on click when `checked` is set, with the new value — powers v-model:checked
  */
+import { vRipple } from '../directives/vRipple'
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch, type VNode } from 'vue'
 import { splitMenuGroups } from '../composables/_menuGroups'
 import MIcon from './MIcon.vue'
@@ -120,11 +121,12 @@ const menuClose = inject<(() => void) | null>('m-menu-close', null)
 // solid tertiary, and turns the leading icon tertiary while hovered or pressed
 const menuColor = inject<{ value: 'standard' | 'vibrant' } | null>('m-menu-color', null)
 const vibrant = computed(() => menuColor?.value === 'vibrant')
-const panelBg = computed(() => (vibrant.value ? 'bg-tertiary-container' : 'bg-surface-container'))
 // A flyout submenu takes the parent menu's variant: expressive gives it 16dp corners and splits it into groups
 // at each <MMenuDivider gap />, like the root panel
 const menuVariant = inject<{ value: 'standard' | 'expressive' } | null>('m-menu-variant', null)
 const expressive = computed(() => menuVariant?.value === 'expressive')
+// MenuTokens (baseline) puts the panel on surface-container; the expressive StandardMenuTokens on surface-container-low
+const panelBg = computed(() => (vibrant.value ? 'bg-tertiary-container' : expressive.value ? 'bg-surface-container-low' : 'bg-surface-container'))
 const subGroups = computed(() => (expressive.value ? splitMenuGroups((slots.children?.() ?? []) as VNode[]) : null))
 const subGrouped = computed(() => !!subGroups.value && subGroups.value.length > 1)
 const iconClass = computed(() => {
@@ -239,6 +241,7 @@ function onSubPointerLeave(e: PointerEvent) {
     <component
       :is="tag"
       ref="controlEl"
+      v-ripple="{ disabled }"
       :to="to || undefined"
       :type="to ? undefined : 'button'"
       :role="selectable ? (checkable ? 'menuitemcheckbox' : 'menuitemradio') : undefined"
@@ -250,14 +253,14 @@ function onSubPointerLeave(e: PointerEvent) {
           on
             ? (vibrant ? 'bg-tertiary text-on-tertiary' : 'bg-tertiary-container text-on-tertiary-container')
             : (vibrant ? 'text-on-tertiary-container' : 'text-on-surface'),
-          disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer hover:before:opacity-[0.08] active:before:opacity-[0.12]',
+          disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1]',
         ]
         : [
           'w-full px-4',
           disabled ? ['cursor-not-allowed opacity-[0.38]', vibrant ? 'text-on-tertiary-container' : 'text-on-surface'] : 'cursor-pointer',
-          !disabled && danger ? 'text-error hover:bg-error/8' : '',
+          !disabled && danger ? 'text-error hover:bg-error/8 focus-visible:bg-error/10 active:bg-error/10' : '',
           !disabled && !danger
-            ? (vibrant ? 'text-on-tertiary-container hover:bg-on-tertiary-container/8' : 'text-on-surface hover:bg-on-surface/8')
+            ? (vibrant ? 'text-on-tertiary-container hover:bg-on-tertiary-container/8 focus-visible:bg-on-tertiary-container/10 active:bg-on-tertiary-container/10' : 'text-on-surface hover:bg-on-surface/8 focus-visible:bg-on-surface/10 active:bg-on-surface/10')
             : '',
         ]"
       :disabled="disabled || undefined"

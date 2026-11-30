@@ -11,6 +11,7 @@
  * @event update:selected Filter and input chips: emitted on click with the new selected state — powers
  *   v-model:selected
  */
+import { vRipple } from '../directives/vRipple'
 import { computed, ref, useSlots } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
@@ -107,7 +108,7 @@ const toneClasses = computed(() => {
 // becomes a full pill once selected, it doesn't keep the same small corner radius.
 const shapeClass = computed(() => props.selected ? 'rounded-full' : 'rounded-md')
 
-// Hover/press state layer (8%/12%, ChipsTokens has no dedicated token but this matches the
+// Hover/focus/press state layer (8%/10%/10%, ChipsTokens has no dedicated token but this matches the
 // universal M3 state-layer convention used everywhere else in this library) via the same
 // `before:`-overlay technique as MButton/MCard/MIconButton — a plain `hover:bg-*` would just
 // replace a filled/selected chip's own background outright instead of overlaying on top of
@@ -185,7 +186,7 @@ function onTypedClick() {
 const interactiveClasses =
   "relative cursor-pointer before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
-  'hover:before:opacity-[0.08] active:before:opacity-[0.12] ' +
+  'hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1] ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary'
 </script>
 
@@ -199,9 +200,10 @@ const interactiveClasses =
     <!-- Typed chip: the container is a span so an input chip's remove button can sit beside (not inside) the
          main button; the main button's state layer (before:) covers the whole chip -->
     <button
+      v-ripple="{ disabled }"
       type="button"
       class="flex h-full items-center gap-2 outline-none before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity"
-      :class="[typedPadding, disabled ? 'cursor-not-allowed' : 'cursor-pointer hover:before:opacity-[0.08] active:before:opacity-[0.12]']"
+      :class="[typedPadding, disabled ? 'cursor-not-allowed' : 'cursor-pointer hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1]']"
       :disabled="disabled"
       :aria-pressed="selectable ? selected : undefined"
       @pointerdown="pressed = true"
@@ -237,6 +239,7 @@ const interactiveClasses =
   <component
     :is="clickable ? 'button' : 'span'"
     v-else
+    v-ripple="clickable ? { disabled } : false"
     :type="clickable ? 'button' : undefined"
     :disabled="clickable && disabled ? true : undefined"
     class="inline-flex h-8 items-center gap-1.5 overflow-hidden px-3 text-label-large transition-colors"
@@ -254,7 +257,7 @@ const interactiveClasses =
     <button
       v-if="removable"
       type="button"
-      class="-me-1 ms-0.5 inline-flex items-center justify-center rounded-full hover:bg-on-surface/12"
+      class="-me-1 ms-0.5 inline-flex items-center justify-center rounded-full hover:bg-on-surface/8 active:bg-on-surface/10"
       :aria-label="locale.remove"
       :disabled="disabled"
       @click.stop="emit('remove')"

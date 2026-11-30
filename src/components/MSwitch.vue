@@ -1,11 +1,14 @@
 <script setup lang="ts">
 /**
- * A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants.
+ * A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the
+ * thumb across: on release it settles to the side it's closer to (or the side it was flung toward).
  *
  * @event update:modelValue Emitted with the new on/off state.
  * @event blur Emitted when the switch loses focus
  */
 import { computed, ref } from 'vue'
+import { isRtl } from '../composables/_rtl'
+import { vRipple } from '../directives/vRipple'
 import MIcon from './MIcon.vue'
 import { useFieldValidation } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -47,6 +50,8 @@ const props = withDefaults(
 const emit = defineEmits<{ 'update:modelValue': [boolean]; blur: [FocusEvent] }>()
 
 const inputEl = ref<HTMLInputElement | null>(null)
+// The press ripple's layer: the 40dp circle that follows the thumb (Compose: an unbounded ripple, radius 20dp)
+const rippleEl = ref<HTMLElement | null>(null)
 
 const validation = useFieldValidation({
   value: () => props.modelValue,
@@ -122,8 +127,74 @@ function onPointerDown() {
   if (!isDisabled.value) isPressed.value = true
 }
 function onPointerEnd() {
+  if (dragOffset.value === null) isPressed.value = false
+}
+
+// Thumb drag (Switch.kt since Nov 2026: anchoredDraggable between the two ends, startDragImmediately = false,
+// reversed right to left, thumb at its 28dp pressed size while dragged). On release it settles by
+// AnchoredDraggableDefaults: flung faster than 125dp/s it goes that way, else to the closer end.
+const TRAVEL = 18
+const TOUCH_SLOP = 8
+const FLING_VELOCITY = 125
+const dragOffset = ref<number | null>(null)
+let drag: { id: number; x: number; from: number; dir: number; last: { t: number; x: number }[] } | null = null
+let swallowClick = false
+
+function onTrackPointerDown(e: PointerEvent) {
+  if (isDisabled.value || e.button !== 0) return
+  drag = { id: e.pointerId, x: e.clientX, from: props.modelValue ? TRAVEL : 0, dir: isRtl(e.currentTarget as Element) ? -1 : 1, last: [] }
+}
+function onTrackPointerMove(e: PointerEvent) {
+  if (!drag || e.pointerId !== drag.id) return
+  const dx = (e.clientX - drag.x) * drag.dir
+  const offset = Math.min(TRAVEL, Math.max(0, drag.from + dx))
+  // Velocity counts every move, the ones inside the slop too
+  drag.last.push({ t: e.timeStamp, x: offset })
+  if (drag.last.length > 6) drag.last.shift()
+  if (dragOffset.value === null) {
+    if (Math.abs(dx) < TOUCH_SLOP) return
+    ;(e.currentTarget as Element).setPointerCapture?.(e.pointerId)
+    isPressed.value = true
+  }
+  dragOffset.value = offset
+}
+function onTrackPointerUp(e: PointerEvent) {
+  if (!drag || e.pointerId !== drag.id) return
+  const offset = dragOffset.value
+  const samples = drag.last.filter((s) => e.timeStamp - s.t <= 100)
+  drag = null
+  if (offset === null) return // a plain click: the label toggles it
+  const first = samples[0]
+  const lastS = samples[samples.length - 1]
+  const velocity = first && lastS && lastS.t > first.t ? ((lastS.x - first.x) / (lastS.t - first.t)) * 1000 : 0
+  const next = velocity >= FLING_VELOCITY ? true : velocity <= -FLING_VELOCITY ? false : offset >= TRAVEL / 2
+  dragOffset.value = null
+  isPressed.value = false
+  // The click that follows this pointerup would toggle it again
+  swallowClick = true
+  setTimeout(() => { swallowClick = false }, 0)
+  if (next !== props.modelValue) emit('update:modelValue', next)
+}
+function onTrackPointerCancel() {
+  drag = null
+  dragOffset.value = null
   isPressed.value = false
 }
+function onClickCapture(e: MouseEvent) {
+  if (!swallowClick) return
+  swallowClick = false
+  e.preventDefault()
+  e.stopPropagation()
+}
+
+const thumbX = computed(() => dragOffset.value ?? (props.modelValue ? TRAVEL : 0))
+// While dragged the thumb follows the finger with no transition; let go, it eases from there
+const thumbTransition = (on: boolean) =>
+  dragOffset.value !== null
+    ? 'background-color 280ms ease'
+    : on
+      ? 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 280ms ease'
+      : 'transform 240ms cubic-bezier(0.2, 0, 0, 1), background-color 240ms ease'
 
 const thumbScale = computed(() => {
   if (isPressed.value) return 28 / 24
@@ -135,10 +206,8 @@ const thumbScale = computed(() => {
 // ON  → spring cubic-bezier: overshoots ~2px then settles → satisfying "click"
 // OFF → M3 standard decelerate: clean snap back, no undershoot
 const thumbStyle = computed(() => ({
-  transform: `translateY(-50%) translateX(calc(${props.modelValue ? 18 : 0}px * var(--m3-dir, 1))) scale(${thumbScale.value})`,
-  transition: props.modelValue
-    ? 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 280ms ease'
-    : 'transform 240ms cubic-bezier(0.2, 0, 0, 1),          background-color 240ms ease',
+  transform: `translateY(-50%) translateX(calc(${thumbX.value}px * var(--m3-dir, 1))) scale(${thumbScale.value})`,
+  transition: thumbTransition(props.modelValue),
 }))
 
 // StateLayerSize/StateLayerShape = 40dp circle, CornerFull — positioned to trail the
@@ -147,8 +216,8 @@ const thumbStyle = computed(() => ({
 // have a moving part). Base offset -4px accounts for the 40px circle being 8px taller/wider
 // than the 32px track and 24px thumb it's centered on.
 const stateLayerStyle = computed(() => ({
-  transform: `translateX(calc(${props.modelValue ? 18 : 0}px * var(--m3-dir, 1)))`,
-  transition: props.modelValue
+  transform: `translateX(calc(${thumbX.value}px * var(--m3-dir, 1)))`,
+  transition: dragOffset.value !== null ? 'none' : props.modelValue
     ? 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)'
     : 'transform 240ms cubic-bezier(0.2, 0, 0, 1)',
 }))
@@ -163,17 +232,23 @@ defineExpose({
 
 <template>
   <label
+    v-ripple="{ disabled: isDisabled, layer: () => rippleEl, centered: true }"
     class="group inline-flex gap-3 select-none"
     :class="[isDisabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer', errorMessage ? 'items-start' : 'items-center']"
     @pointerdown="onPointerDown"
     @pointerup="onPointerEnd"
     @pointerleave="onPointerEnd"
     @pointercancel="onPointerEnd"
+    @click.capture="onClickCapture"
   >
     <span class="relative -my-2 inline-flex h-12 shrink-0 items-center">
       <span
-        class="relative inline-flex h-8 w-[52px] items-center rounded-full border-2 transition-colors duration-200"
+        class="relative inline-flex h-8 w-[52px] touch-pan-y items-center rounded-full border-2 transition-colors duration-200"
         :class="modelValue ? trackClasses[color] : 'border-outline bg-surface-container-highest'"
+        @pointerdown="onTrackPointerDown"
+        @pointermove="onTrackPointerMove"
+        @pointerup="onTrackPointerUp"
+        @pointercancel="onTrackPointerCancel"
       >
         <input
           type="checkbox"
@@ -193,8 +268,16 @@ defineExpose({
         <!-- Hover/press/focus state layer + focus ring, both tracking the thumb's position (see stateLayerStyle doc above) -->
         <span
           v-if="!isDisabled"
-          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.12] peer-focus-visible:opacity-[0.08]"
+          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.1] peer-focus-visible:opacity-[0.1]"
           :class="modelValue ? stateLayerBg[color] : 'bg-on-surface-variant'"
+          :style="stateLayerStyle"
+        />
+        <span
+          v-if="!isDisabled"
+          ref="rippleEl"
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full"
+          :class="(modelValue ? stateLayerBg[color]! : 'bg-on-surface-variant').replace('bg-', 'text-')"
           :style="stateLayerStyle"
         />
         <span

@@ -104,6 +104,12 @@ export interface M3UIOptions {
    * followed by layout either way.
    */
   dir?: 'ltr' | 'rtl'
+  /**
+   * `false` turns off the press ripple everywhere (buttons, chips, cards, list and menu items, selection
+   * controls, `v-ripple`), leaving the state layer as the only press feedback. Same as `data-m3-ripple="off"`
+   * on `<html>`, which a server-rendered page can set itself.
+   */
+  ripple?: boolean
 }
 
 function readStored(key: string): string | null {
@@ -144,6 +150,7 @@ export function createM3UI(options: M3UIOptions = {}) {
       app.directive('click-outside', vClickOutside)
       app.directive('skeleton', vSkeleton)
       app.directive('sparkle', vSparkle)
+      if (options.ripple === false && typeof document !== 'undefined') document.documentElement.dataset.m3Ripple = 'off'
       // First: the stored choices below (and those the modules read when they loaded) are this app's own
       if (typeof window !== 'undefined') setStoragePrefix(options.storagePrefix ?? '')
       if (options.isHydrating) app.provide(M3_HYDRATING_KEY, options.isHydrating)

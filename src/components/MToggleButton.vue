@@ -52,7 +52,7 @@ const emit = defineEmits<{ 'update:checked': [boolean] }>()
 // symmetric in both directions.
 const sizeMap = {
   xs: { h: 'h-8', text: 'text-label-large', icon: 20, gap: 'gap-1', px: 'px-3', checkedRadius: 12, pressedRadius: 8, pillRadius: 16 },
-  sm: { h: 'h-10', text: 'text-label-large', icon: 20, gap: 'gap-2', px: 'px-4', checkedRadius: 12, pressedRadius: 6, pillRadius: 20 },
+  sm: { h: 'h-10', text: 'text-label-large', icon: 20, gap: 'gap-2', px: 'px-4', checkedRadius: 12, pressedRadius: 8, pillRadius: 20 },
   md: { h: 'h-14', text: 'text-title-medium', icon: 24, gap: 'gap-2', px: 'px-6', checkedRadius: 16, pressedRadius: 12, pillRadius: 28 },
   lg: { h: 'h-24', text: 'text-headline-small', icon: 32, gap: 'gap-3', px: 'px-12', checkedRadius: 28, pressedRadius: 16, pillRadius: 48 },
   xl: { h: 'h-[136px]', text: 'text-headline-large', icon: 40, gap: 'gap-4', px: 'px-16', checkedRadius: 28, pressedRadius: 16, pillRadius: 68 },
@@ -67,7 +67,7 @@ const base =
   'disabled:cursor-not-allowed disabled:shadow-none disabled:text-on-surface/38 ' +
   "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
-  'enabled:hover:before:opacity-[0.08] enabled:active:before:opacity-[0.12]'
+  'enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]'
 
 // FilledButtonTokens/TonalButtonTokens/ElevatedButtonTokens/OutlinedButtonTokens: unchecked
 // containers are neutral (SurfaceContainer / SecondaryContainer / SurfaceContainerLow /

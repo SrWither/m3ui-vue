@@ -43,7 +43,7 @@ describe('MListItem with a control inside', () => {
     down(text)
     await settle()
     expect(radius(row)).toBe('16px')
-    expect(layer(row)).toBe('0.12')
+    expect(layer(row)).toBe('0.1')
   })
 
   it('no CSS hover/active background on the row anymore (they match through nested controls)', () => {

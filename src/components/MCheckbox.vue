@@ -6,6 +6,7 @@
  * @event update:modelValue Emitted with the new checked state.
  * @event blur Emitted when the checkbox loses focus
  */
+import { vRipple } from '../directives/vRipple'
 import { ref } from "vue";
 import MIcon from "./MIcon.vue";
 import { useFieldValidation } from "../composables/_useFieldValidation";
@@ -46,6 +47,8 @@ const props = withDefaults(
 const emit = defineEmits<{ "update:modelValue": [boolean]; blur: [FocusEvent] }>();
 
 const inputEl = ref<HTMLInputElement | null>(null);
+// The press ripple's layer: the 40dp circle around the control (Compose: an unbounded ripple, radius 20dp)
+const rippleEl = ref<HTMLElement | null>(null)
 
 const validation = useFieldValidation({
   value: () => props.modelValue,
@@ -97,6 +100,7 @@ defineExpose({
 
 <template>
   <label
+    v-ripple="{ disabled: isDisabled, layer: () => rippleEl, centered: true }"
     class="group inline-flex gap-2 select-none"
     :class="[isDisabled ? 'cursor-not-allowed' : 'cursor-pointer', errorMessage ? 'items-start' : 'items-center']"
   >
@@ -135,7 +139,7 @@ defineExpose({
         @blur="validation.onBlur(); emit('blur', $event)"
       />
       <!--
-        Hover/press state layer (8%/12%), tinted with the checkbox's own indicator color
+        Hover/focus/press state layer (8%/10%/10%), tinted with the checkbox's own indicator color
         (primary/color prop when checked, on-surface when not) — same `before:`-overlay
         spirit as MButton/MCard/MIconButton, just a real sibling span here since the parent
         span is already used for centering/sizing. `group-*` (not a plain `hover:`) so
@@ -144,8 +148,15 @@ defineExpose({
       -->
       <span
         v-if="!isDisabled"
-        class="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] group-active:opacity-[0.12]"
+        class="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-[0.08] peer-focus-visible:opacity-[0.1] group-active:opacity-[0.1]"
         :class="hasError ? 'bg-error' : modelValue || indeterminate ? checkedBgClasses[color] : 'bg-on-surface'"
+      />
+      <span
+        v-if="!isDisabled"
+        ref="rippleEl"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 rounded-full"
+        :class="(hasError ? 'bg-error' : modelValue || indeterminate ? checkedBgClasses[color]! : 'bg-on-surface').replace('bg-', 'text-')"
       />
       <!-- Keyboard-focus ring (FocusIndicatorColor = secondary) -->
       <span
