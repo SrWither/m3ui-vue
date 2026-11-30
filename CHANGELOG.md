@@ -13,6 +13,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - Flyout submenus of an expressive `MMenu`/`MContextMenu` had the standard look (4dp corners, no groups); they now take the menu's 16dp corners and split into rounded groups at `<MMenuDivider gap />` like the menu itself
+- A tall `MMenu` opened below its trigger and scrolled whenever there was at least 200px below it, even with room for the whole menu above. It now goes below if it fits, else above if it fits, else to the roomier side (Compose's `DropdownMenuPositionProvider`), measuring the menu itself
 
 ## [1.9.0] - 2026-11-29
 
