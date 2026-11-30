@@ -59,6 +59,12 @@ const props = withDefaults(defineProps<{
    * still emits row-click)
    */
   selectable?: boolean
+  /**
+   * With selectable: `'always'` shows every row's checkbox; `'hover'` keeps them out of the way when selection
+   * is a secondary action (M3): a row's checkbox appears while the row is hovered or focused, and all of them
+   * once anything is selected. Without hover (touch screens) they always show.
+   */
+  checkboxes?: 'always' | 'hover'
   /** With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click */
   // Con `selectable`, que el click en cualquier parte de la fila la marque/desmarque (en vez de
   // emitir `rowClick`). Default false: sólo el checkbox selecciona y el click en la fila emite
@@ -121,6 +127,7 @@ const props = withDefaults(defineProps<{
   loading: false,
   rowKey: 'id',
   selectable: false,
+  checkboxes: 'always',
   selectOnRowClick: false,
   modelValue: () => [],
   perPage: 10,
@@ -267,6 +274,9 @@ const selected = computed({
 })
 function rowId(row: Record<string, any>) { return row[props.rowKey] }
 function isSelected(row: Record<string, any>) { return selected.value.some(r => rowId(r) === rowId(row)) }
+const revealOnHover = computed(() => props.selectable && props.checkboxes === 'hover' && selected.value.length === 0)
+// Hidden until the row (or the header row) is hovered or holds the focus; always there without hover
+const hiddenCheck = 'opacity-0 transition-opacity duration-150 group-hover/row:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100'
 function toggleRow(row: Record<string, any>) {
   if (isSelected(row)) selected.value = selected.value.filter(r => rowId(r) !== rowId(row))
   else selected.value = [...selected.value, row]
@@ -445,10 +455,10 @@ function colStyle(col: DataTableColumn) {
     <div class="overflow-x-auto" :style="{ minHeight }">
       <table class="w-full border-collapse">
         <thead :class="stickyHeader ? 'sticky top-0 z-1' : ''">
-          <tr class="bg-surface-container-high">
+          <tr class="group/row bg-surface-container-high">
             <th v-if="hasExpand()" class="w-10 px-2" :class="dense ? 'py-2' : 'py-3'" />
-            <th v-if="selectable" class="w-12 px-4" :class="dense ? 'py-2' : 'py-3'">
-              <MCheckbox :model-value="allOnPageSelected" :indeterminate="someOnPageSelected" @update:model-value="toggleAll" />
+            <th v-if="selectable" class="w-12 px-4" :class="[dense ? 'py-2' : 'py-3', revealOnHover && hiddenCheck]">
+              <MCheckbox class="flex!" :model-value="allOnPageSelected" :indeterminate="someOnPageSelected" @update:model-value="toggleAll" />
             </th>
             <th
               v-for="col in visibleColumns"
@@ -520,7 +530,7 @@ function colStyle(col: DataTableColumn) {
             <template v-for="row in visibleRows" :key="rowId(row)">
               <tr
                 :class="[
-                  'border-t border-outline-variant transition-colors duration-100',
+                  'group/row border-t border-outline-variant transition-colors duration-100',
                   'hover:bg-on-surface/4',
                   selectable && isSelected(row) ? 'bg-primary/6' : '',
                   striped ? 'even:bg-surface-container-lowest' : '',
@@ -538,8 +548,8 @@ function colStyle(col: DataTableColumn) {
                     @click="toggleExpand(row)"
                   />
                 </td>
-                <td v-if="selectable" :class="dense ? 'px-4 py-1' : 'px-4 py-3'" @click.stop>
-                  <MCheckbox :model-value="isSelected(row)" @update:model-value="toggleRow(row)" />
+                <td v-if="selectable" :class="[dense ? 'px-4 py-1' : 'px-4 py-3', revealOnHover && hiddenCheck]" @click.stop>
+                  <MCheckbox class="flex!" :model-value="isSelected(row)" @update:model-value="toggleRow(row)" />
                 </td>
                 <td
                   v-for="col in visibleColumns"

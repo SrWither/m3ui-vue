@@ -56,6 +56,12 @@ const props = withDefaults(
      * still emits row-click)
      */
     selectable?: boolean
+    /**
+     * With selectable: `'always'` shows every row's checkbox; `'hover'` keeps them out of the way when selection
+     * is a secondary action (M3): a row's checkbox appears while the row is hovered or focused, and all of them
+     * once anything is selected. Without hover (touch screens) they always show.
+     */
+    checkboxes?: 'always' | 'hover'
     /** With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click */
     // Con `selectable`, que el click en cualquier parte de la fila la marque/desmarque (en vez de
     // emitir `rowClick`). Default false: sólo el checkbox selecciona y el click en la fila emite
@@ -82,6 +88,7 @@ const props = withDefaults(
     loading: false,
     rowKey: 'id',
     selectable: false,
+    checkboxes: 'always',
     selectOnRowClick: false,
     modelValue: () => [],
     perPage: 10,
@@ -237,6 +244,10 @@ function toggleAll() {
   }
 }
 
+const revealOnHover = computed(() => props.selectable && props.checkboxes === 'hover' && selected.value.length === 0)
+// Hidden until the row (or the header row) is hovered or holds the focus; always there without hover
+const hiddenCheck = 'opacity-0 transition-opacity duration-150 group-hover/row:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100'
+
 // ── Helpers ────────────────────────────────────────────────────────────────
 const extraCols = computed(
   () => (props.selectable ? 1 : 0) + (useSlots()['row-actions'] ? 1 : 0),
@@ -306,9 +317,10 @@ const hasActions = computed(() => !!slots['row-actions'])
 
         <!-- Header -->
         <thead>
-          <tr class="bg-surface-container-high">
-            <th v-if="selectable" class="w-12 px-4 py-3">
+          <tr class="group/row bg-surface-container-high">
+            <th v-if="selectable" class="w-12 px-4 py-3" :class="revealOnHover && hiddenCheck">
               <MCheckbox
+                class="flex!"
                 :model-value="allOnPageSelected"
                 :indeterminate="someOnPageSelected"
                 @update:model-value="toggleAll"
@@ -399,15 +411,16 @@ const hasActions = computed(() => !!slots['row-actions'])
               v-for="row in visibleRows"
               :key="rowId(row)"
               :class="[
-                'border-t border-outline-variant transition-colors duration-100',
+                'group/row border-t border-outline-variant transition-colors duration-100',
                 'hover:bg-on-surface/4',
                 selectable && isSelected(row) ? 'bg-primary/6' : '',
                 selectable && selectOnRowClick ? 'cursor-pointer' : '',
               ]"
               @click="selectable && selectOnRowClick ? toggleRow(row) : emit('rowClick', row)"
             >
-              <td v-if="selectable" class="px-4 py-3" @click.stop>
+              <td v-if="selectable" class="px-4 py-3" :class="revealOnHover && hiddenCheck" @click.stop>
                 <MCheckbox
+                  class="flex!"
                   :model-value="isSelected(row)"
                   @update:model-value="toggleRow(row)"
                 />
