@@ -359,6 +359,8 @@ UI components come from @m3ui-vue/m3ui-vue; its API is in node_modules/@m3ui-vue
 | `usePageProgress()` | Shared state for `MPageProgress`'s `start()`/`set()`/`done()` — drive it by hand or let the component auto-wire vue-router |
 | `useSpring()` | Animate numbers on a real spring with M3's motion specs (`motionSprings`), like the components do |
 
+**Spacing tokens:** M3's 8dp spacing scale (`MeasurementTokens`, `space-0` to `space-900`, `space-100` = 8px) is part of Tailwind's spacing, so every spacing utility takes it: `p-space-200`, `gap-space-100`, `ms-space-300`; in your own CSS, `var(--spacing-space-200)`.
+
 **Motion tokens:** M3's easings are Tailwind `ease-*` utilities (`ease-emphasized`, `ease-emphasized-decelerate`…) and its durations CSS variables (`duration-(--duration-medium-2)`); in JS, `motionSprings` (Standard and Expressive), `motionEasings`, `motionDurations` and `cubicBezier()`.
 
 ## Color Palettes

@@ -91,6 +91,28 @@
   --radius-xl-increased: 32px;
   --radius-xxl: 48px;
 
+  /* Spacing (MeasurementTokens, md.sys.measurement.space*): M3's 8dp scale, space-100 = 8px. Tailwind
+     builds every spacing utility from these (p-space-200, gap-space-100, ms-space-300, w-space-600…), on top
+     of its own numeric scale, which stays as it is. */
+  --spacing-space-0: 0px;
+  --spacing-space-25: 2px;
+  --spacing-space-50: 4px;
+  --spacing-space-75: 6px;
+  --spacing-space-100: 8px;
+  --spacing-space-125: 10px;
+  --spacing-space-150: 12px;
+  --spacing-space-175: 14px;
+  --spacing-space-200: 16px;
+  --spacing-space-250: 20px;
+  --spacing-space-300: 24px;
+  --spacing-space-400: 32px;
+  --spacing-space-450: 36px;
+  --spacing-space-500: 40px;
+  --spacing-space-600: 48px;
+  --spacing-space-700: 56px;
+  --spacing-space-800: 64px;
+  --spacing-space-900: 72px;
+
   /* Motion (MotionTokens): easings as Tailwind ease-* utilities, durations as variables
      (duration-(--duration-medium-2), or var(--duration-medium-2) in your own CSS). The springs are in JS:
      motionSprings / useSpring. */
