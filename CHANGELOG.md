@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.10.0] - Unreleased
+## [1.10.0] - 2026-11-30
 
 ### Added
 - Spacing tokens: M3's spacing scale (`MeasurementTokens`, `space-0` to `space-900` on the 8dp scale, `space-100` = 8px) in `theme.css`, so every Tailwind spacing utility takes them: `p-space-200`, `gap-space-100`, `ms-space-300`, or `var(--spacing-space-200)` in your own CSS. Tailwind's numeric scale stays as it is
@@ -18,6 +18,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `MList`'s `multi-select` with `v-model:checked` and `v-model:selection-mode`: M3's selection mode. A long press on an item (or a tap on its leading avatar or icon) starts it, taps check and uncheck, a long press dragged across items checks the range; unchecking the last item or Escape leaves it. Checked items' avatars and icons turn into a check; `#leading` gets `{ checked, selecting }`
 - `v-ripple`'s `layer` and `centered` options; a press on a control inside the element (a button in a card) no longer ripples the element
 - `createM3UI({ ripple: false })` (or `data-m3-ripple="off"` on `<html>`) turns the press ripple off everywhere
+- `MScaffold`: M3's app frame (Compose's `Scaffold`): top app bar (it gets the content's scroll element for `scroll-behavior`), content scrolling between the bars, bottom bar, FAB (`fab-position` start/center/end/end-overlay) and a snackbar host. `showSnackbar(message, { actionLabel, withDismissAction, duration })` queues snackbars and resolves with `'action'` or `'dismissed'`; the FAB moves up out of a snackbar's way, as in Gmail
+- `MVirtualList`: an `MList` that only renders the rows on screen, with measured row heights, MList's selection and selection mode, `scrollToIndex()` and `end-reached` for loading more
+- `MCommentThread`: comments with nested replies along a thread line, a new-comment box, Reply, emoji reactions, Edit and Delete on your own comments, @mentions (`mention-sources`) and long reply chains collapsed behind "View N replies"
+- `MReactions`: emoji reaction chips with counts, filled while you reacted, plus quick reactions and the emoji picker; `v-model` counts for you
+- `MAvatarGroup`: overlapping avatars with presence dots and "+N", spreading out on hover
+- `useUndo()`: undo and redo with an "Undo" snackbar and Ctrl/Cmd+Z; `commit` makes an action final only once Undo isn't offered any more
+- Pane resizing in `MListDetail` and `MSupportingPane` (`resizable`, `anchors`, `resize-key`): a drag handle between the panes settles to the closest anchor or follows a fling (Compose's `PaneExpansionState`); tap, Enter or the arrow keys step through the anchors
+- A third pane in `MListDetail` and `MSupportingPane` (`#extra`, `v-model:show-extra`): beside the others from 1200px, in the list's or supporting pane's place at 840px, alone on phones
+- `MDataTable`'s and `MTable`'s `checkboxes="hover"`: row checkboxes show on hover or focus while nothing is selected (always on touch screens)
+- `MMenu`'s `maxHeight`, for custom content taller than Compose's 400dp
 
 ### Changed
 - **The expressive `MMenu`/`MContextMenu` panel (and its submenus) is on `surface-container-low`** (`StandardMenuTokens`); the standard variant stays on `surface-container`
@@ -31,6 +41,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Flyout submenus of an expressive `MMenu`/`MContextMenu` had the standard look (4dp corners, no groups); they now take the menu's 16dp corners and split into rounded groups at `<MMenuDivider gap />` like the menu itself
 - A tall `MMenu` opened below its trigger and scrolled whenever there was at least 200px below it, even with room for the whole menu above. It now goes below if it fits, else above if it fits, else to the roomier side (Compose's `DropdownMenuPositionProvider`), measuring the menu itself
 - A plain `MMenuItem` had no pressed or focused state layer, only the hover one
+- The selection checkboxes of `MDataTable` and `MTable` sat 4px above the middle of their rows
 
 ## [1.9.0] - 2026-11-29
 
