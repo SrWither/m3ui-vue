@@ -552,10 +552,10 @@
     "semantic_hash": "7947ec734f4c65bdf879d39c3f9bce26"
   },
   "src/__tests__/hydration.test.ts": {
-    "mtime": 1792623573.0915794,
-    "seen": 1793318638.6111681,
-    "ast_hash": "b0c62061a1da5509fb393f500c1be5b2",
-    "semantic_hash": "b0c62061a1da5509fb393f500c1be5b2"
+    "mtime": 1795998231.6878998,
+    "seen": 1795998418.600743,
+    "ast_hash": "b5f69783570707144919d45e5a67f4a9",
+    "semantic_hash": ""
   },
   "src/__tests__/iconButtonNames.test.ts": {
     "mtime": 1792543226.3061726,
@@ -612,9 +612,9 @@
     "semantic_hash": "b3a3d8308709e3e04e104cb5f8b42e68"
   },
   "src/__tests__/ssr.test.ts": {
-    "mtime": 1795848995.5708756,
-    "seen": 1795849062.278518,
-    "ast_hash": "658b880e82cef689060d15cd98829196",
+    "mtime": 1795998244.1159794,
+    "seen": 1795998418.600769,
+    "ast_hash": "52829eecd58bf3060eb1019386d65973",
     "semantic_hash": ""
   },
   "src/__tests__/ssrState.test.ts": {
@@ -2364,10 +2364,10 @@
     "semantic_hash": "3f79be0dafe160833c5684868c5c487a"
   },
   "src/plugin.ts": {
-    "mtime": 1792801353.6640644,
-    "seen": 1793318638.6113977,
-    "ast_hash": "1aa11c472fc26326f790a786fe4fda27",
-    "semantic_hash": "1aa11c472fc26326f790a786fe4fda27"
+    "mtime": 1795998237.9998634,
+    "seen": 1795998418.6014915,
+    "ast_hash": "9efab2cad0b2f07e5ccc2df8a06e2794",
+    "semantic_hash": ""
   },
   "src/qrcode.ts": {
     "mtime": 1789004674.1197405,
@@ -2412,9 +2412,9 @@
     "semantic_hash": "c11c1004e9d7542f8fbaa5f1f8d58de2"
   },
   "CHANGELOG.md": {
-    "mtime": 1795998081.2747962,
-    "seen": 1795998091.2031019,
-    "ast_hash": "5585bb8a8d451122e15061cbd15738d2",
+    "mtime": 1795998411.6501546,
+    "seen": 1795998418.601505,
+    "ast_hash": "1929e51a00999a7a23195bbe1a5d72ea",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -3588,9 +3588,9 @@
     "semantic_hash": ""
   },
   "src/composables/_rtl.ts": {
-    "mtime": 1795982808.6351702,
-    "seen": 1795982883.30002,
-    "ast_hash": "1e0e94a4b20465f55608b55f6f347204",
+    "mtime": 1795998237.9992838,
+    "seen": 1795998418.6013036,
+    "ast_hash": "9a243a05d6868377d2abb895b7ca41ce",
     "semantic_hash": ""
   },
   "src/locales/ar.ts": {
