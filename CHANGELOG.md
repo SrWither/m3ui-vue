@@ -11,9 +11,26 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Spacing tokens: M3's spacing scale (`MeasurementTokens`, `space-0` to `space-900` on the 8dp scale, `space-100` = 8px) in `theme.css`, so every Tailwind spacing utility takes them: `p-space-200`, `gap-space-100`, `ms-space-300`, or `var(--spacing-space-200)` in your own CSS. Tailwind's numeric scale stays as it is
 - `MMenu`'s and `MContextMenu`'s `color="vibrant"`, M3's tertiary-based menu colors (`VibrantMenuTokens`): tertiary-container panel, selected or checked items on solid tertiary, and the leading icon turning tertiary on hover. Works with both variants, grouped panels and submenus
 
+- `MSwitch`'s thumb can be dragged across (Compose's November `Switch`): on release it settles to the closer end, or the one it was flung toward; the click that follows a drag doesn't toggle it again
+- `MScrollable`'s `scrollbar="interactive"`: M3's 8dp interactive scrollbar (`InteractiveScrollbar`). Drag its thumb, or press the track to jump there and keep dragging; hovering it keeps it visible
+- The wavy `MProgressBar` goes from indeterminate to a value smoothly (Compose, November): the lines on the track run off it at up to 2.5x, then the bar grows into the value over 500ms. Its indeterminate look is now M3's (two wavy lines along the track) instead of a scrolling wave. The wavy `MCircleProgressBar` rotates forward into place while its arc eases into the value
+- `MScrollField`'s `itemHeight` prop
+- `MList`'s `multi-select` with `v-model:checked` and `v-model:selection-mode`: M3's selection mode. A long press on an item (or a tap on its leading avatar or icon) starts it, taps check and uncheck, a long press dragged across items checks the range; unchecking the last item or Escape leaves it. Checked items' avatars and icons turn into a check; `#leading` gets `{ checked, selecting }`
+- `v-ripple`'s `layer` and `centered` options; a press on a control inside the element (a button in a card) no longer ripples the element
+- `createM3UI({ ripple: false })` (or `data-m3-ripple="off"` on `<html>`) turns the press ripple off everywhere
+
+### Changed
+- **The expressive `MMenu`/`MContextMenu` panel (and its submenus) is on `surface-container-low`** (`StandardMenuTokens`); the standard variant stays on `surface-container`
+- **The type scale carries M3's letter spacing** (`TypeScaleTokens` 41.1.19): −0.25px for display large, 0.5px for body large and the medium/small labels, and so on; the regular styles had none. The emphasized styles now share the same spacing
+- **The pressed state layer is 10% (was 12%), and keyboard focus shows a 10% layer too** (`StateLayerTokens`), in `MButton`, `MIconButton`, `MFab`, `MCard`, `MChip`, `MCheckbox`, `MRadio`, `MSwitch`, `MToggleButton`, `MSegmentedButton`, `MMenuItem`, `MListItem` and `MTimeScroll`
+- **Chips, clickable cards, list and menu items, segmented buttons, checkboxes, radios and switches have the press ripple** the buttons already had (selection controls: a centered ripple in the 40dp circle, like Compose's unbounded one)
+- **`MScrollField`'s items are 52px apart and the field 120px tall by default** (`ScrollFieldDefaults` since October: a 16px gap between items); `item-height="66.67" :height="200"` gives the old spacing
+- **`MToggleButton`'s and `MButtonGroup`'s small buttons round to 8px while pressed** (was 6px; `ButtonSmallTokens.PressedContainerShape`)
+
 ### Fixed
 - Flyout submenus of an expressive `MMenu`/`MContextMenu` had the standard look (4dp corners, no groups); they now take the menu's 16dp corners and split into rounded groups at `<MMenuDivider gap />` like the menu itself
 - A tall `MMenu` opened below its trigger and scrolled whenever there was at least 200px below it, even with room for the whole menu above. It now goes below if it fits, else above if it fits, else to the roomier side (Compose's `DropdownMenuPositionProvider`), measuring the menu itself
+- A plain `MMenuItem` had no pressed or focused state layer, only the hover one
 
 ## [1.9.0] - 2026-11-29
 
