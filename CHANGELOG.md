@@ -5,13 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.9.0] - Unreleased
+## [1.9.0] - 2026-11-29
 
 ### Added
 - Right-to-left support: with `dir="rtl"` on the page (or any ancestor) the components mirror. Spacing, alignment, borders and corners follow the reading direction; directional icons are drawn mirrored; `MSlider` (fill, pointer and arrow keys), `MSwitch`, `MProgressBar`, `MTabs`' scrolling, `MNavigationDrawer`, `MSideSheet`, `MNavigationRail`'s `hideOnCollapse` slide, push menus and their swipe back, submenus, dropdowns of menus and pickers, `MTransition`'s shared axis, `MSplitter`, `MSimpleCarousel`, `MTransferList` and the arrow keys of the calendar, emoji and year grids and `MKanban` follow it. Code (`MCodeEditor`, `MTerminal`, `MDiffViewer`, the JSON viewer and editor) and `MPinInput`'s boxes stay left to right; maps, charts, timelines, canvases and media controls stay as they are
 - `arLocale` (Arabic) in `@m3ui-vue/m3ui-vue/locales`
 - `MIcon`'s `mirror` prop: by default only icons that point along the text (arrows, chevrons, send, undo…) mirror right to left
 - `start`/`end` values for `MNavigationDrawer`'s `side`, `MBadge`'s `position` (`top-end`, `bottom-start`…) and `MMenu`'s `align`: they swap sides right to left, while `left`/`right` stay physical
+- `createM3UI({ dir })` for server-rendered right-to-left apps: the server can't read the page's direction, so without it `MNavigationDrawer` rendered on the left there and jumped sides once hydrated (`@m3ui-vue/nuxt` passes it)
 - `theme.css` adds an `m3-rtl:` variant, which goes by the nearest `dir` (Tailwind's `rtl:` also matches inside a nested `dir="ltr"`), and a `--m3-dir` variable (1 or -1)
 
 ### Changed
