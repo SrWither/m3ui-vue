@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.10.2] - 2026-12-02
+
+### Fixed
+- Right to left, what mirrors by CSS (`MSlider`'s and `MProgressBar`'s tracks, `MIcon`'s mirrored icons, `MSnackbar`'s timer bar, `MTree`'s arrows, `MListDetail`'s and `MTransferList`'s motion, and the `m3-rtl:` variant) followed the page's `lang` instead of its `dir`: Tailwind's CSS compiler rewrites `:dir(rtl)` as a list of right-to-left languages, so a page with `dir="rtl"` and another `lang` wasn't mirrored, and the slider's thumb moved against the finger. `m3-rtl:` now follows the nearest `dir` attribute
+
 ## [1.10.1] - 2026-11-30
 
 ### Fixed
