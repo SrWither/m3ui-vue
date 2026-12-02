@@ -3,9 +3,12 @@
 
 /* Enable class-based dark mode for Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
-/* Right to left by the element's own directionality (the nearest dir attribute), unlike Tailwind's rtl:, which
-   also matches anything under a [dir=rtl] ancestor, even inside a nested dir="ltr" */
-@custom-variant m3-rtl (&:where(:dir(rtl)));
+/* Right to left by the nearest dir attribute, unlike Tailwind's rtl:, which also matches anything under a
+   [dir=rtl] ancestor, even inside a nested dir="ltr". Not :dir(rtl): Tailwind's lightningcss rewrites it for
+   older browsers into a list of :lang(ar), :lang(he)..., so a page with dir="rtl" but another lang wasn't
+   mirrored while the pointer math (isRtl) was. Attribute selectors survive; the one case they miss is
+   rtl inside ltr inside rtl, which reads as ltr. */
+@custom-variant m3-rtl (&:where([dir='rtl'], [dir='rtl'] *):not(:where([dir='rtl'] [dir='ltr'], [dir='rtl'] [dir='ltr'] *)));
 
 /* ---------------------------------------------------------------------- */
 /* Material 3 design tokens — light theme (baseline purple)               */

@@ -237,18 +237,12 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
 }
 .m3-tl-start-enter-from {
   opacity: 0;
-  transform: translateX(-16px);
+  transform: translateX(calc(-16px * var(--m3-dir, 1)));
 }
+/* Right to left the panes swap sides, so items arrive from the other way (--m3-dir is -1 there) */
 .m3-tl-end-enter-from {
   opacity: 0;
-  transform: translateX(16px);
-}
-/* Right to left the panes swap sides, so items arrive from the other way */
-.m3-tl-start-enter-from:dir(rtl) {
-  transform: translateX(16px);
-}
-.m3-tl-end-enter-from:dir(rtl) {
-  transform: translateX(-16px);
+  transform: translateX(calc(16px * var(--m3-dir, 1)));
 }
 .m3-tl-start-leave-to,
 .m3-tl-end-leave-to {

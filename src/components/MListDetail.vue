@@ -167,7 +167,7 @@ const detailHidden = computed(() => (!twoPane.value && (!props.showDetail || ext
     visibility 0s;
 }
 .m3-ld-list-hidden {
-  transform: translateX(-12%);
+  transform: translateX(calc(-12% * var(--m3-dir, 1)));
   opacity: 0;
   visibility: hidden;
   transition:
@@ -176,19 +176,13 @@ const detailHidden = computed(() => (!twoPane.value && (!props.showDetail || ext
     visibility 0s 0.4s;
 }
 .m3-ld-detail-hidden {
-  transform: translateX(100%);
+  transform: translateX(calc(100% * var(--m3-dir, 1)));
   opacity: 0;
   visibility: hidden;
   transition:
     transform 0.4s cubic-bezier(0.2, 0, 0, 1),
     opacity 0.2s linear 0.2s,
     visibility 0s 0.4s;
-}
-.m3-ld-list-hidden:dir(rtl) {
-  transform: translateX(12%);
-}
-.m3-ld-detail-hidden:dir(rtl) {
-  transform: translateX(-100%);
 }
 @media (prefers-reduced-motion: reduce) {
   .m3-ld-pane,

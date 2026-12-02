@@ -35,12 +35,45 @@ describe('right to left', () => {
 
   it('never scopes a style under :global([dir=rtl]) with more selector after it', () => {
     // Vue compiles `:global(x) .y` to a bare `x`: `:global([dir='rtl']) .item { transform }` moved the whole
-    // <html> of a right-to-left page. Use `.item:dir(rtl)` instead.
+    // <html> of a right-to-left page. Use `--m3-dir` or `[dir='rtl'] .item` instead.
     const dir = join(__dirname, '../components')
     const offenders = readdirSync(dir)
       .filter((f) => f.endsWith('.vue'))
       .filter((f) => /:global\([^)]*\)\s*[^\s{,]/.test(readFileSync(join(dir, f), 'utf8')))
     expect(offenders).toEqual([])
+  })
+
+  it('never styles by :dir(rtl), which Tailwind turns into :lang() checks', () => {
+    // lightningcss (Tailwind v4, the lib's build) lowers :dir(rtl) to :lang(ar), :lang(he)...: a page with
+    // dir="rtl" but another lang wasn't mirrored, and the slider's thumb ran against the finger
+    const sources = [join(__dirname, '../styles/theme.css')]
+    const dir = join(__dirname, '../components')
+    for (const f of readdirSync(dir)) if (f.endsWith('.vue')) sources.push(join(dir, f))
+    const offenders = sources.filter((f) => /:dir\(/.test(readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')))
+    expect(offenders).toEqual([])
+  })
+
+  it('matches m3-rtl: by the nearest dir attribute, whatever the lang', () => {
+    const css = readFileSync(join(__dirname, '../styles/theme.css'), 'utf8')
+    // happy-dom can't match complex selectors inside :where(), so test each list on its own:
+    // &:where(<rtl>):not(:where(<ltr inside rtl>))
+    const [, rtl, ltr] = css.match(/@custom-variant m3-rtl \(&:where\((.*?)\):not\(:where\((.*?)\)\)\);/)!
+    const any = (el: Element, list: string) => list.split(',').some((s) => el.matches(s.trim()))
+    document.documentElement.setAttribute('lang', 'en')
+    document.body.innerHTML = `
+      <div class="target" id="plain"></div>
+      <div dir="rtl"><div class="target" id="rtl"></div>
+        <div dir="ltr"><div class="target" id="nested-ltr"></div></div></div>
+      <div class="target" dir="rtl" id="self"></div>`
+    const matches = (id: string) => {
+      const el = document.getElementById(id)!
+      return any(el, rtl) && !any(el, ltr)
+    }
+    expect(matches('plain')).toBe(false)
+    expect(matches('rtl')).toBe(true)
+    expect(matches('self')).toBe(true)
+    expect(matches('nested-ltr')).toBe(false)
+    document.documentElement.removeAttribute('lang')
   })
 
   it('swaps the horizontal arrow keys only in RTL', () => {
