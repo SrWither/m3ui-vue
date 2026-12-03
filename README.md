@@ -477,7 +477,9 @@ That said, this is a personal project maintained in my spare time. I can't offer
 round-the-clock support or guarantee response times, and features are prioritized
 around what I need and what I have time for.
 
-**Contributions are very welcome:**
+## Contributing
+
+Contributions are very welcome:
 
 - **Found a bug?** [Open an issue](https://github.com/SrWither/m3ui-vue/issues) with steps
   to reproduce it (a minimal example helps a lot).
