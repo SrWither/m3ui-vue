@@ -350,7 +350,7 @@ The same API is online as [m3ui.dev/llms.txt](https://m3ui.dev/llms.txt) (an ind
 **MCP server (community):** [m3ui-mcp](https://github.com/smerechuk/m3ui-mcp), by
 [smerechuk](https://github.com/smerechuk), is a local, read-only MCP server that lets an agent search the API,
 tokens, icons and Material 3 guidelines, and check the templates it writes (unknown props, slots, events, wrong
-imports). Setup, pinned to the version we reviewed: [m3ui.dev/getting-started/ai](https://m3ui.dev/getting-started/ai).
+imports). Setup: [m3ui.dev/getting-started/ai](https://m3ui.dev/getting-started/ai).
 
 ## Composables
 
