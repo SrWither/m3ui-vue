@@ -344,6 +344,14 @@ build. Point your coding agent at it, e.g. in your project's `CLAUDE.md` or `AGE
 UI components come from @m3ui-vue/m3ui-vue; its API is in node_modules/@m3ui-vue/m3ui-vue/dist/API.md.
 ```
 
+The same API is online as [m3ui.dev/llms.txt](https://m3ui.dev/llms.txt) (an index) and
+[m3ui.dev/llms-full.txt](https://m3ui.dev/llms-full.txt) (everything in one file).
+
+**MCP server (community):** [m3ui-mcp](https://github.com/smerechuk/m3ui-mcp), by
+[smerechuk](https://github.com/smerechuk), is a local, read-only MCP server that lets an agent search the API,
+tokens, icons and Material 3 guidelines, and check the templates it writes (unknown props, slots, events, wrong
+imports). Setup, pinned to the version we reviewed: [m3ui.dev/getting-started/ai](https://m3ui.dev/getting-started/ai).
+
 ## Composables
 
 | | |
