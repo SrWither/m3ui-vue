@@ -12,11 +12,26 @@
   "keywords": [
     "vue",
     "vue3",
+    "vue-components",
     "material-design",
+    "material-design-3",
     "material-3",
+    "material3",
+    "m3",
+    "md3",
+    "material-you",
+    "material-ui",
+    "vue-material",
+    "material-components",
     "tailwindcss",
+    "tailwind",
     "components",
-    "ui"
+    "component-library",
+    "ui",
+    "ui-kit",
+    "design-system",
+    "nuxt",
+    "vuetify-alternative"
   ],
   "sideEffects": [
     "*.css"
