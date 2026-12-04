@@ -14,7 +14,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, useSlots, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import { useMap } from '../composables/useMap'
-import { motionSprings } from '../composables/motion'
+import { appSprings } from '../composables/motion'
 import { playSamples, prefersReducedMotion, sampleAt, sampleSpring } from '../composables/_springAnimation'
 import type { MapControlPosition } from './MMap.vue'
 
@@ -89,7 +89,7 @@ function onResize() {
 function grow(node: HTMLElement, a: { w: number; h: number }, b: { w: number; h: number }) {
   from = a
   to = b
-  samples = sampleSpring(0, 1, 0, motionSprings.standard.defaultSpatial, 0.002)
+  samples = sampleSpring(0, 1, 0, appSprings().defaultSpatial, 0.002)
   node.style.overflow = 'hidden'
   const lerp = (p: number) => ({ width: `${a.w + (b.w - a.w) * p}px`, height: `${a.h + (b.h - a.h) * p}px` })
   anim = playSamples(node, samples, lerp)

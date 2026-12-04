@@ -8,7 +8,7 @@
  */
 import { computed, onMounted, onUnmounted, onUpdated, watch } from 'vue'
 import { useLocale } from '../composables/useLocale'
-import { motionSprings, type SpringSpec } from '../composables/motion'
+import { appSprings, type SpringSpec, shouldReduceMotion } from '../composables/motion'
 
 const props = withDefaults(
   defineProps<{
@@ -136,7 +136,7 @@ let mounted = false
 let raf = 0
 let last = 0
 let direction = 1
-const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduceMotion = () => shouldReduceMotion()
 
 const mod = (n: number, base: number) => ((n % base) + base) % base
 const write = (c: Column) => {
@@ -179,7 +179,7 @@ const strip = (base: number) => Array.from({ length: base * 2 }, (_, i) => i % b
 function frame(now: number) {
   let dt = Math.min((now - last) / 1000, 1 / 30)
   last = now
-  const { stiffness: k, dampingRatio } = props.spring ?? motionSprings.standard.slowSpatial
+  const { stiffness: k, dampingRatio } = props.spring ?? appSprings().slowSpatial
   const c = 2 * dampingRatio * Math.sqrt(k)
   let moving = false
   while (dt > 0) {
@@ -324,4 +324,10 @@ onUnmounted(() => cancelAnimationFrame(raf))
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-anum-enter-active,
+:root[data-m3-motion='reduce'] .m3-anum-leave-active {
+  transition: none;
+}
+
 </style>

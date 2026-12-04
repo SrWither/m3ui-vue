@@ -11,6 +11,7 @@
  * @event done Emitted when the last phrase is typed and `loop` is off
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 
 const props = withDefaults(
   defineProps<{
@@ -61,7 +62,7 @@ const split = (s: string) => (segmenter ? Array.from(segmenter.segment(s), (g) =
 
 const shown = ref<string[]>([])
 const index = ref(0)
-const reduced = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reduced = shouldReduceMotion()
 
 let timer: ReturnType<typeof setTimeout> | undefined
 let running = false
@@ -192,4 +193,9 @@ const typed = computed(() => shown.value.join(''))
     animation: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-typewriter-cursor {
+  animation: none;
+}
+
 </style>

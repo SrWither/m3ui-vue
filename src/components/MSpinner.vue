@@ -133,4 +133,12 @@ const wavyData = computed(() => {
     animation: none !important;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .animate-\[m3-wavy-spin_2\.8s_linear_infinite\] {
+  animation: m3-wavy-spin 2.8s linear infinite;
+}
+:root[data-m3-motion='reduce'] .animate-\[m3-wavy-travel_2s_linear_infinite\] {
+  animation: none !important;
+}
+
 </style>

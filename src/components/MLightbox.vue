@@ -27,10 +27,11 @@
  * dampingRatio 0.9 / stiffness 700) stepped in one rAF loop that writes transforms directly.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import { isHydrating } from '../composables/_hydration'
 import MIconButton from './MIconButton.vue'
 import MSpinner from './MSpinner.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { useScrollLock } from '../composables/_useScrollLock'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 
@@ -130,7 +131,7 @@ const slides = computed(() =>
 )
 
 const positionLabel = computed(() =>
-  locale.carouselItem.replace('{index}', String(currentIndex.value + 1)).replace('{count}', String(count.value)),
+  formatMessage(locale.carouselItem, { index: String(currentIndex.value + 1), count: String(count.value) }, locale.lang),
 )
 
 // ── Springs ───────────────────────────────────────────────────────────────────────────────────
@@ -156,7 +157,7 @@ let onSettled: (() => void) | null = null
 /** The origin as a transform of the open image: offset, scale, and the crop that gives it the origin's shape. */
 interface Origin { dx: number; dy: number; s: number; insetX: number; insetY: number; radius: number }
 let introFrom: Origin | null = null
-const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const reducedMotion = () => shouldReduceMotion()
 
 function setNow(s: Spring, v: number) {
   s.pos = v
@@ -905,7 +906,7 @@ defineExpose({ open, close, next, prev })
             data-lb-thumb
             class="h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md ring-2 transition-opacity"
             :class="i === currentIndex ? 'opacity-100 ring-white' : 'opacity-50 ring-transparent hover:opacity-80'"
-            :aria-label="item.alt || locale.carouselItem.replace('{index}', String(i + 1)).replace('{count}', String(count))"
+            :aria-label="item.alt || formatMessage(locale.carouselItem, { index: String(i + 1), count: String(count) }, locale.lang)"
             :aria-current="i === currentIndex ? 'true' : undefined"
             @click="go(i)"
           >

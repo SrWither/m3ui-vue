@@ -417,4 +417,9 @@ defineExpose({
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-cc-preview__inner {
+  transition: none;
+}
+
 </style>

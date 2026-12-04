@@ -9,7 +9,7 @@
  * @event more The "+N" was pressed, with the people it stands for
  */
 import { computed } from 'vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vTooltip } from '../directives/vTooltip'
 
 export interface AvatarGroupItem {
@@ -66,7 +66,7 @@ const statusClass: Record<string, string> = {
 // Overlap by a quarter of the size at rest, a small gap when spread
 const overlap = computed(() => Math.round(props.size * 0.25))
 const dot = computed(() => Math.max(8, Math.round(props.size * 0.28)))
-const moreLabel = computed(() => t.avatarGroupMore.replace('{count}', String(rest.value.length)))
+const moreLabel = computed(() => formatMessage(t.avatarGroupMore, { count: String(rest.value.length) }, t.lang))
 </script>
 
 <template>
@@ -147,4 +147,9 @@ const moreLabel = computed(() => t.avatarGroupMore.replace('{count}', String(res
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-avatar-group-item {
+  transition: none;
+}
+
 </style>

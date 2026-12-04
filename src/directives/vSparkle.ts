@@ -1,4 +1,5 @@
 import type { Directive } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import { getShape, toSvgPath, type ShapeName } from 'shape-morph'
 
 /** Options for `v-sparkle`. */
@@ -93,7 +94,7 @@ function spawn(el: HTMLElement, state: SparkleState) {
 function active(state: SparkleState) {
   const { options } = state
   if (options.disabled || !state.visible) return false
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false
+  if (shouldReduceMotion()) return false
   return options.trigger === 'hover' ? state.hovering : true
 }
 

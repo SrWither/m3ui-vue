@@ -258,4 +258,14 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-tl-start-move,
+:root[data-m3-motion='reduce'] .m3-tl-end-move,
+:root[data-m3-motion='reduce'] .m3-tl-start-enter-active,
+:root[data-m3-motion='reduce'] .m3-tl-end-enter-active,
+:root[data-m3-motion='reduce'] .m3-tl-start-leave-active,
+:root[data-m3-motion='reduce'] .m3-tl-end-leave-active {
+  transition: none;
+}
+
 </style>

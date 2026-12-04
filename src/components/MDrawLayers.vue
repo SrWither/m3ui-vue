@@ -7,7 +7,7 @@
 import { computed, inject, nextTick, ref } from 'vue'
 import { DRAW_KEY } from '../composables/useDrawing'
 import { drawId, type DrawLayer } from '../composables/drawGeometry'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import MIconButton from './MIconButton.vue'
 import MTooltip from './MTooltip.vue'
 
@@ -17,12 +17,12 @@ const d = draw
 const locale = useLocale()
 
 // Without layers the canvas has one implicit layer: the first edit here makes it real
-const list = computed<DrawLayer[]>(() => (d.layers.value.length ? d.layers.value : [{ id: 'layer-1', name: locale.drawLayer.replace('{n}', '1') }]))
+const list = computed<DrawLayer[]>(() => (d.layers.value.length ? d.layers.value : [{ id: 'layer-1', name: formatMessage(locale.drawLayer, { n: '1' }, locale.lang) }]))
 const shown = computed(() => list.value.slice().reverse())
 const set = (next: DrawLayer[]) => d.setLayers(next)
 const patch = (id: string, p: Partial<DrawLayer>) => set(list.value.map((l) => (l.id === id ? { ...l, ...p } : l)))
 function add() {
-  const l = { id: drawId(), name: locale.drawLayer.replace('{n}', String(list.value.length + 1)) }
+  const l = { id: drawId(), name: formatMessage(locale.drawLayer, { n: String(list.value.length + 1) }, locale.lang) }
   // Items drawn before there were layers stay on the first one
   set([...list.value, l])
   d.layer.value = l.id

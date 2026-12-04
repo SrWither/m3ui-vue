@@ -1,3 +1,4 @@
+import { shouldReduceMotion } from './motion'
 // One canvas over the page shared by the canvas effects (useConfetti, useFireworks): created when the first one
 // starts, removed when the last one ends. It never takes pointer events and assistive technology ignores it. Each
 // effect is a layer stepped once per frame in one rAF loop, after the canvas has been cleared.
@@ -86,7 +87,7 @@ export function themeColors(el: Element, roles: string[]) {
 
 /** Whether the system asks for reduced motion. */
 export function reducedMotion() {
-  return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  return shouldReduceMotion()
 }
 
 /** Where an effect starts: the pointer of an event, an element's center, or a point in viewport pixels */

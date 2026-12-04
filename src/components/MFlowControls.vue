@@ -107,4 +107,10 @@ const canDelete = computed(() => props.delete && !flow.locked.value && (deletabl
 @media (prefers-reduced-motion: reduce) {
   .m3-flow-ctl-v-enter-active, .m3-flow-ctl-v-leave-active, .m3-flow-ctl-h-enter-active, .m3-flow-ctl-h-leave-active { transition: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-flow-ctl-v-enter-active,
+:root[data-m3-motion='reduce'] .m3-flow-ctl-v-leave-active,
+:root[data-m3-motion='reduce'] .m3-flow-ctl-h-enter-active,
+:root[data-m3-motion='reduce'] .m3-flow-ctl-h-leave-active { transition: none; }
+
 </style>

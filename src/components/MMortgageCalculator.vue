@@ -27,7 +27,7 @@ import MNumberField from './MNumberField.vue'
 import MSlider from './MSlider.vue'
 import MButton from './MButton.vue'
 import { amortize } from '../composables/mortgage'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
 
 const locale = useLocale()
@@ -174,7 +174,7 @@ defineExpose({ loan, monthly, schedule })
               :data-term="t"
               @click="update({ years: t })"
             >
-              {{ locale.mortgageYears.replace('{n}', String(t)) }}
+              {{ formatMessage(locale.mortgageYears, { n: String(t) }, locale.lang) }}
             </button>
           </div>
         </div>

@@ -15,7 +15,7 @@
  */
 import { computed, inject } from 'vue'
 import { FLOOR_PLAN_KEY, floorDecorName, type FloorPlanContext } from '../composables/useFloorPlan'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import type { FloorArea, FloorDecor, FloorTable, FloorWall } from './MFloorPlan.vue'
 import MButton from './MButton.vue'
 import MIcon from './MIcon.vue'
@@ -80,7 +80,7 @@ const sizeMin = (v: number) => (unit.value ? v / unit.value.per : v)
   <div v-if="ctx" class="m3-floor-plan-inspector flex flex-col gap-3">
     <!-- A table -->
     <template v-if="table">
-      <div class="flex items-center gap-2 text-title-small"><MIcon name="table_restaurant" :size="18" />{{ locale.floorTableN.replace('{label}', table.label) }}</div>
+      <div class="flex items-center gap-2 text-title-small"><MIcon name="table_restaurant" :size="18" />{{ formatMessage(locale.floorTableN, { label: table.label }, locale.lang) }}</div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
         <MTextField :model-value="table.label" :label="locale.floorLabel" variant="outlined" @update:model-value="upTable({ label: String($event) })" />
         <MNumberField :model-value="table.seats ?? 0" :label="locale.floorSeatsField" variant="outlined" :min="0" :max="40" @update:model-value="upTable({ seats: $event ?? 0, width: undefined, height: undefined })" />
@@ -106,7 +106,7 @@ const sizeMin = (v: number) => (unit.value ? v / unit.value.per : v)
 
     <!-- Several tables -->
     <template v-else-if="many">
-      <div class="flex items-center gap-2 text-title-small"><MIcon name="select_all" :size="18" />{{ locale.floorTablesPicked.replace('{n}', String(many.length)) }}</div>
+      <div class="flex items-center gap-2 text-title-small"><MIcon name="select_all" :size="18" />{{ formatMessage(locale.floorTablesPicked, { n: String(many.length) }, locale.lang) }}</div>
       <slot name="tables" :ids="many" />
       <div class="flex flex-wrap gap-2">
         <MButton v-if="merging" variant="tonal" icon="join" @click="ctx.merge(many)">{{ locale.floorMerge }}</MButton>

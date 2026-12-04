@@ -23,6 +23,7 @@ export interface MeterItem {
  * @event select Emitted with the item (and its index) when a segment or legend entry is clicked
  */
 import { computed, onMounted, ref } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 
@@ -64,7 +65,7 @@ const emit = defineEmits<{ select: [item: MeterItem, index: number] }>()
 const t = useLocale()
 const lang = computed(() => props.locale ?? t.lang)
 
-const ROLES = new Set(['primary', 'secondary', 'tertiary', 'error', 'success', 'on-surface', 'on-surface-variant', 'outline', 'inverse-primary', 'primary-container', 'secondary-container', 'tertiary-container'])
+const ROLES = new Set(['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'on-surface', 'on-surface-variant', 'outline', 'inverse-primary', 'primary-container', 'secondary-container', 'tertiary-container'])
 const CYCLE = ['primary', 'tertiary', 'secondary', 'error', 'success']
 const colorOf = (item: MeterItem, i: number) => {
   const c = item.color ?? CYCLE[i % CYCLE.length]!
@@ -98,7 +99,7 @@ const totalGap = computed(() => Math.max(0, segments.value.length + (hasTrack.va
 const widthOf = (share: number) => `calc((100% - ${totalGap.value}px) * ${share})`
 
 // Grows in from zero on mount: the segments render at 0 and get their width one frame later
-const reduced = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reduced = shouldReduceMotion()
 const shown = ref(!props.animate || reduced)
 onMounted(() => {
   if (!shown.value) requestAnimationFrame(() => requestAnimationFrame(() => { shown.value = true }))

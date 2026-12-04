@@ -16,7 +16,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import MIconButton from './MIconButton.vue'
 import MButton from './MButton.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { logicalKey } from '../composables/_rtl'
 
 const locale = useLocale()
@@ -235,12 +235,12 @@ function clear() {
 
 const hint = computed(() => {
   if (!start.value) return locale.availSelectCheckIn
-  if (!end.value) return props.minNights > 1 ? `${locale.availSelectCheckOut} · ${locale.availMinNights.replace('{n}', String(props.minNights))}` : locale.availSelectCheckOut
+  if (!end.value) return props.minNights > 1 ? `${locale.availSelectCheckOut} · ${formatMessage(locale.availMinNights, { n: String(props.minNights) }, locale.lang)}` : locale.availSelectCheckOut
   return ''
 })
 
 function nightsText(n: number) {
-  return n === 1 ? locale.availNight : locale.availNights.replace('{n}', String(n))
+  return n === 1 ? locale.availNight : formatMessage(locale.availNights, { n: String(n) }, locale.lang)
 }
 
 function dayLabel(c: Cell) {

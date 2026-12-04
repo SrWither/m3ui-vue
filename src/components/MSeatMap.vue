@@ -429,4 +429,9 @@ button.m3-seat.is-available:active {
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-seat {
+  transition: none;
+}
+
 </style>

@@ -255,4 +255,10 @@ const statusChip = computed(() =>
     display: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-tracking-pulse {
+  animation: none;
+  display: none;
+}
+
 </style>

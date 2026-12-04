@@ -83,7 +83,7 @@ import { layoutLayered, layoutTree, type FlowLayout, type FlowLayoutDirection, t
 import { distanceToPoints, edgePathPoints, getBezierPath, getRoutedPath, getSmoothStepPath, getStepPath, getStraightPath, pointsToRoute, routePoints, smoothStepPoints, type FlowEdgePath, type FlowStepCenter } from '../composables/flowPaths'
 import { DEFAULT_SPATIAL } from '../composables/_useSpring'
 import { prefersReducedMotion } from '../composables/_springAnimation'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import NodeShell from './_MFlowNodeShell.vue'
 import EdgeView from './_MFlowEdge.vue'
 import EdgeLabel from './_MFlowEdgeLabel.vue'
@@ -967,7 +967,7 @@ function applyRemove(goneNodes: Set<string>, goneEdgeIds: Set<string>) {
   })
   setSelection({ nodes: selLocal.value.nodes.filter((i) => !goneNodes.has(i)), edges: selLocal.value.edges.filter((i) => !goneEdges.has(edgeById.value.get(i)!)) })
   emit('delete', { nodes, edges })
-  announce(locale.flowDeleted.replace('{count}', String(nodes.length + edges.length)))
+  announce(formatMessage(locale.flowDeleted, { count: String(nodes.length + edges.length) }, locale.lang))
 }
 function deleteSelection() {
   if (locked.value) return
@@ -1860,7 +1860,7 @@ function endNodeDrag(g: Extract<Gesture, { kind: 'node' }>, e: PointerEvent) {
     if (spliced) dragging.value = new Set()
     commit({ nodes: placed, edges })
     const first = nodeById.value.get(g.nodeId)
-    if (first) announce(locale.flowMoved.replace('{label}', nodeLabel(first)))
+    if (first) announce(formatMessage(locale.flowMoved, { label: nodeLabel(first) }, locale.lang))
   }
   dragging.value = new Set()
   frozenGroups.clear()
@@ -2078,7 +2078,7 @@ function endConnection(g: Extract<Gesture, { kind: 'connect' }>, e: PointerEvent
       addEdges({ ...props.defaultEdgeOptions, id: makeId('edge'), ...c })
       const s = nodeById.value.get(c.source)
       const t = nodeById.value.get(c.target)
-      if (s && t) announce(locale.flowConnected.replace('{source}', nodeLabel(s)).replace('{target}', nodeLabel(t)))
+      if (s && t) announce(formatMessage(locale.flowConnected, { source: nodeLabel(s), target: nodeLabel(t) }, locale.lang))
     }
   }
   emit('connect-end', { connection: c, position, from: g.from })
@@ -2140,7 +2140,7 @@ function onKeyDown(e: KeyboardEvent) {
     instantNext = true
     commit({ nodes: nodesLocal.value.map((n) => (ids.has(n.id) ? { ...n, position: { x: n.position.x + dir[0] * step, y: n.position.y + dir[1] * step } } : n)) }, { coalesce: `move:${[...ids].join(',')}` })
     const first = nodeById.value.get([...ids][0]!)
-    if (first) announce(locale.flowMoved.replace('{label}', nodeLabel(first)))
+    if (first) announce(formatMessage(locale.flowMoved, { label: nodeLabel(first) }, locale.lang))
   } else if (dir && !selLocal.value.nodes.length) {
     e.preventDefault()
     writeViewport({ x: vp.value.x - dir[0] * 40, y: vp.value.y - dir[1] * 40, zoom: vp.value.zoom })
@@ -2392,4 +2392,8 @@ defineExpose(context as FlowContext)
   .m3-flow-edge-animated { animation: none; }
   .m3-flow-edge-line { transition: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-flow-edge-animated { animation: none; }
+:root[data-m3-motion='reduce'] .m3-flow-edge-line { transition: none; }
+
 </style>

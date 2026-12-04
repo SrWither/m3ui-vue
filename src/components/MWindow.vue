@@ -3,6 +3,7 @@
 // Kept below the app-level overlay scale (dialogs/spotlight/command palette use z-50)
 // so windows never render on top of a real modal.
 import { ref as moduleRef } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 
 let sharedZIndex = 10
 let nextId = 0
@@ -246,7 +247,7 @@ function restoreUnderPointer() {
   maximized.value = false
   tiled.value = null
   restoreOnMove = false
-  const reduced = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduced = shouldReduceMotion()
   if (reduced) {
     winWidth.value = restoreBox.w
     winHeight.value = restoreBox.h
@@ -765,4 +766,12 @@ const resizeHandles: { dir: ResizeDirection; class: string; cursor: string }[] =
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-window-geometry,
+:root[data-m3-motion='reduce'] .m3-window-snap-preview,
+:root[data-m3-motion='reduce'] .m3-window-enter-active,
+:root[data-m3-motion='reduce'] .m3-window-leave-active {
+  transition: none;
+}
+
 </style>

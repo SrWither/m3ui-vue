@@ -449,6 +449,9 @@ defineExpose({
 @media (prefers-reduced-motion: reduce) {
   .m3-map .m3-map-control-panel-in { animation: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-map .m3-map-control-panel-in { animation: none; }
+
 .m3-map .maplibregl-ctrl-group button {
   width: 40px;
   height: 40px;

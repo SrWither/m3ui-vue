@@ -13,7 +13,7 @@
  * @event update:expanded The toolbar collapsed or expanded on scroll (`collapseOnScroll`)
  */
 import { computed, onMounted, onUnmounted, onUpdated, ref, useSlots, watch } from 'vue'
-import { motionSprings } from '../composables/motion'
+import { motionSprings, shouldReduceMotion } from '../composables/motion'
 import MToolbarFab from './_MToolbarFab.vue'
 
 const props = withDefaults(defineProps<{
@@ -100,7 +100,7 @@ let last = 0
 let full = 0
 let lead = 0
 let trail = 0
-const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduceMotion = () => shouldReduceMotion()
 const size = () => (isVertical.value ? 'height' : 'width')
 const measure = (el?: HTMLElement) => (el ? (isVertical.value ? el.offsetHeight : el.offsetWidth) : 0)
 

@@ -391,6 +391,9 @@ onBeforeUnmount(() => { stopListeners(); clearHighlight() })
 @media (prefers-reduced-motion: reduce) {
   .m3-tour-ring { animation: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-tour-ring { animation: none; }
+
 
 .m3-tour-enter-active,
 .m3-tour-leave-active {

@@ -1,3 +1,4 @@
+import { shouldReduceMotion } from './motion'
 // Internal: animates a theme change (dark mode, palette, contrast).
 //
 // Firefox (and any browser without @property) transitions six color properties on every element
@@ -14,7 +15,7 @@ const COLOR_TOKENS = [
   'on-surface-variant', 'surface-container-lowest', 'surface-container-low', 'surface-container',
   'surface-container-high', 'surface-container-highest', 'inverse-surface', 'inverse-on-surface', 'inverse-primary',
   'outline', 'outline-variant', 'shadow', 'scrim',
-  ...['primary', 'secondary', 'tertiary', 'error', 'success'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`]),
+  ...['primary', 'secondary', 'tertiary', 'error', 'success', 'warning'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`]),
   ...['primary', 'secondary', 'tertiary'].flatMap((c) => [`${c}-fixed`, `${c}-fixed-dim`, `on-${c}-fixed`, `on-${c}-fixed-variant`]),
 ].map((t) => `--color-${t}`)
 
@@ -41,7 +42,7 @@ let timer: ReturnType<typeof setTimeout> | undefined
 /** Runs `apply` (the DOM writes of a theme change) with the theme transition. */
 export function themeTransition(apply: () => void) {
   if (typeof document === 'undefined') return apply()
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduced = shouldReduceMotion()
   if (reduced) return apply()
   const root = document.documentElement
 

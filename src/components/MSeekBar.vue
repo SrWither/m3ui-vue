@@ -24,6 +24,7 @@ export interface SeekBarChapter {
  * @event update:remaining Emitted when the end label is clicked to switch between total and remaining time
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(defineProps<{
@@ -392,7 +393,7 @@ let amp = 0
 let phase = 0
 const wavePathEl = ref<SVGPathElement>()
 const svgH = computed(() => s.value.wave + 2 * s.value.amp + 2)
-const reducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reducedMotion = shouldReduceMotion()
 
 const ampTarget = () => (props.variant === 'wavy' && props.playing && scrubTime.value === null ? s.value.amp : 0)
 amp = ampTarget()

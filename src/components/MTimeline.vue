@@ -42,8 +42,8 @@ export type TimelineStatus = NonNullable<TimelineItem["status"]>;
 import { computed, onBeforeUpdate, onMounted, onUpdated, ref, useSlots } from "vue";
 import MIcon from "./MIcon.vue";
 import MButton from "./MButton.vue";
-import { useLocale } from "../composables/useLocale";
-import { motionSprings } from "../composables/motion";
+import { useLocale, formatMessage } from "../composables/useLocale";
+import { appSprings } from "../composables/motion";
 import { playSamples, prefersReducedMotion, sampleSpring } from "../composables/_springAnimation";
 
 const props = withDefaults(
@@ -123,7 +123,7 @@ const limited = computed(() => props.limit !== undefined && props.items.length >
 const shown = computed(() => (limited.value && !isExpanded.value ? props.items.slice(0, props.limit) : props.items));
 const hiddenCount = computed(() => props.items.length - shown.value.length);
 const toggleLabel = computed(() =>
-  isExpanded.value ? t.timelineShowLess : t.timelineShowMore.replace("{count}", String(hiddenCount.value)),
+  isExpanded.value ? t.timelineShowLess : formatMessage(t.timelineShowMore, { count: String(hiddenCount.value) }, t.lang),
 );
 function toggleExpanded() {
   const next = !isExpanded.value;
@@ -205,7 +205,7 @@ onUpdated(() => {
     const now = row.getBoundingClientRect();
     if (!was) {
       // New: in from a short way back along the timeline, fading in
-      playSamples(row, sampleSpring(0, 1, 0, motionSprings.standard.defaultSpatial, 0.001), (p) => ({
+      playSamples(row, sampleSpring(0, 1, 0, appSprings().defaultSpatial, 0.001), (p) => ({
         transform: `translate${along}(${(1 - p) * -12}px)`,
         opacity: String(Math.min(1, p * 1.4)),
       }));
@@ -214,7 +214,7 @@ onUpdated(() => {
     const dx = was.left - now.left;
     const dy = was.top - now.top;
     if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
-    playSamples(row, sampleSpring(1, 0, 0, motionSprings.standard.defaultSpatial, 0.001), (p) => ({
+    playSamples(row, sampleSpring(1, 0, 0, appSprings().defaultSpatial, 0.001), (p) => ({
       transform: `translate(${dx * p}px, ${dy * p}px)`,
     }));
   }

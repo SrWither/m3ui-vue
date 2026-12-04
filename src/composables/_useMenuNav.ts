@@ -1,5 +1,5 @@
 import { computed, nextTick, onUnmounted, ref } from 'vue'
-import { motionSprings } from './motion'
+import { appSprings } from './motion'
 import { playSamples, prefersReducedMotion, sampleSpring } from './_springAnimation'
 import { isRtl } from './_rtl'
 
@@ -83,7 +83,7 @@ export function useMenuNav(focusFirst: () => void) {
     nextTick(() => {
       const to = el.offsetHeight
       const anim = Math.abs(to - from) < 1 ? null
-        : playSamples(el, sampleSpring(from, to, 0, motionSprings.standard.defaultSpatial, 0.5), (h) => ({ height: `${h}px` }))
+        : playSamples(el, sampleSpring(from, to, 0, appSprings().defaultSpatial, 0.5), (h) => ({ height: `${h}px` }))
       const slide = new Promise((r) => setTimeout(r, SLIDE_SETTLE_MS))
       Promise.all([slide, anim?.finished.catch(() => {})]).then(restore)
     })
@@ -183,7 +183,7 @@ export function useMenuNav(focusFirst: () => void) {
     level.style.opacity = ''
     if (prefersReducedMotion() || dx < 1) return
     const width = navBox.value?.clientWidth || 1
-    playSamples(level, sampleSpring(dx, 0, 0, motionSprings.standard.defaultSpatial, 0.5), (x) => ({
+    playSamples(level, sampleSpring(dx, 0, 0, appSprings().defaultSpatial, 0.5), (x) => ({
       transform: `translateX(${x * sg}px)`,
       opacity: String(1 - 0.5 * Math.min(1, x / width)),
     }))

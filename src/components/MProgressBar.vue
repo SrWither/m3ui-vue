@@ -468,4 +468,9 @@ watch(isIndeterminate, async (v) => {
     animation: none !important;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .animate-\[m3-progress-indeterminate_1\.6s_ease-in-out_infinite\] {
+  animation: none !important;
+}
+
 </style>

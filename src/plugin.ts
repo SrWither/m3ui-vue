@@ -110,6 +110,17 @@ export interface M3UIOptions {
    * on `<html>`, which a server-rendered page can set itself.
    */
   ripple?: boolean
+  /**
+   * The app's motion scheme (M3 asks for one per product): `'standard'` (default) or `'expressive'`, bouncier
+   * springs for sheets, drawers, menus and the other components that follow it. Components that are Expressive by
+   * design (FAB menu, loading indicator) keep their own. Same as `data-m3-motion-scheme` on `<html>`.
+   */
+  motionScheme?: 'standard' | 'expressive'
+  /**
+   * `'always'` cuts animations down as if the user had turned on "reduce motion", whatever the device says (an
+   * in-app setting, a kiosk). `'system'` (default) follows the device. Same as `data-m3-motion="reduce"` on `<html>`.
+   */
+  reducedMotion?: 'system' | 'always'
 }
 
 function readStored(key: string): string | null {
@@ -151,6 +162,11 @@ export function createM3UI(options: M3UIOptions = {}) {
       app.directive('skeleton', vSkeleton)
       app.directive('sparkle', vSparkle)
       if (options.ripple === false && typeof document !== 'undefined') document.documentElement.dataset.m3Ripple = 'off'
+      if (typeof document !== 'undefined') {
+        const root = document.documentElement.dataset
+        if (options.motionScheme === 'expressive') root.m3MotionScheme = 'expressive'
+        if (options.reducedMotion === 'always') root.m3Motion = 'reduce'
+      }
       // First: the stored choices below (and those the modules read when they loaded) are this app's own
       if (typeof window !== 'undefined') setStoragePrefix(options.storagePrefix ?? '')
       if (options.isHydrating) app.provide(M3_HYDRATING_KEY, options.isHydrating)

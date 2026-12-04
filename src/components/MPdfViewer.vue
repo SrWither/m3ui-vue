@@ -98,7 +98,7 @@ export type PdfZoom = number | 'fit-width' | 'fit-page'
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { usePdf, type PdfDocument, type PdfSource } from '../composables/usePdf'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import PdfPageView from './_MPdfPage.vue'
 import MIconButton from './MIconButton.vue'
 import MIcon from './MIcon.vue'
@@ -472,7 +472,7 @@ function closeSearch() {
   matchIndex.value = -1
 }
 const matchText = computed(() =>
-  !query.value.trim() ? '' : searching.value ? '…' : matches.value.length ? locale.pdfMatchCount.replace('{current}', String(matchIndex.value + 1)).replace('{total}', String(matches.value.length)) : locale.pdfNoMatches,
+  !query.value.trim() ? '' : searching.value ? '…' : matches.value.length ? formatMessage(locale.pdfMatchCount, { current: String(matchIndex.value + 1), total: String(matches.value.length) }, locale.lang) : locale.pdfNoMatches,
 )
 
 // ── Side panel: thumbnails and outline ──────────────────────────────────────────────────────────────────
@@ -1127,7 +1127,7 @@ const TOOLS = computed(() => [
                   type="button"
                   class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-primary"
                   :class="inkWidth === w && 'bg-secondary-container'"
-                  :aria-label="locale.pdfInkWidth.replace('{n}', String(w))"
+                  :aria-label="formatMessage(locale.pdfInkWidth, { n: String(w) }, locale.lang)"
                   :aria-pressed="inkWidth === w"
                   @click="inkWidth = w"
                 >

@@ -39,7 +39,7 @@ export interface OdontogramCondition {
  */
 import { computed, nextTick, ref } from 'vue'
 import MIcon from './MIcon.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
 
 const locale = useLocale()
@@ -280,7 +280,7 @@ async function onKeydown(e: KeyboardEvent, idx: number) {
 
 function toothLabel(t: Tooth) {
   const st = state(t)
-  const parts = [locale.odontoTooth.replace('{n}', t.label)]
+  const parts = [formatMessage(locale.odontoTooth, { n: t.label }, locale.lang)]
   for (const k of st.conditions ?? []) parts.push(condMap.value.get(k)?.label ?? k)
   for (const [s, k] of Object.entries(st.surfaces ?? {})) parts.push(`${surfaceLabels.value[s as ToothSurface]}: ${condMap.value.get(k!)?.label ?? k}`)
   return parts.join(', ')
@@ -380,7 +380,7 @@ const SIDES: Exclude<Side, 'center'>[] = ['top', 'bottom', 'left', 'right']
               :data-surface="surfaceAt(t, s)"
               @click="applySurface(t, surfaceAt(t, s))"
             >
-              <title>{{ locale.odontoTooth.replace('{n}', t.label) }} · {{ surfaceLabels[surfaceAt(t, s)] }}</title>
+              <title>{{ formatMessage(locale.odontoTooth, { n: t.label }, locale.lang) }} · {{ surfaceLabels[surfaceAt(t, s)] }}</title>
             </polygon>
             <rect
               x="12"
@@ -392,7 +392,7 @@ const SIDES: Exclude<Side, 'center'>[] = ['top', 'bottom', 'left', 'right']
               data-surface="occlusal"
               @click="applySurface(t, 'occlusal')"
             >
-              <title>{{ locale.odontoTooth.replace('{n}', t.label) }} · {{ surfaceLabels.occlusal }}</title>
+              <title>{{ formatMessage(locale.odontoTooth, { n: t.label }, locale.lang) }} · {{ surfaceLabels.occlusal }}</title>
             </rect>
 
             <circle v-if="has(t, 'crown')" cx="20" cy="20" r="23" fill="none" :stroke="condMap.get('crown')?.color" stroke-width="2.5" pointer-events="none" data-mark="crown" />

@@ -1,5 +1,7 @@
 import { onBeforeUnmount } from 'vue'
-import { motionSprings, type SpringSpec } from './motion'
+import { type SpringSpec } from './motion'
+// Springs of the app's motion scheme, read when each animation starts
+import { DEFAULT_SPATIAL, FAST_EFFECTS, DEFAULT_EFFECTS } from './_useSpring'
 import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from './_springAnimation'
 import { isRtl } from './_rtl'
 
@@ -30,9 +32,6 @@ import { isRtl } from './_rtl'
  * the panel slides out to the left and drags are read mirrored.
  */
 
-const DEFAULT_SPATIAL = motionSprings.standard.defaultSpatial
-const FAST_EFFECTS = motionSprings.standard.fastEffects
-const DEFAULT_EFFECTS = motionSprings.standard.defaultEffects
 
 /** Past this many px, or this fast (px/s), a released drag leaves its anchor (off-screen = dismissed). */
 const DISMISS_DISTANCE = 100

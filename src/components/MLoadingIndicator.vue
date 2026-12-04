@@ -5,6 +5,7 @@
  * contained (circle-backed) variant.
  */
 import { computed, onMounted, onUnmounted, ref } from "vue";
+import { shouldReduceMotion } from '../composables/motion';
 import { useLocale } from '../composables/useLocale';
 
 const props = withDefaults(
@@ -177,7 +178,7 @@ function tick(now: number) {
 }
 
 onMounted(() => {
-  prefersReducedMotion.value = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  prefersReducedMotion.value = shouldReduceMotion();
   pathEl.value?.setAttribute("d", buildPath(shapes[0]!, shapes[0]!, 0));
   rafId = requestAnimationFrame(tick);
 });

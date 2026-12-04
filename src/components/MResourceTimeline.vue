@@ -35,7 +35,7 @@ import { DAY, HOUR, defaultSnap, formatDate, parseDate, snapTime } from '../comp
 import { prefersReducedMotion } from '../composables/_springAnimation'
 import { useTimeAxis } from '../composables/_useTimeAxis'
 import { holdDragCursor, releaseDragCursor } from '../composables/_dragCursor'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import MTimeHeader from './_MTimeHeader.vue'
 import MTimeBackground from './_MTimeBackground.vue'
 import MTimeSplitter from './_MTimeSplitter.vue'
@@ -719,7 +719,7 @@ function timeRange(ev: TimelineEvent) {
   return `${f(s)}–${f(e)}`
 }
 function announceMove(ev: TimelineEvent) {
-  announce(locale.timelineMoved.replace('{title}', ev.title).replace('{resource}', resourceById.value.get(ev.resourceId)?.name ?? '').replace('{start}', formatTime(ev.start)).replace('{end}', formatTime(ev.end)))
+  announce(formatMessage(locale.timelineMoved, { title: ev.title, resource: resourceById.value.get(ev.resourceId)?.name ?? '', start: formatTime(ev.start), end: formatTime(ev.end) }, locale.lang))
 }
 function addEvents(events: TimelineEvent | TimelineEvent[]) {
   commit([...current.value, ...(Array.isArray(events) ? events : [events])])
@@ -735,7 +735,7 @@ async function removeEvents(ids: string[]) {
   commit(current.value.filter((e) => !set.has(e.id)))
   setSelection(selected.value.filter((id) => !set.has(id)))
   emit('delete', { events: gone })
-  announce(locale.ganttDeleted.replace('{count}', String(gone.length)))
+  announce(formatMessage(locale.ganttDeleted, { count: String(gone.length) }, locale.lang))
 }
 function resourceRows() {
   return rows.value.filter((r): r is Extract<Row, { kind: 'resource' }> => r.kind === 'resource')
