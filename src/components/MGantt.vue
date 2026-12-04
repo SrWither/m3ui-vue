@@ -55,7 +55,7 @@ import {
 import { DAY, addDays, daysBetween, defaultSnap, formatDate, parseDate, snapTime } from '../composables/_ganttTime'
 import { arrowPath } from '../composables/flowPaths'
 import { playSamples, prefersReducedMotion, sampleSpring } from '../composables/_springAnimation'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { useTimeAxis } from '../composables/_useTimeAxis'
 import { holdDragCursor, releaseDragCursor } from '../composables/_dragCursor'
 import MTimeHeader from './_MTimeHeader.vue'
@@ -568,7 +568,7 @@ function link(from: string, to: string, type: NonNullable<GanttDependency['type'
   if (props.schedule === 'auto') next = scheduleTasks(next, scheduleOptions())
   commit(next)
   emit('link', { from, to, type })
-  announce(locale.ganttLinked.replace('{from}', byId.value.get(from)?.name ?? from).replace('{to}', byId.value.get(to)?.name ?? to))
+  announce(formatMessage(locale.ganttLinked, { from: byId.value.get(from)?.name ?? from, to: byId.value.get(to)?.name ?? to }, locale.lang))
 }
 const scheduleOptions = (): GanttScheduleOptions => ({ calendar: props.calendar ? props.calendar : undefined })
 
@@ -606,7 +606,7 @@ async function removeTasks(ids: string[]) {
     .map((t) => (t.dependencies?.some((d) => gone.has(normalizeDependency(d).id)) ? { ...t, dependencies: t.dependencies.filter((d) => !gone.has(normalizeDependency(d).id)) } : t)))
   setSelection(selected.value.filter((id) => !gone.has(id)))
   emit('delete', { tasks: removed })
-  announce(locale.ganttDeleted.replace('{count}', String(removed.length)))
+  announce(formatMessage(locale.ganttDeleted, { count: String(removed.length) }, locale.lang))
 }
 function runSchedule(options?: GanttScheduleOptions) {
   commit(scheduleTasks(current.value, { ...scheduleOptions(), ...options }))
@@ -884,7 +884,7 @@ function moveRow(id: string, target: string, where: 'before' | 'after' | 'inside
   commit(next)
   const pos = rows.value.findIndex((r) => r.task.id === id) + 1
   emit('change', { tasks: [moved], kind: 'reorder' })
-  nextTick(() => announce(locale.ganttReordered.replace('{name}', moved.name).replace('{pos}', String(rows.value.findIndex((r) => r.task.id === id) + 1 || pos))))
+  nextTick(() => announce(formatMessage(locale.ganttReordered, { name: moved.name, pos: String(rows.value.findIndex((r) => r.task.id === id) + 1 || pos) }, locale.lang)))
 }
 
 function onUp(e: PointerEvent) {
@@ -929,8 +929,8 @@ function onUp(e: PointerEvent) {
   const kind = g.part === 'progress' ? 'progress' : g.part === 'body' ? 'move' : 'resize'
   emit('change', { tasks: changed, kind })
   const lead = byNext.get(g.taskId)!
-  if (kind === 'progress') announce(locale.ganttProgressSet.replace('{name}', lead.name).replace('{progress}', String(lead.progress ?? 0)))
-  else announce(locale.ganttMoved.replace('{name}', lead.name).replace('{start}', formatShort(lead.start)).replace('{end}', formatShort(lead.end ?? lead.start)))
+  if (kind === 'progress') announce(formatMessage(locale.ganttProgressSet, { name: lead.name, progress: String(lead.progress ?? 0) }, locale.lang))
+  else announce(formatMessage(locale.ganttMoved, { name: lead.name, start: formatShort(lead.start), end: formatShort(lead.end ?? lead.start) }, locale.lang))
 }
 function onCancel(e: PointerEvent) {
   if (!gesture || gesture.id !== e.pointerId) return
@@ -1055,8 +1055,8 @@ function formatShort(s: string) {
 function durationText(t: GanttTask) {
   if (isMilestone(t)) return locale.ganttMilestone
   const days = taskDays(t)
-  if (taskSpan(t).dateOnly || days >= 1) return locale.ganttDays.replace('{n}', String(Math.round(days * 10) / 10))
-  return locale.ganttHours.replace('{n}', String(Math.round(days * 24 * 10) / 10))
+  if (taskSpan(t).dateOnly || days >= 1) return formatMessage(locale.ganttDays, { n: String(Math.round(days * 10) / 10) }, locale.lang)
+  return formatMessage(locale.ganttHours, { n: String(Math.round(days * 24 * 10) / 10) }, locale.lang)
 }
 const columnWidths = computed(() => {
   const fixed = columnList.value.reduce((s, c) => s + (c.key === 'name' && !c.width ? 0 : (c.width ?? 100)), 0)
@@ -1153,7 +1153,7 @@ function shiftTask(t: GanttTask, steps: number, endOnly: boolean) {
   commit(next)
   const moved = rollupSummaries(next).find((x) => x.id === t.id)!
   emit('change', { tasks: [moved], kind: endOnly ? 'resize' : 'move' })
-  announce(locale.ganttMoved.replace('{name}', moved.name).replace('{start}', formatShort(moved.start)).replace('{end}', formatShort(moved.end ?? moved.start)))
+  announce(formatMessage(locale.ganttMoved, { name: moved.name, start: formatShort(moved.start), end: formatShort(moved.end ?? moved.start) }, locale.lang))
 }
 function onRowKey(e: KeyboardEvent, t: GanttTask) {
   if (editing.value) return
@@ -1668,7 +1668,7 @@ defineExpose(context)
             <template v-if="!isMilestone(tooltipTask) && tooltipTask.progress !== undefined"> · {{ Math.round(tooltipTask.progress) }}%</template>
           </div>
           <div v-if="criticalPath && criticalPathInfo.slack[tooltipTask.id] !== undefined" class="text-body-small" :class="criticalSet.has(tooltipTask.id) ? 'text-error' : 'text-on-surface-variant'">
-            {{ criticalSet.has(tooltipTask.id) ? locale.ganttCritical : locale.ganttSlack.replace('{n}', String(Math.round(criticalPathInfo.slack[tooltipTask.id]! * 10) / 10)) }}
+            {{ criticalSet.has(tooltipTask.id) ? locale.ganttCritical : formatMessage(locale.ganttSlack, { n: String(Math.round(criticalPathInfo.slack[tooltipTask.id]! * 10) / 10) }, locale.lang) }}
           </div>
         </slot>
       </div>

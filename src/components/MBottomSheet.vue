@@ -12,7 +12,8 @@
  * @event update:expanded Emitted when the sheet moves between partially and fully expanded (or closes) —
  *   powers v-model:expanded
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { focusableIn, useFocusTrap } from '../composables/_useFocusTrap'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 import { useSheetMotion } from '../composables/_useSheetMotion'
@@ -69,6 +70,17 @@ const hasPartial = ref(false)
 const dragging = ref(false)
 const fillsScreen = ref(false)
 const panelEl = ref<HTMLElement>()
+const titleId = `m3-bottom-sheet-${useId()}`
+// Modal: focus moves in on open (an `autofocus` element, else the first control past the handle and close
+// button), Tab stays inside, and closing returns focus to the opener
+useFocusTrap(() => panelEl.value, () => props.modelValue, {
+  initialFocus: () => {
+    const root = panelEl.value
+    if (!root) return null
+    return root.querySelector<HTMLElement>('[autofocus], [data-autofocus]') ?? focusableIn(root).find((el) => !el.closest('[data-sheet-handle], [data-sheet-close]'))
+  },
+})
+
 const contentEl = ref<HTMLElement>()
 
 // Slide in/out and drags between the anchors, as springs (see _useSheetMotion).
@@ -219,6 +231,9 @@ const squareCorners = computed(() => props.squareCornersWhenFull && isExpanded.v
         <div
           ref="panelEl"
           data-sheet-panel
+          role="dialog"
+          aria-modal="true"
+          :aria-labelledby="title ? titleId : undefined"
           class="relative mx-auto flex w-full max-w-[640px] flex-col bg-surface-container-low shadow-elevation-1 transition-[border-radius] duration-200"
           :class="[squareCorners ? 'rounded-t-none' : 'rounded-t-[28px]', ratio ? 'touch-none' : '']"
           :style="{ maxHeight: cap }"
@@ -249,8 +264,9 @@ const squareCorners = computed(() => props.squareCornersWhenFull && isExpanded.v
 
           <!-- Header -->
           <div v-if="title" class="flex shrink-0 items-center justify-between px-6 pb-4">
-            <h2 class="text-title-large text-on-surface">{{ title }}</h2>
+            <h2 :id="titleId" class="text-title-large text-on-surface">{{ title }}</h2>
             <button
+              data-sheet-close
               :aria-label="locale.close"
               type="button"
               class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8"

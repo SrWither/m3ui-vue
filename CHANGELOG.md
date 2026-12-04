@@ -5,6 +5,46 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.11.0] - 2026-12-04
+
+### Added
+- `warning` color role: `--color-warning`, `on-warning`, `warning-container` and `on-warning-container`, light and dark in `theme.css`, so `bg-warning-container` and the rest work like `success`. Dynamic color (`seed`) generates `success` and `warning` as M3 custom colors harmonized with the seed, as Android does
+- `MLink`: a text link. With `to` it's a `RouterLink` (an `<a href>` without vue-router), with `href` an `<a>`. Links to another site are detected from the URL and get `rel="noopener noreferrer"`, a new tab, the `open_in_new` icon and a screen-reader note; `download` (with its icon), `newTab`, leading `icon`, `color` (a role or `inherit`), `underline` (`always`, `hover`, `none`) and an accessible `disabled`
+- `useConfirm()`: `await confirm({ title, message, ... })` resolves `true` or `false`, with no dialog in your template. Calls queue up; `onConfirm` keeps the dialog open with a spinner while it runs, and an error thrown there leaves it open
+- `MPagination`'s `variant="pages"`: the page numbers (1 … 7 8 9 … 20), with `siblings`, `showFirstLast` and `showRange`
+- `MAvatar`'s `src`/`alt` (a photo, back to the initials if it fails to load), `icon` and a default slot; `MListItem` and `MChatBubble` take `avatarSrc`
+- `MDataTable` state from outside: `v-model:sort`, `v-model:expanded` and `v-model:hidden-columns` (to keep a view in localStorage or the URL), plus `rowClass`, `caption` (for screen readers) and `rowKey` as a function. `DataTableSort` and `TableColumn` are exported
+- `MHotkeys` sequences: `'g i'` fires on `g` then `i` within a second; a key that continues a sequence doesn't also fire a single-key binding
+- `createM3UI({ motionScheme: 'expressive' })`: one motion scheme for the whole app (sheets, drawer, menus, map controls, timelines and the rest read it when an animation starts), and `reducedMotion: 'always'` to turn motion off whatever the system says (`data-m3-motion-scheme` / `data-m3-motion` on `<html>`). `getMotionScheme()` and `shouldReduceMotion()` are exported
+- Polish: `plLocale` (from `@m3ui-vue/m3ui-vue/locales`), and plural forms in locale strings (`{n, plural, one {# item} few {# items} other {...}}`, by `Intl.PluralRules`), through the exported `formatMessage()`
+- `MIconButton`'s `width`: M3 Expressive's `narrow`, `default` and `wide` icon buttons, with the widths of Compose's tokens at every size
+- `MText` takes the 15 `*-emphasized` variants
+- `--font-brand`: M3's brand typeface for the display and headline styles (defaults to `--font-sans`)
+- `MIcon`'s `weight`, `grade` and `opticalSize` (the Material Symbols axes)
+- `description` on `MCheckbox`, `MSwitch`, `MRadio` and `MRadioGroup`'s options: a second line under the label, read by screen readers
+- `useToast`: `description` (a second line under the message) and `max` (the oldest toasts leave when there are more on screen)
+- `useTheme()` returns `isDark`, the scheme actually shown (also when the theme is `system`)
+- `MNumberField` writes `name` on its input
+
+### Changed
+- **Attributes on the form fields (`MTextField`, `MNumberField`, `MSelect`, `MAutocomplete`, `MMultiSelect`, `MMultiAutocomplete`, `MTagInput`, `MMaskField`, `MPhoneInput`, `MCheckbox`, `MRadio`, `MSwitch`) go to the native input**: `inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `autocomplete`, `aria-*` and the like now reach it; `class`, `style`, `id` and `data-*` stay on the outer element
+- **`MAlert` and `MResult` of type `warning`, `MSnackbar`/`useToast`'s warning and success, `MStatCard`, `MChip` and `MKanban` use the warning and success roles** (warning was tertiary, the toasts had fixed colors)
+- **`MButton` and `MIconButton` at `xs`/`sm` take a 48px tap on touch screens** (an invisible target, M3's minimum); nothing changes with a mouse
+- **A `hidden` column in `MDataTable` is only hidden at first**: the column menu shows it again (it stayed hidden while its checkbox showed it)
+- **`useDevice().isMobile` is right from the first render** (it was `false` until mounted), and on the server it follows the SSR viewport
+- **`MButton` with a custom `color` picks its text color by contrast** (it was always white), and the tonal variant is tinted with it
+- Every built-in reduced-motion check goes through `shouldReduceMotion()`
+- The keyboard focus ring is `secondary` everywhere, as in M3 (the color panel, `MFormBuilder`, the PDF viewer and signer, `MScrollField`, `MSeekBar`, `MSplitter` and `MSpreadsheet` used `primary`), and the chip remove buttons and "+N" pills of `MMultiSelect`, `MMultiAutocomplete` and `MTagInput`, and `MMapMeasure`'s buttons, hover at M3's 8% (were 12-20%)
+
+### Fixed
+- `MDialog`, `MBottomSheet`, `MSideSheet`, the modal `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch` now move focus inside when they open, keep Tab inside, and give it back to what opened them
+- `MNumberField`'s buttons said "Decrease"/"Increase" in English whatever the locale
+- `MChip`'s `tone`, `MButton`'s `color` and the color panel only worked with hex colors; any CSS color works now (`var(--x)`, `rgb()`, names)
+- `useToast().show()` during server rendering added to a list shared by every request
+- `MMultiSelect`'s search bar let the options' checkboxes show through it while the list scrolled (its sticky bar had no z-index); same for `MMortgageCalculator`'s schedule header
+- `MMenu`, `MContextMenu` and `MMenuItem`: expressive groups (`<MMenuDivider gap />`) and push submenus gave a hydration mismatch in Nuxt
+- The keyboard focus ring never showed in `MCarousel`, the color picker panel, `MImageCropper`, `MSpreadsheet`, `MPdfSigner`, `MScrollField` and `MFlow`'s nodes (Tailwind v4's `outline-none` sets the outline style to none, which the `focus-visible` width didn't undo)
+
 ## [1.10.2] - 2026-12-02
 
 ### Fixed

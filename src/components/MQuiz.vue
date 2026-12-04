@@ -50,7 +50,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import MButton from './MButton.vue'
 import MIcon from './MIcon.vue'
 import MIconButton from './MIconButton.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
 
 const locale = useLocale()
@@ -296,7 +296,7 @@ defineExpose({ restart: setup, result })
     <template v-if="!finished && current">
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-3 text-label-large text-on-surface-variant">
-          <span data-progress-text>{{ locale.quizQuestionOf.replace('{n}', String(index + 1)).replace('{total}', String(items.length)) }}</span>
+          <span data-progress-text>{{ formatMessage(locale.quizQuestionOf, { n: String(index + 1), total: String(items.length) }, locale.lang) }}</span>
           <span
             v-if="remaining !== null"
             class="ms-auto flex items-center gap-1 tabular-nums"
@@ -412,7 +412,7 @@ defineExpose({ restart: setup, result })
           <div class="flex flex-col gap-1">
             <p class="text-title-small">{{ currentCorrect ? locale.quizCorrect : locale.quizIncorrect }}</p>
             <p v-if="!currentCorrect && current.type !== 'single' && current.type !== 'multiple' && current.type !== 'truefalse'" class="text-body-medium">
-              {{ locale.quizCorrectAnswer.replace('{answer}', correctText(current)) }}
+              {{ formatMessage(locale.quizCorrectAnswer, { answer: correctText(current) }, locale.lang) }}
             </p>
             <p v-if="current.q.explanation" class="text-body-medium">{{ current.q.explanation }}</p>
           </div>
@@ -459,7 +459,7 @@ defineExpose({ restart: setup, result })
             {{ result.passed ? locale.quizPassed : locale.quizFailed }}
           </p>
           <p class="text-body-large text-on-surface-variant" data-score>
-            {{ locale.quizScore.replace('{score}', String(result.score)).replace('{total}', String(result.total)) }}
+            {{ formatMessage(locale.quizScore, { score: String(result.score), total: String(result.total) }, locale.lang) }}
           </p>
           <MButton v-if="allowRetry" variant="tonal" icon="replay" class="mt-2" data-action="retry" @click="setup">{{ locale.quizRetry }}</MButton>
         </div>
@@ -478,7 +478,7 @@ defineExpose({ restart: setup, result })
               <p class="text-body-large">{{ i + 1 }}. {{ it.q.prompt }}</p>
               <p class="text-body-medium text-on-surface-variant">{{ locale.quizTypeAnswer }}: {{ givenText(it) }}</p>
               <p v-if="!result.answers[key(it)]?.correct" class="text-body-medium text-on-surface-variant">
-                {{ locale.quizCorrectAnswer.replace('{answer}', correctText(it)) }}
+                {{ formatMessage(locale.quizCorrectAnswer, { answer: correctText(it) }, locale.lang) }}
               </p>
               <p v-if="it.q.explanation" class="text-body-small text-on-surface-variant">{{ it.q.explanation }}</p>
             </div>
@@ -528,4 +528,7 @@ defineExpose({ restart: setup, result })
 @media (prefers-reduced-motion: reduce) {
   .m3-quiz__question { animation: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-quiz__question { animation: none; }
+
 </style>

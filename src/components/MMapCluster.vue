@@ -13,7 +13,7 @@
 import { computed, onBeforeUnmount, shallowRef, useId, watch } from 'vue'
 import type * as Maplibre from 'maplibre-gl'
 import { useMap } from '../composables/useMap'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { useThemeTokens } from '../composables/useThemeTokens'
 import type { MapGeoJsonLayer } from './MMapGeoJson.vue'
 
@@ -242,7 +242,7 @@ function onBubbleClick(b: Bubble) {
   if (props.zoomOnClick) void b.zoomIn()
 }
 
-const labelOf = (count: number) => locale.mapClusterZoom.replace('{count}', String(count))
+const labelOf = (count: number) => formatMessage(locale.mapClusterZoom, { count: String(count) }, locale.lang)
 
 onBeforeUnmount(() => {
   if (frame) cancelAnimationFrame(frame)

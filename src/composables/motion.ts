@@ -30,6 +30,33 @@ export const motionSprings = {
   },
 } as const satisfies Record<'standard' | 'expressive', Record<string, SpringSpec>>
 
+export type MotionScheme = 'standard' | 'expressive'
+
+/**
+ * The app's motion scheme, from `createM3UI({ motionScheme })` (or `data-m3-motion-scheme` on `<html>`, which a
+ * server-rendered page can set itself). Components that follow the scheme read it when an animation starts.
+ */
+export function getMotionScheme(): MotionScheme {
+  return typeof document !== 'undefined' && document.documentElement.dataset.m3MotionScheme === 'expressive'
+    ? 'expressive'
+    : 'standard'
+}
+
+/** The springs of the app's motion scheme: `motionSprings[getMotionScheme()]` */
+export function appSprings() {
+  return motionSprings[getMotionScheme()]
+}
+
+/**
+ * Whether to cut animations down: the user's "reduce motion" setting, or `createM3UI({ reducedMotion: 'always' })`
+ * (`data-m3-motion="reduce"` on `<html>`). Ask it when an animation starts, as the library's own components do.
+ */
+export function shouldReduceMotion(): boolean {
+  if (typeof window === 'undefined') return false
+  if (document.documentElement.dataset.m3Motion === 'reduce') return true
+  return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+}
+
 /** Easing curves as cubic-bezier control points [x1, y1, x2, y2] (theme.css has them as `--ease-*`) */
 export const motionEasings = {
   emphasized: [0.2, 0, 0, 1],

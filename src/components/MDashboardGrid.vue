@@ -10,6 +10,7 @@
  * @event update:modelValue The layout changed (moved, resized)
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 import { moveItem, normalizeLayout, layoutRows, type DashboardItem } from '../composables/dashboardLayout'
@@ -133,7 +134,7 @@ function snap() {
   }
 }
 
-const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reduced = () => shouldReduceMotion()
 
 watch(shown, (items) => {
   for (const item of items) if (!springs.has(item.id)) springs.set(item.id, { ...target(item), vx: 0, vy: 0, vw: 0, vh: 0 })

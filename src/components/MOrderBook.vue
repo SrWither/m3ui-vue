@@ -284,4 +284,8 @@ function pick(r: Row, side: 'bid' | 'ask') {
   .m3-ob-flash { animation: none; }
   .m3-ob-depth { transition: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-ob-flash { animation: none; }
+:root[data-m3-motion='reduce'] .m3-ob-depth { transition: none; }
+
 </style>

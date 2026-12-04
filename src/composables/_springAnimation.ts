@@ -1,4 +1,4 @@
-import type { SpringSpec } from './motion'
+import { shouldReduceMotion, type SpringSpec } from './motion'
 
 /*
  * Internal (not exported from index.ts): springs played as Web Animations.
@@ -70,5 +70,5 @@ export function playSamples(
   return anim
 }
 
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+// The user's setting or createM3UI({ reducedMotion: 'always' })
+export const prefersReducedMotion = shouldReduceMotion

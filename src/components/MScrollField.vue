@@ -287,7 +287,7 @@ const sizer = computed(() => {
     :aria-valuemax="Math.max(count - 1, 0)"
     :aria-valuetext="count > 0 ? format(selectedIndex) : undefined"
     :aria-disabled="disabled || undefined"
-    class="relative inline-block touch-none overflow-hidden rounded-lg outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    class="relative inline-block touch-none overflow-hidden rounded-lg outline-none select-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
     :class="disabled ? 'cursor-default bg-surface-container-lowest/38 text-on-surface/38' : 'cursor-grab bg-surface-container-lowest'"
     :style="{ height: `${height}px` }"
     @pointerdown="onPointerDown"

@@ -6,6 +6,7 @@
  * @event update:modelValue Emitted with the value of the tab you picked.
  */
 import { computed, nextTick, onMounted, onUnmounted, onUpdated, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import MIcon from './MIcon.vue'
 import { isRtl } from '../composables/_rtl'
 
@@ -114,7 +115,7 @@ function scrollToTab(rect: { left: number; width: number }, smooth: boolean) {
   // Right to left, scrollLeft runs from 0 (scrolled to the right end, where the row starts) down to -max
   const left = isRtl(row) ? fromLeft - max : fromLeft
   if (Math.abs(left - row.scrollLeft) < 1) return
-  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduce = shouldReduceMotion()
   const behavior: ScrollBehavior = smooth && !reduce ? 'smooth' : 'auto'
   if (typeof row.scrollTo === 'function') row.scrollTo({ left, behavior })
   else row.scrollLeft = left

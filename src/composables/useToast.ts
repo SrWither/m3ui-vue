@@ -1,4 +1,4 @@
-import { ref, createApp, h } from 'vue'
+import { ref, createApp, h, watch } from 'vue'
 import MSnackbar from '../components/MSnackbar.vue'
 
 export type ToastVariant = 'info' | 'success' | 'warning' | 'error'
@@ -11,6 +11,8 @@ export interface ToastAction { label: string; onClick: () => void }
 export interface Toast {
   id: number
   message: string
+  /** Second line under the message, in a smaller, quieter style (the message then reads as a title) */
+  description?: string
   variant: ToastVariant
   duration: number
   loading?: boolean
@@ -26,6 +28,8 @@ const timers = new Map<number, ReturnType<typeof setTimeout>>()
 
 const toasts = ref<Toast[]>([])
 const position = ref<ToastPosition>('bottom-center')
+// Most toasts on screen at once (0 = no limit): showing one more dismisses the oldest that isn't loading
+const max = ref(0)
 
 function ensureMounted() {
   if (mounted || typeof document === 'undefined') return
@@ -43,6 +47,8 @@ function dismiss(id: number) {
 }
 
 export interface ToastOptions {
+  /** Second line under the message (the message then reads as a title) */
+  description?: string
   duration?: number
   loading?: boolean
   action?: ToastAction
@@ -55,6 +61,9 @@ function show(
   variant: ToastVariant = 'info',
   options: number | ToastOptions = {},
 ) {
+  // On the server there's no host to show it, and the list is module state shared by every request: a toast
+  // queued there would leak into other users' pages. Toasts are a client thing; -1 is an id nothing matches.
+  if (typeof document === 'undefined') return -1
   ensureMounted()
   const opts = typeof options === 'number' ? { duration: options } : options
   const isLoading = opts.loading ?? false
@@ -62,7 +71,7 @@ function show(
   // Dedup: identical non-loading, non-action toasts increment count instead of stacking
   if (!isLoading && !opts.action) {
     const existing = toasts.value.find(
-      t => t.message === message && t.variant === variant && !t.loading && !t.action,
+      t => t.message === message && t.description === opts.description && t.variant === variant && !t.loading && !t.action,
     )
     if (existing) {
       existing.count++
@@ -76,10 +85,24 @@ function show(
 
   const id = nextId++
   const duration = isLoading ? 0 : (opts.duration ?? (variant === 'error' ? 6000 : 4000))
-  toasts.value.push({ id, message, variant, duration, loading: isLoading, action: opts.action, icon: opts.icon, color: opts.color, count: 1 })
+  toasts.value.push({ id, message, description: opts.description, variant, duration, loading: isLoading, action: opts.action, icon: opts.icon, color: opts.color, count: 1 })
   if (duration > 0) timers.set(id, setTimeout(() => dismiss(id), duration))
+  enforceMax()
   return id
 }
+
+function enforceMax() {
+  if (max.value <= 0) return
+  // Loading toasts stand for work in progress, so they're never pushed out; the oldest of the rest go first
+  while (toasts.value.length > max.value) {
+    const oldest = toasts.value.find((t) => !t.loading)
+    if (!oldest) break
+    dismiss(oldest.id)
+  }
+}
+
+// Lowering the limit with toasts on screen trims them right away
+watch(max, () => enforceMax())
 
 function update(id: number, patch: Partial<Omit<Toast, 'id'>>) {
   const t = toasts.value.find((t) => t.id === id)
@@ -106,5 +129,5 @@ const warning = (msg: string, opts?: ToastOptions) => show(msg, 'warning', opts 
 const info = (msg: string, opts?: ToastOptions) => show(msg, 'info', opts ?? {})
 
 export function useToast() {
-  return { toasts, position, show, success, error, warning, info, loading, update, dismiss }
+  return { toasts, position, max, show, success, error, warning, info, loading, update, dismiss }
 }

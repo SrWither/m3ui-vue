@@ -2,6 +2,10 @@
 /**
  * The standard single- or multi-line text input, filled or outlined, with floating label.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`,
+ * `maxlength`, `pattern`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>` (or
+ * `<textarea>`).
+ *
  * @slot trailing Custom trailing content (e.g. an icon button) — replaces the built-in clear button when
  *   present
  * @event update:modelValue Emitted on every keystroke — powers v-model
@@ -17,7 +21,10 @@ import { useDebounce } from "../composables/useDebounce";
 import { useLocale } from '../composables/useLocale'
 import { useFieldValidation } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
+
+defineOptions({ inheritAttrs: false })
 
 const locale = useLocale()
 const props = withDefaults(
@@ -26,6 +33,8 @@ const props = withDefaults(
     modelValue: string | number;
     /** Field label */
     label: string;
+    /** Placeholder, shown while the field is focused and empty (the label sits above it then, as in M3) */
+    placeholder?: string;
     /** HTML input type */
     type?: string;
     /** Visual style */
@@ -86,7 +95,9 @@ const props = withDefaults(
 
 const emit = defineEmits<{ "update:modelValue": [string]; debounced: [string]; blur: [FocusEvent]; focus: [FocusEvent] }>();
 
-const id = useId();
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs();
+const autoId = useId();
+const id = computed(() => attrId() ?? autoId);
 const slots = useSlots();
 
 const fieldBgEl = ref<HTMLElement | null>(null);
@@ -136,6 +147,7 @@ const inputClasses = computed(() => {
   const size = props.multiline ? (props.autoGrow ? "resize-none min-h-[56px]" : "resize-y min-h-[56px]") : "h-14";
   const base = [
     "peer block w-full text-body-large text-on-surface outline-none placeholder:text-transparent",
+    props.placeholder ? "focus:placeholder:text-on-surface-variant" : "",
     "transition-[border-color,border-width] duration-150",
     "disabled:cursor-not-allowed disabled:text-on-surface/38",
     hasError.value ? "caret-error" : "caret-primary",
@@ -182,6 +194,11 @@ const labelClasses = computed(() =>
   }),
 );
 
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined;
+}
+
 function onInput(event: Event) {
   const target = event.target as HTMLInputElement | HTMLTextAreaElement;
   emit("update:modelValue", target.value);
@@ -207,7 +224,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="flex flex-col gap-1">
+  <div class="flex flex-col gap-1" v-bind="rootAttrs()">
     <!--
       --field-bg: background behind the floating label in outlined mode, so it
       "cuts through" the border. Auto-detected from the nearest opaque ancestor
@@ -233,6 +250,7 @@ defineExpose({
       <textarea
         v-if="multiline"
         ref="textareaEl"
+        v-bind="inputAttrs()"
         :id="id"
         :value="String(modelValue)"
         :rows="rows"
@@ -240,8 +258,8 @@ defineExpose({
         :disabled="isDisabled"
         :required="required"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
-        placeholder=" "
+        :aria-describedby="describedBy()"
+        :placeholder="placeholder || ' '"
         :class="inputClasses"
         @input="onInput"
         @blur="onBlur"
@@ -250,6 +268,7 @@ defineExpose({
       <input
         v-else
         ref="inputOnlyEl"
+        v-bind="inputAttrs()"
         :id="id"
         :type="type"
         :value="modelValue"
@@ -257,9 +276,9 @@ defineExpose({
         :disabled="isDisabled"
         :required="required"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         :autocomplete="autocomplete"
-        placeholder=" "
+        :placeholder="placeholder || ' '"
         :class="inputClasses"
         v-overflow-title
         @input="onInput"

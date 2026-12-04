@@ -5,6 +5,7 @@
  * either runs (crontab's rule). Used by MCronField; usable on their own.
  */
 import type { M3Locale } from './useLocale'
+import { formatMessage } from './useLocale'
 
 /** An expression read into the values each field allows. */
 export interface CronSchedule {
@@ -158,10 +159,10 @@ export function describeCron(expression: string, t: CronStrings): string | null 
   const [mf, hf] = s.fields
   const oneMinute = s.minutes.length === 1 ? s.minutes[0]! : null
   if (s.any.minutes && s.any.hours) when = t.cronEveryMinute
-  else if (step(mf!) && s.any.hours) when = t.cronEveryNMinutes.replace('{n}', step(mf!)!)
-  else if (oneMinute !== null && s.any.hours) when = t.cronHourlyAt.replace('{m}', String(oneMinute))
-  else if (oneMinute !== null && step(hf!)) when = t.cronEveryNHoursAt.replace('{n}', step(hf!)!).replace('{m}', String(oneMinute))
-  else if (oneMinute !== null && s.hours.length <= 6) when = t.cronAt.replace('{time}', list(s.hours.map((h) => time(h, oneMinute))))
+  else if (step(mf!) && s.any.hours) when = formatMessage(t.cronEveryNMinutes, { n: step(mf!)! }, t.lang)
+  else if (oneMinute !== null && s.any.hours) when = formatMessage(t.cronHourlyAt, { m: String(oneMinute) }, t.lang)
+  else if (oneMinute !== null && step(hf!)) when = formatMessage(t.cronEveryNHoursAt, { n: step(hf!)!, m: String(oneMinute) }, t.lang)
+  else if (oneMinute !== null && s.hours.length <= 6) when = formatMessage(t.cronAt, { time: list(s.hours.map((h) => time(h, oneMinute))) }, t.lang)
   else {
     when = t.cronMinutesOfHours
       .replace('{minutes}', list(compact(s.minutes, String, t.cronRange)))
@@ -170,10 +171,10 @@ export function describeCron(expression: string, t: CronStrings): string | null 
 
   // Which days
   const parts = [when]
-  const domText = s.any.days ? '' : t.cronOnDaysOfMonth.replace('{days}', list(compact(s.days, String, t.cronRange)))
+  const domText = s.any.days ? '' : formatMessage(t.cronOnDaysOfMonth, { days: list(compact(s.days, String, t.cronRange)) }, t.lang)
   const dowText = s.any.weekdays ? '' : list(compact(s.weekdays, weekday, t.cronRange))
   if (domText && dowText) parts.push(list([domText, dowText], 'disjunction'))
   else if (domText || dowText) parts.push(domText || dowText)
-  if (!s.any.months) parts.push(t.cronInMonths.replace('{months}', list(compact(s.months, month, t.cronRange))))
+  if (!s.any.months) parts.push(formatMessage(t.cronInMonths, { months: list(compact(s.months, month, t.cronRange)) }, t.lang))
   return parts.join(', ')
 }

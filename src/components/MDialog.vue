@@ -1,7 +1,11 @@
 <script setup lang="ts">
 /**
- * The generic M3 modal shell — Escape, scroll lock, and Teleport are handled internally. Supports a centered
+ * The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a centered
  * card, a full-screen variant, and an optional icon that centers the title per spec.
+ *
+ * Focus follows the ARIA dialog pattern: on open it moves to an element with `autofocus` (or `data-autofocus`), else
+ * the first control that isn't the close button; Tab and Shift+Tab stay inside; closing returns focus to the
+ * element that opened it.
  *
  * @slot icon M3 AlertDialog's optional icon (Secondary color, 24dp expected). Its presence also centers the
  *   title, per spec.
@@ -16,6 +20,7 @@ import MIconButton from './MIconButton.vue'
 import { useLocale } from '../composables/useLocale'
 import { useScrollLock } from '../composables/_useScrollLock'
 import { useEscapeStack } from '../composables/_useEscapeStack'
+import { focusableIn, useFocusTrap } from '../composables/_useFocusTrap'
 
 const props = withDefaults(
   defineProps<{
@@ -109,6 +114,17 @@ useEscapeStack(() => props.modelValue, close)
 
 const titleId = `m3-dialog-${useId()}`
 
+// Focus moves into the dialog when it opens (an `autofocus` element, else the first control that isn't the close
+// button, else the close button, else the surface), Tab stays inside, and closing returns focus to the opener
+const surfaceEl = ref<HTMLElement>()
+useFocusTrap(() => surfaceEl.value, () => props.modelValue, {
+  initialFocus: () => {
+    const root = surfaceEl.value
+    if (!root) return null
+    return root.querySelector<HTMLElement>('[autofocus], [data-autofocus]') ?? focusableIn(root).find((el) => !el.closest('[data-dialog-close]'))
+  },
+})
+
 watch(
   () => props.modelValue,
   async (open) => {
@@ -149,6 +165,7 @@ onUnmounted(() => {
         @click.self="close"
       >
         <div
+          ref="surfaceEl"
           v-bind="$attrs"
           class="dialog-box m3-dialog-surface flex min-w-[280px] w-full flex-col"
           :class="sizeClasses"
@@ -183,7 +200,7 @@ onUnmounted(() => {
                 can silently lose to that internal `relative` instead of overriding it.
               -->
               <div v-if="closable && !persistent" class="absolute end-4 top-4">
-                <MIconButton icon="close" :label="closeLabel ?? locale.close" @click="close" />
+                <MIconButton icon="close" :label="closeLabel ?? locale.close" data-dialog-close @click="close" />
               </div>
               <!--
                 Icon slot: M3 AlertDialog's optional `icon` param (IconColor=Secondary,
@@ -231,6 +248,7 @@ onUnmounted(() => {
     <Transition v-else name="m3-dialog-fs" appear>
       <div
         v-if="modelValue"
+        ref="surfaceEl"
         v-bind="$attrs"
         class="dialog-fs m3-dialog-fs-surface fixed inset-0 z-50 flex flex-col"
         role="dialog"
@@ -243,7 +261,7 @@ onUnmounted(() => {
           <slot />
         </div>
         <div v-else class="flex h-14 shrink-0 items-center gap-2 px-2">
-          <MIconButton v-if="!persistent" icon="close" :label="closeLabel ?? locale.close" @click="close" />
+          <MIconButton v-if="!persistent" icon="close" :label="closeLabel ?? locale.close" data-dialog-close @click="close" />
           <h2 :id="titleId" class="flex-1 text-title-large font-medium text-on-surface">
             <slot name="title">{{ title }}</slot>
           </h2>

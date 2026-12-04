@@ -27,6 +27,8 @@ export interface M3Locale {
   collapse: string
   /** Clears a field's value (the × at its end) */
   clear: string
+  increase: string
+  decrease: string
   columns: string
   exportCsv: string
   noGroup: string
@@ -215,6 +217,11 @@ export interface M3Locale {
   paginationPage: string
   previousPage: string
   nextPage: string
+  firstPage: string
+  lastPage: string
+  goToPage: string
+  pagination: string
+  opensInNewTab: string
   carousel: string
   carouselItem: string
   /** MSparkline's summary for screen readers: {first}, {last}, {min}, {max} */
@@ -956,6 +963,8 @@ export const defaultLocale: M3Locale = {
   expand: 'Expand',
   collapse: 'Collapse',
   clear: 'Clear',
+  increase: 'Increase',
+  decrease: 'Decrease',
   columns: 'Columns',
   exportCsv: 'Export CSV',
   noGroup: 'No group',
@@ -1122,6 +1131,11 @@ export const defaultLocale: M3Locale = {
   paginationPage: 'Page {page} of {pages}',
   previousPage: 'Previous page',
   nextPage: 'Next page',
+  firstPage: 'First page',
+  lastPage: 'Last page',
+  goToPage: 'Page {page}',
+  pagination: 'Pagination',
+  opensInNewTab: 'opens in a new tab',
   carousel: 'Carousel',
   carouselItem: '{index} of {count}',
   sparklineSummary: 'From {first} to {last}, low {min}, high {max}',
@@ -1742,6 +1756,66 @@ export const M3_LOCALE_KEY: InjectionKey<MaybeRef<Partial<M3Locale>>> = Symbol('
 const appLocale = shallowRef<{ locale: MaybeRef<Partial<M3Locale>> } | null>(null)
 
 /** @internal Called by `createM3UI()`; not exported from the package. */
+/**
+ * Fills a locale string's placeholders: `{name}` takes `vars.name`, and a plural block
+ * `{count, plural, one {# file} few {# files} other {# files}}` picks the form `Intl.PluralRules` gives for `lang`
+ * (`zero`, `one`, `two`, `few`, `many`, `other`, or an exact `=0`), with `#` standing for the number. Strings without
+ * a plural block work as before, so a locale only needs them where its grammar does (Polish, Arabic…).
+ */
+export function formatMessage(template: string, vars: Record<string, string | number> = {}, lang = 'en'): string {
+  let out = ''
+  let i = 0
+  while (i < template.length) {
+    const open = template.indexOf('{', i)
+    if (open < 0) { out += template.slice(i); break }
+    out += template.slice(i, open)
+    const close = matchingBrace(template, open)
+    if (close < 0) { out += template.slice(open); break }
+    const inner = template.slice(open + 1, close)
+    const plural = /^\s*(\w+)\s*,\s*plural\s*,(.*)$/s.exec(inner)
+    if (plural) out += pluralForm(plural[1]!, plural[2]!, vars, lang)
+    else {
+      const name = inner.trim()
+      out += name in vars ? String(vars[name]) : template.slice(open, close + 1)
+    }
+    i = close + 1
+  }
+  return out
+}
+
+function matchingBrace(s: string, open: number) {
+  let depth = 0
+  for (let k = open; k < s.length; k++) {
+    if (s[k] === '{') depth++
+    else if (s[k] === '}' && --depth === 0) return k
+  }
+  return -1
+}
+
+const pluralRules = new Map<string, Intl.PluralRules>()
+function pluralForm(name: string, body: string, vars: Record<string, string | number>, lang: string) {
+  const raw = vars[name]
+  const n = typeof raw === 'number' ? raw : Number(raw)
+  const forms = new Map<string, string>()
+  const re = /\s*(=\d+|\w+)\s*\{/g
+  let m: RegExpExecArray | null
+  while ((m = re.exec(body))) {
+    const start = m.index + m[0].length - 1
+    const end = matchingBrace(body, start)
+    if (end < 0) break
+    forms.set(m[1]!, body.slice(start + 1, end))
+    re.lastIndex = end + 1
+  }
+  let rules = pluralRules.get(lang)
+  if (!rules) {
+    try { rules = new Intl.PluralRules(lang) } catch { rules = new Intl.PluralRules('en') }
+    pluralRules.set(lang, rules)
+  }
+  const text = forms.get(`=${n}`) ?? forms.get(Number.isNaN(n) ? 'other' : rules.select(n)) ?? forms.get('other') ?? ''
+  // Inner placeholders ({name} inside a form) are filled too; # is the number as given
+  return formatMessage(text.replace(/#/g, String(raw ?? '')), vars, lang)
+}
+
 export function __setAppLocale(locale: MaybeRef<Partial<M3Locale>> | null) {
   appLocale.value = locale ? { locale } : null
 }

@@ -10,6 +10,7 @@
  * @event after-close The close animation finished (the content is unmounted after it with `unmountOnClose`)
  */
 import { onBeforeUnmount, ref, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 
 const props = withDefaults(
   defineProps<{
@@ -28,7 +29,7 @@ const emit = defineEmits<{ 'after-open': []; 'after-close': [] }>()
 const rendered = ref(props.open || !props.unmountOnClose)
 let fallback: ReturnType<typeof setTimeout> | undefined
 
-const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const reduced = () => shouldReduceMotion()
 
 function settle() {
   clearTimeout(fallback)
@@ -88,4 +89,9 @@ onBeforeUnmount(() => clearTimeout(fallback))
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-collapse {
+  transition: none;
+}
+
 </style>

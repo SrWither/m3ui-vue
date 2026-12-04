@@ -11,7 +11,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import MSegmentedButton from './MSegmentedButton.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { diffLines, diffStats, diffWords, type DiffLine, type DiffPart } from '../composables/textDiff'
 
 const props = withDefaults(
@@ -178,7 +178,7 @@ const modeOptions = computed(() => [
             <tr v-if="r.kind === 'fold'">
               <td :colspan="lineNumbers ? 4 : 2" class="p-0">
                 <button type="button" class="w-full cursor-pointer bg-surface-container px-4 py-1 text-left font-sans text-label-medium text-primary hover:bg-surface-container-high" @click="unfold(r.id)">
-                  ⋯ {{ t.diffUnchanged.replace('{n}', String(r.count)) }}
+                  ⋯ {{ formatMessage(t.diffUnchanged, { n: String(r.count) }, t.lang) }}
                 </button>
               </td>
             </tr>
@@ -210,7 +210,7 @@ const modeOptions = computed(() => [
             <tr v-if="r.kind === 'fold'">
               <td :colspan="lineNumbers ? 4 : 2" class="p-0">
                 <button type="button" class="w-full cursor-pointer bg-surface-container px-4 py-1 text-left font-sans text-label-medium text-primary hover:bg-surface-container-high" @click="unfold(r.id)">
-                  ⋯ {{ t.diffUnchanged.replace('{n}', String(r.count)) }}
+                  ⋯ {{ formatMessage(t.diffUnchanged, { n: String(r.count) }, t.lang) }}
                 </button>
               </td>
             </tr>

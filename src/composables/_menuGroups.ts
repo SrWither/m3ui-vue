@@ -1,4 +1,4 @@
-import { Fragment, type VNode } from 'vue'
+import { Fragment, type FunctionalComponent, type VNode, type VNodeChild } from 'vue'
 import MMenuDivider from '../components/MMenuDivider.vue'
 
 function flattenVNodes(vnodes: VNode[]): VNode[] {
@@ -29,3 +29,12 @@ export function splitMenuGroups(vnodes: VNode[]): VNode[][] {
   }
   return result.filter((g) => g.length > 0)
 }
+
+/**
+ * Renders VNodes built elsewhere (a menu group, a push submenu's header or content). A stable component type: an
+ * inline `<component :is="() => nodes" />` is a new function on every render, so Vue treats it as a different
+ * component each time and unmounts and re-creates everything inside it (items lost focus and DOM identity on any
+ * re-render of the menu).
+ */
+export const RenderNodes: FunctionalComponent<{ nodes?: () => VNodeChild }> = (props) => (props.nodes?.() ?? null) as VNode | null
+RenderNodes.props = ['nodes']

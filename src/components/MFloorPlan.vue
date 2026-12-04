@@ -114,7 +114,7 @@ export interface FloorStatus {
  * @event move Tables moved by a drag or the arrows, with their new positions (`{ id, x, y }[]`), to save them
  */
 import { computed, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { FLOOR_PLAN_KEY, type FloorItemKind, type FloorPlanContext } from '../composables/useFloorPlan'
 import MIcon from './MIcon.vue'
 
@@ -1846,7 +1846,7 @@ const measureLabels = computed(() => {
   return out
 })
 const ariaOf = (p: (typeof placed.value)[number]) =>
-  [p.t.label, p.status?.label, p.t.seats ? locale.floorSeats.replace('{n}', String(p.t.seats)) : '', p.t.badge !== undefined ? String(p.t.badge) : '', overlapping.value.has(p.t.id) ? locale.floorOverlaps : ''].filter(Boolean).join(', ')
+  [p.t.label, p.status?.label, p.t.seats ? formatMessage(locale.floorSeats, { n: String(p.t.seats) }, locale.lang) : '', p.t.badge !== undefined ? String(p.t.badge) : '', overlapping.value.has(p.t.id) ? locale.floorOverlaps : ''].filter(Boolean).join(', ')
 // A radial gradient draws its dot in the middle of each tile: moved back half a tile so the dots sit on the points
 const gridStyle = computed(() => {
   if (!props.editable || !props.showGrid || !props.grid) return {}
@@ -2146,7 +2146,7 @@ const gridStyle = computed(() => {
           ...(p.t.activeSeats?.includes(i + 1) && seatTaken(p.status)),
         }"
         :data-seat="i + 1"
-        :aria-label="seatNumbers ? locale.floorSeatN.replace('{n}', String(i + 1)) : undefined"
+        :aria-label="seatNumbers ? formatMessage(locale.floorSeatN, { n: String(i + 1) }, locale.lang) : undefined"
         @click="seatNumbers && !editable && emit('seat-click', outerOf(p.t), i + 1, $event)"
       >
         <span

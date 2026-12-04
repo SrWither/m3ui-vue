@@ -12,7 +12,7 @@ import { computed, ref } from 'vue'
 import MMenu from './MMenu.vue'
 import MIcon from './MIcon.vue'
 import MEmojiSelector from './MEmojiSelector.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
 import { vTooltip } from '../directives/vTooltip'
 
@@ -76,7 +76,7 @@ function pick(emoji: string) {
   if (list.value.find((r) => r.emoji === emoji)?.reacted) return
   toggle(emoji)
 }
-const chipLabel = (r: Reaction) => t.reactionCount.replace('{emoji}', r.emoji).replace('{count}', String(r.count))
+const chipLabel = (r: Reaction) => formatMessage(t.reactionCount, { emoji: r.emoji, count: String(r.count) }, t.lang)
 </script>
 
 <template>

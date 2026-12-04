@@ -191,4 +191,11 @@ const detailHidden = computed(() => (!twoPane.value && (!props.showDetail || ext
     transition: visibility 0s;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-ld-pane,
+:root[data-m3-motion='reduce'] .m3-ld-list-hidden,
+:root[data-m3-motion='reduce'] .m3-ld-detail-hidden {
+  transition: visibility 0s;
+}
+
 </style>

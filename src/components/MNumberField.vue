@@ -2,6 +2,9 @@
 /**
  * A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`,
+ * `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`.
+ *
  * @event update:modelValue Emitted on every change — typing, stepper clicks, or arrow keys — powers v-model
  * @event debounced Emitted debounce ms after the user stops typing (only when debounce > 0). Stepper
  *   clicks/arrow keys still emit instantly
@@ -10,10 +13,16 @@ import { computed, ref, useId } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
+import { useLocale } from '../composables/useLocale'
 import MIconButton from './MIconButton.vue'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useDebounce } from '../composables/useDebounce'
 import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
+
+defineOptions({ inheritAttrs: false })
+
+const locale = useLocale()
 
 const props = withDefaults(
   defineProps<{
@@ -42,7 +51,7 @@ const props = withDefaults(
     validateOn?: ValidateOn
     /** Wait this long (ms) after the value stops changing before re-checking (one request for an async rule, not one per key). Defaults to its `MForm`'s */
     validateDebounce?: number
-    /** The key of this field in its `MForm`'s values, errors and schema */
+    /** Native `name`; also the key of this field in its `MForm`'s values, errors and schema */
     name?: string
     /** Hint text */
     hint?: string
@@ -95,7 +104,13 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
   emit('blur')
 })
 
-const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+const autoId = useId()
+const id = computed(() => attrId() ?? autoId)
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 const fieldBgEl = ref<HTMLElement | null>(null)
 const inputEl = ref<HTMLInputElement | null>(null)
 const { resolvedFieldBg } = useFieldBg(fieldBgEl, () => props.fieldBg)
@@ -205,7 +220,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut" v-bind="rootAttrs()">
     <div
       ref="fieldBgEl"
       class="relative"
@@ -225,10 +240,12 @@ defineExpose({
 
       <input
         ref="inputEl"
+        v-bind="inputAttrs()"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         :id="id"
         type="number"
+        :name="name"
         :value="modelValue ?? ''"
         :disabled="isDisabled"
         :required="required"
@@ -247,8 +264,8 @@ defineExpose({
       </label>
 
       <div v-if="stepper" class="absolute end-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
-        <MIconButton icon="remove" label="Decrease" :size="32" :disabled="isDisabled || (min !== undefined && (modelValue ?? 0) <= min)" @click="decrement" />
-        <MIconButton icon="add" label="Increase" :size="32" :disabled="isDisabled || (max !== undefined && (modelValue ?? 0) >= max)" @click="increment" />
+        <MIconButton icon="remove" :label="locale.decrease" :size="32" :disabled="isDisabled || (min !== undefined && (modelValue ?? 0) <= min)" @click="decrement" />
+        <MIconButton icon="add" :label="locale.increase" :size="32" :disabled="isDisabled || (max !== undefined && (modelValue ?? 0) >= max)" @click="increment" />
       </div>
     </div>
 

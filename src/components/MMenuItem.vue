@@ -17,7 +17,7 @@
  */
 import { vRipple } from '../directives/vRipple'
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch, type VNode } from 'vue'
-import { splitMenuGroups } from '../composables/_menuGroups'
+import { splitMenuGroups, RenderNodes } from '../composables/_menuGroups'
 import MIcon from './MIcon.vue'
 import { isRtl } from '../composables/_rtl'
 import { FAST_EFFECTS, FAST_SPATIAL, useSpring } from '../composables/_useSpring'
@@ -314,7 +314,7 @@ function onSubPointerLeave(e: PointerEvent) {
             <div v-if="subGrouped" class="flex flex-col gap-1 px-1.5">
               <div v-for="(group, i) in subGroups" :key="i" class="rounded-lg shadow-elevation-2">
                 <div class="overflow-hidden rounded-lg" :class="panelBg">
-                  <component :is="() => group" />
+                  <RenderNodes :nodes="() => group" />
                 </div>
               </div>
             </div>

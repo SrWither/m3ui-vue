@@ -98,7 +98,7 @@ export type PdfZoom = number | 'fit-width' | 'fit-page'
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { usePdf, type PdfDocument, type PdfSource } from '../composables/usePdf'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import PdfPageView from './_MPdfPage.vue'
 import MIconButton from './MIconButton.vue'
 import MIcon from './MIcon.vue'
@@ -472,7 +472,7 @@ function closeSearch() {
   matchIndex.value = -1
 }
 const matchText = computed(() =>
-  !query.value.trim() ? '' : searching.value ? '…' : matches.value.length ? locale.pdfMatchCount.replace('{current}', String(matchIndex.value + 1)).replace('{total}', String(matches.value.length)) : locale.pdfNoMatches,
+  !query.value.trim() ? '' : searching.value ? '…' : matches.value.length ? formatMessage(locale.pdfMatchCount, { current: String(matchIndex.value + 1), total: String(matches.value.length) }, locale.lang) : locale.pdfNoMatches,
 )
 
 // ── Side panel: thumbnails and outline ──────────────────────────────────────────────────────────────────
@@ -1088,7 +1088,7 @@ const TOOLS = computed(() => [
           <button
             v-if="annotate && pdf.doc.value && !editing"
             type="button"
-            class="absolute right-4 bottom-4 flex size-14 cursor-pointer items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-elevation-3 transition-shadow outline-none hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-primary"
+            class="absolute right-4 bottom-4 flex size-14 cursor-pointer items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-elevation-3 transition-shadow outline-none hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-secondary"
             :aria-label="locale.pdfAnnotate"
             @click="openEditing"
           ><MIcon name="edit" :size="24" /></button>
@@ -1110,7 +1110,7 @@ const TOOLS = computed(() => [
                 v-for="c in colors"
                 :key="c"
                 type="button"
-                class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                 :aria-label="`${locale.pdfColor} ${c}`"
                 :aria-pressed="color === c"
                 @click="color = c"
@@ -1125,9 +1125,9 @@ const TOOLS = computed(() => [
                   v-for="w in inkWidths"
                   :key="w"
                   type="button"
-                  class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-primary"
+                  class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
                   :class="inkWidth === w && 'bg-secondary-container'"
-                  :aria-label="locale.pdfInkWidth.replace('{n}', String(w))"
+                  :aria-label="formatMessage(locale.pdfInkWidth, { n: String(w) }, locale.lang)"
                   :aria-pressed="inkWidth === w"
                   @click="inkWidth = w"
                 >
@@ -1171,7 +1171,7 @@ const TOOLS = computed(() => [
             v-for="c in colors"
             :key="c"
             type="button"
-            class="flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            class="flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             :aria-label="`${locale.pdfColor} ${c}`"
             :aria-pressed="selectedAnnotation.color === c"
             @click="update(selectedAnnotation!.id, { color: c })"

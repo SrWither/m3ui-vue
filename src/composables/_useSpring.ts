@@ -1,20 +1,26 @@
 // A set of numbers (corner radii, sizes...) that springs toward a target, written to the DOM once per
 // frame through `apply`. Same integration as the rest of the library (semi-implicit Euler), in fixed 4ms
 // substeps so a stiff spring stays stable on a dropped frame. `useSpring` is public (index.ts, with the
-// motion tokens); the constants below are the library's internal shorthands for the Standard scheme.
+// motion tokens); the constants below are the library's internal shorthands for the app's scheme.
 import { onMounted, onUnmounted, watch } from 'vue'
-import { cubicBezier, motionSprings, type SpringSpec } from './motion'
+import { appSprings, cubicBezier, type SpringSpec } from './motion'
 
 export type { SpringSpec }
 
-/** MotionSchemeKeyTokens.FastSpatial in the Standard scheme (StandardMotionTokens.SpringFastSpatial*) */
-export const FAST_SPATIAL: SpringSpec = motionSprings.standard.fastSpatial
-/** MotionSchemeKeyTokens.FastEffects in the Standard scheme */
-export const FAST_EFFECTS: SpringSpec = motionSprings.standard.fastEffects
-/** MotionSchemeKeyTokens.DefaultEffects in the Standard scheme */
-export const DEFAULT_EFFECTS: SpringSpec = motionSprings.standard.defaultEffects
-/** MotionSchemeKeyTokens.DefaultSpatial in the Standard scheme */
-export const DEFAULT_SPATIAL: SpringSpec = motionSprings.standard.defaultSpatial
+// Read through getters, so a spring picks up the app's motion scheme (createM3UI({ motionScheme })) when it runs
+// rather than when this module loads
+const live = (name: keyof ReturnType<typeof appSprings>): SpringSpec => ({
+  get dampingRatio() { return appSprings()[name].dampingRatio },
+  get stiffness() { return appSprings()[name].stiffness },
+})
+/** MotionSchemeKeyTokens.FastSpatial in the app's scheme (Standard unless createM3UI picks Expressive) */
+export const FAST_SPATIAL: SpringSpec = live('fastSpatial')
+/** MotionSchemeKeyTokens.FastEffects (the same in both schemes) */
+export const FAST_EFFECTS: SpringSpec = live('fastEffects')
+/** MotionSchemeKeyTokens.DefaultEffects (the same in both schemes) */
+export const DEFAULT_EFFECTS: SpringSpec = live('defaultEffects')
+/** MotionSchemeKeyTokens.DefaultSpatial in the app's scheme */
+export const DEFAULT_SPATIAL: SpringSpec = live('defaultSpatial')
 
 const SUBSTEP = 0.004
 

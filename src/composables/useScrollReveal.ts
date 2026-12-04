@@ -1,5 +1,5 @@
 import { getCurrentInstance, onBeforeUnmount, toValue, watch, type MaybeRefOrGetter } from 'vue'
-import { motionSprings } from './motion'
+import { getMotionScheme, motionSprings } from './motion'
 import { playSamples, prefersReducedMotion, sampleSpring } from './_springAnimation'
 
 /** How an element enters: from below, from a side, growing, or only fading. */
@@ -20,7 +20,7 @@ export interface ScrollRevealOptions {
   threshold?: number
   /** Grows or shrinks the area that counts as visible, like IntersectionObserver's `rootMargin` (default `'0px'`) */
   rootMargin?: string
-  /** Motion scheme of the springs: `'standard'` (default) or `'expressive'` (a little bounce) */
+  /** Motion scheme of the springs: `'standard'` or `'expressive'` (a little bounce). Defaults to the app's (createM3UI's `motionScheme`) */
   scheme?: 'standard' | 'expressive'
   /** Pace: M3's fast, default or slow springs (default `'default'`); slow suits large, calm entrances */
   speed?: 'fast' | 'default' | 'slow'
@@ -43,7 +43,7 @@ const hiddenStyle = (o: ReturnType<(typeof OFFSET)[RevealEffect]>) =>
  * entering together cascade by `stagger`.
  */
 export function createReveal(options: ScrollRevealOptions = {}) {
-  const { effect = 'fade-up', distance = 24, delay = 0, stagger = 60, once = true, threshold = 0.15, rootMargin = '0px', scheme = 'standard', speed = 'default' } = options
+  const { effect = 'fade-up', distance = 24, delay = 0, stagger = 60, once = true, threshold = 0.15, rootMargin = '0px', scheme = getMotionScheme(), speed = 'default' } = options
   const offset = OFFSET[effect](distance)
   const springs = motionSprings[scheme]
   const shown = new WeakSet<Element>()

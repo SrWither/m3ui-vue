@@ -22,9 +22,25 @@ const props = withDefaults(defineProps<{
   label?: string
   /** Mirror the glyph in a right-to-left layout. By default, only the directional icons in `MIRRORED_ICONS` are */
   mirror?: boolean
+  /** Stroke weight, the font's `wght` axis: 100 (thin) to 700 (bold); 400 is the default */
+  weight?: number
+  /** Grade, the `GRAD` axis: -50 (lighter, for light icons on dark) to 200 (heavier, for emphasis); 0 is the default */
+  grade?: number
+  /** Optical size, the `opsz` axis (20–48): the stroke tuned for that size. Defaults to follow `size` */
+  opticalSize?: number
 }>(), { size: 24, filled: false, mirror: undefined })
 
 const mirrored = computed(() => props.mirror ?? MIRRORED_ICONS.has(props.name))
+
+// Only the axes that were set: an axis left out keeps the font's own default (and opsz follows the font size)
+const variation = computed(() => {
+  const axes: string[] = []
+  if (props.filled) axes.push(`'FILL' 1`)
+  if (props.weight != null) axes.push(`'wght' ${props.weight}`)
+  if (props.grade != null) axes.push(`'GRAD' ${props.grade}`)
+  if (props.opticalSize != null) axes.push(`'opsz' ${props.opticalSize}`)
+  return axes.length ? axes.join(', ') : undefined
+})
 </script>
 
 <template>
@@ -34,6 +50,6 @@ const mirrored = computed(() => props.mirror ?? MIRRORED_ICONS.has(props.name))
     :role="label ? 'img' : undefined"
     :aria-label="label"
     :aria-hidden="label ? undefined : 'true'"
-    :style="{ fontSize: `${size}px`, fontVariationSettings: filled ? `'FILL' 1` : undefined }"
+    :style="{ fontSize: `${size}px`, fontVariationSettings: variation }"
   >{{ name }}</span>
 </template>

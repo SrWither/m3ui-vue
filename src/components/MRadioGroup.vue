@@ -13,6 +13,8 @@ import type { ValidateOn, ValidationRule } from '../composables/validation'
 interface Option {
   label: string
   value: unknown
+  /** Supporting text under the option's label */
+  description?: string
   disabled?: boolean
 }
 
@@ -102,6 +104,7 @@ defineExpose({
         :model-value="modelValue"
         :value="opt.value"
         :label="opt.label"
+        :description="opt.description"
         :color="color"
         :disabled="isDisabled || !!opt.disabled"
         @update:model-value="emit('update:modelValue', $event)"

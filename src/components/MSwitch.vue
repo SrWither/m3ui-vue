@@ -3,15 +3,21 @@
  * A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the
  * thumb across: on release it settles to the side it's closer to (or the side it was flung toward).
  *
+ * Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native
+ * listeners) goes on the native `<input>`.
+ *
  * @event update:modelValue Emitted with the new on/off state.
  * @event blur Emitted when the switch loses focus
  */
 import { computed, ref } from 'vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { isRtl } from '../composables/_rtl'
 import { vRipple } from '../directives/vRipple'
 import MIcon from './MIcon.vue'
 import { useFieldValidation } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
+
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
@@ -21,6 +27,8 @@ const props = withDefaults(
     disabled?: boolean
     /** Label text */
     label?: string
+    /** Supporting text under the label (M3 list-style two-line control); screen readers read it as the description */
+    description?: string
     /** Track/thumb color when on */
     color?: 'primary' | 'secondary' | 'tertiary' | 'error'
     /** Shows a check icon in the thumb while on. Set to `false` for M3's plain switch without an icon. */
@@ -70,6 +78,13 @@ const validation = useFieldValidation({
 /** Its own `disabled` or its MForm's */
 const isDisabled = validation.disabled
 const { hasError, message: errorMessage, messageId } = validation
+const descId = `${messageId}-desc`
+
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+// Ours (the error message) plus any the consumer passed
+function describedBy() {
+  return [props.description ? descId : '', errorMessage.value ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 
 // Same 4 named colors as MRadio/MCheckbox's color prop.
 const trackClasses: Record<string, string> = {
@@ -231,10 +246,10 @@ defineExpose({
 </script>
 
 <template>
-  <label
+  <label v-bind="rootAttrs()"
     v-ripple="{ disabled: isDisabled, layer: () => rippleEl, centered: true }"
     class="group inline-flex gap-3 select-none"
-    :class="[isDisabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer', errorMessage ? 'items-start' : 'items-center']"
+    :class="[isDisabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer', errorMessage || description ? 'items-start' : 'items-center']"
     @pointerdown="onPointerDown"
     @pointerup="onPointerEnd"
     @pointerleave="onPointerEnd"
@@ -251,6 +266,7 @@ defineExpose({
         @pointercancel="onTrackPointerCancel"
       >
         <input
+        v-bind="inputAttrs()"
           type="checkbox"
           class="peer sr-only"
           :checked="modelValue"
@@ -260,7 +276,7 @@ defineExpose({
           :name="name"
           :required="required"
           :aria-invalid="hasError || undefined"
-          :aria-describedby="errorMessage ? messageId : undefined"
+          :aria-describedby="describedBy()"
           @change="emit('update:modelValue', !modelValue)"
           @blur="validation.onBlur(); emit('blur', $event)"
         />
@@ -305,8 +321,9 @@ defineExpose({
         </span>
       </span>
     </span>
-    <span v-if="label || errorMessage" class="flex flex-col" :class="errorMessage && 'pt-1'">
+    <span v-if="label || description || errorMessage" class="flex flex-col" :class="(errorMessage || description) && 'pt-1'">
       <span v-if="label" class="text-body-large text-on-surface">{{ label }}<span v-if="required" class="text-error">&nbsp;*</span></span>
+      <span v-if="description" :id="descId" class="text-body-medium text-on-surface-variant">{{ description }}</span>
       <!-- M3's switch has no error state: only the message says so -->
       <span v-if="errorMessage" :id="messageId" role="alert" class="text-body-small text-error">{{ errorMessage }}</span>
     </span>

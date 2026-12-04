@@ -2,6 +2,9 @@
 /**
  * A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`,
+ * `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`.
+ *
  * @event update:modelValue Emitted on every keystroke — powers v-model
  * @event debounced Emitted debounce ms after the user stops typing (only when debounce > 0)
  */
@@ -9,6 +12,7 @@ import { computed, ref, useId, watch } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useDebounce } from '../composables/useDebounce'
 import { useLocale } from '../composables/useLocale'
@@ -26,6 +30,8 @@ const PRESETS: Record<MaskPreset, string> = {
   cnpj: '##.###.###/####-##',
   zip: '#####-####',
 }
+
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
@@ -101,7 +107,13 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
   emit('blur')
 })
 
-const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+const autoId = useId()
+const id = computed(() => attrId() ?? autoId)
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 const fieldBgEl = ref<HTMLElement | null>(null)
 const { resolvedFieldBg } = useFieldBg(fieldBgEl, () => props.fieldBg)
 const inputEl = ref<HTMLInputElement | null>(null)
@@ -228,7 +240,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut" v-bind="rootAttrs()">
     <div
       ref="fieldBgEl"
       class="relative"
@@ -249,8 +261,9 @@ defineExpose({
       <input
         :id="id"
         ref="inputEl"
+        v-bind="inputAttrs()"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         type="text"
         inputmode="numeric"
         :value="modelValue"

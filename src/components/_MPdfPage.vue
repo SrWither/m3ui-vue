@@ -443,7 +443,7 @@ defineExpose({ root, currentHit })
       <button
         v-if="'x' in s"
         type="button"
-        class="m3-pdf-note absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full shadow-elevation-2 outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        class="m3-pdf-note absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full shadow-elevation-2 outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         :class="{ 'ring-2 ring-primary': s.a.id === selectedId }"
         :style="{ left: `${s.x}px`, top: `${s.y}px`, backgroundColor: s.a.color }"
         :aria-label="s.a.text || 'Note'"

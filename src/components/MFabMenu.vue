@@ -184,4 +184,11 @@ function handleItemClick(item: FabMenuItem, close: () => void) {
     transition: none;
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-fabmenu-item-inner,
+:root[data-m3-motion='reduce'] .m3-fabmenu-item-enter-active,
+:root[data-m3-motion='reduce'] .m3-fabmenu-item-leave-active {
+  transition: none;
+}
+
 </style>

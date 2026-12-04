@@ -4,6 +4,7 @@
  *
  * @slot default The button's label.
  */
+import { inkFor, parseHex } from '../composables/_colorUtils'
 import { computed } from 'vue'
 import MSpinner from './MSpinner.vue'
 import MIcon from './MIcon.vue'
@@ -19,7 +20,8 @@ const props = withDefaults(
     /**
      * Named semantic color ('primary' | 'error') OR any CSS color string
      * ('red', '#e91e63', 'oklch(0.6 0.2 0)', …).
-     * When a CSS color is passed, --color-primary is overridden for this button.
+     * When a CSS color is passed, --color-primary is overridden for this button; its text is black or white by
+     * contrast for a hex color, white for any other form (set `contentColor` to choose).
      */
     color?: string
     /** HTML button type */
@@ -80,9 +82,15 @@ const customStyle = computed(() => {
   if (!isCustomColor.value) return undefined
   return {
     '--color-primary': props.color,
-    '--color-on-primary': '#ffffff',
-    '--color-primary-container': props.color + '33',
+    // Black or white by contrast when the color is a hex literal; white otherwise (set contentColor to override)
+    '--color-on-primary': parseHex(props.color!) ? inkFor(props.color!) : '#ffffff',
+    // color-mix, not a hex alpha suffix: works with any CSS color (rgb(), a name, var(--x)…)
+    '--color-primary-container': `color-mix(in srgb, ${props.color} 20%, transparent)`,
     '--color-on-primary-container': props.color,
+    // The tonal variant draws with the secondary container: point it at the same tint, or a custom color never
+    // reached tonal buttons at all
+    '--color-secondary-container': `color-mix(in srgb, ${props.color} 20%, transparent)`,
+    '--color-on-secondary-container': props.color,
   }
 })
 
@@ -96,11 +104,16 @@ const style = computed(() => {
   return { ...customStyle.value, color: ROLE.test(c) ? `var(--color-${c})` : c }
 })
 
+// M3's minimum touch target (minimumInteractiveComponentSize, 48dp): on a touch screen (pointer: coarse) an invisible
+// box centered on the button, so the 32px and 40px sizes still take a 48px tap. Not with a mouse: there it would only
+// widen the hover and overlap neighbors in dense toolbars. Needs the button not to clip (no overflow-hidden): the state layer
+// rounds itself instead, and the ripple clips in its own layer.
 const base =
   'relative inline-flex items-center justify-center font-medium ' +
-  'whitespace-nowrap overflow-hidden transition-[box-shadow,background-color,color] duration-150 select-none cursor-pointer ' +
+  'whitespace-nowrap transition-[box-shadow,background-color,color] duration-150 select-none cursor-pointer ' +
+  "pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-12 pointer-coarse:after:min-w-12 " +
   'disabled:cursor-not-allowed disabled:shadow-none disabled:text-on-surface/38 ' +
-  "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
+  "before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
   'enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]'
 

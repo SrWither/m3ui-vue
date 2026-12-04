@@ -9,7 +9,7 @@
  */
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import MIcon from './MIcon.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { isRtl, logicalKey } from '../composables/_rtl'
 
 export interface SimpleCarouselItem {
@@ -340,7 +340,7 @@ defineExpose({
         v-for="p in totalPages"
         :key="p"
         type="button"
-        :aria-label="locale.carouselItem.replace('{index}', String(p)).replace('{count}', String(totalPages))"
+        :aria-label="formatMessage(locale.carouselItem, { index: String(p), count: String(totalPages) }, locale.lang)"
         :aria-current="(p - 1) === activePage || undefined"
         class="h-2 cursor-pointer rounded-full transition-all duration-300"
         :class="(p - 1) === activePage ? 'w-5 bg-on-surface' : 'w-2 bg-on-surface/30 hover:bg-on-surface/50'"

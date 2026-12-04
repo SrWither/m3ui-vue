@@ -8,6 +8,7 @@ import MReactions from './MReactions.vue'
 import CommentComposer from './_MCommentComposer.vue'
 import { COMMENT_THREAD_KEY, type CommentItem } from './_commentThread'
 import { vRipple } from '../directives/vRipple'
+import { formatMessage } from '../composables/useLocale'
 
 defineOptions({ name: 'MComment' })
 
@@ -38,7 +39,7 @@ const initials = computed(() => {
 // @mentions in the text stand out
 const pieces = computed(() => props.comment.text.split(/(@[\p{L}\p{N}_.-]+)/u).map((text) => ({ text, mention: text.startsWith('@') })))
 const showRepliesLabel = computed(() =>
-  replies.value.length === 1 ? t.commentShowReply : t.commentShowReplies.replace('{count}', String(replies.value.length)),
+  replies.value.length === 1 ? t.commentShowReply : formatMessage(t.commentShowReplies, { count: String(replies.value.length) }, t.lang),
 )
 
 function startReply() {
@@ -113,7 +114,7 @@ function startReply() {
       <CommentComposer
         v-if="replying"
         class="mt-2"
-        :label="t.commentReplyTo.replace('{name}', comment.author.name)"
+        :label="formatMessage(t.commentReplyTo, { name: comment.author.name }, t.lang)"
         :submit-label="t.commentSend"
         :mention-sources="ctx.mentionSources.value"
         cancelable

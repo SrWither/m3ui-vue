@@ -59,7 +59,7 @@ import MRadio from './MRadio.vue'
 import MCheckbox from './MCheckbox.vue'
 import MIconButton from './MIconButton.vue'
 import MButton from './MButton.vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import { vRipple } from '../directives/vRipple'
 
 const locale = useLocale()
@@ -184,9 +184,9 @@ function rule(g: ProductOptionGroup): { text: string; ok: boolean; required: boo
   const min = g.min ?? 0
   const max = g.max
   let text: string
-  if (min > 0 && max === min) text = locale.configChooseExactly.replace('{n}', String(min))
-  else if (min > 0) text = locale.configChooseAtLeast.replace('{n}', String(min))
-  else if (max !== undefined) text = locale.configChooseUpTo.replace('{n}', String(max))
+  if (min > 0 && max === min) text = formatMessage(locale.configChooseExactly, { n: String(min) }, locale.lang)
+  else if (min > 0) text = formatMessage(locale.configChooseAtLeast, { n: String(min) }, locale.lang)
+  else if (max !== undefined) text = formatMessage(locale.configChooseUpTo, { n: String(max) }, locale.lang)
   else text = locale.configOptional
   return { text, ok: n >= min && (max === undefined || n <= max), required: min > 0 }
 }

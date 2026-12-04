@@ -6,6 +6,9 @@
  * provider. Pasting or typing a full international number (`+34...`, `0034...`) switches the country. Without a
  * `country`, it starts on the region of the app's locale (es-AR → Argentina). Filled or outlined, like MTextField.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`,
+ * `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`.
+ *
  * @slot flag Replaces the flag emoji (on the button and in the list), e.g. with an image set that also shows on
  *   Windows, which has no flag emoji; receives `iso2`
  * @event update:modelValue Emitted with the number in E.164, or null when empty — powers v-model
@@ -17,6 +20,7 @@ import { computed, inject, nextTick, onBeforeUnmount, ref, useId, watch } from '
 import { FORM_KEY, useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useLocale } from '../composables/useLocale'
 import { useFollowAnchor } from '../composables/_useFollowAnchor'
@@ -34,6 +38,8 @@ import {
   toE164,
   type PhoneCountry,
 } from '../composables/phoneNumber'
+
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
@@ -92,8 +98,14 @@ const emit = defineEmits<{
 
 const t = useLocale()
 const lang = computed(() => props.locale ?? t.lang)
-const id = useId()
-const listId = `${id}-countries`
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+const autoId = useId()
+const id = computed(() => attrId() ?? autoId)
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorText.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
+const listId = `${autoId}-countries`
 
 // ── Country and number ────────────────────────────────────────────
 function localeRegion() {
@@ -371,7 +383,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="m3-phone-input flex flex-col gap-1" @focusout="onFocusOut">
+  <div ref="rootEl" class="m3-phone-input flex flex-col gap-1" @focusout="onFocusOut" v-bind="rootAttrs()">
     <div
       ref="fieldEl"
       class="group relative flex h-14 transition-[border-color,border-width] duration-150"
@@ -431,6 +443,7 @@ defineExpose({
       <input
         :id="id"
         ref="inputEl"
+        v-bind="inputAttrs()"
         type="tel"
         inputmode="tel"
         autocomplete="tel"
@@ -439,7 +452,7 @@ defineExpose({
         :required="required"
         :placeholder="placeholder ?? examplePlaceholder"
         :aria-invalid="isError || undefined"
-        :aria-describedby="errorText || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         class="min-w-0 flex-1 bg-transparent pe-4 ps-1 text-body-large text-on-surface outline-none placeholder:text-on-surface-variant/60 disabled:cursor-not-allowed disabled:text-on-surface/38"
         :class="isError ? 'caret-error' : 'caret-primary'"
         @input="onInput"

@@ -1,21 +1,24 @@
 <script setup lang="ts">
 /**
- * Renders any of the 15 Material 3 typography variants, with an auto-selected semantic HTML tag.
+ * Renders any of the 15 Material 3 typography variants (or their 15 M3 Expressive `-emphasized` twins), with an
+ * auto-selected semantic HTML tag.
  *
  * @slot default The text.
  */
 import { computed } from 'vue'
 
-export type TextVariant =
+type BaseTextVariant =
   | 'display-large' | 'display-medium' | 'display-small'
   | 'headline-large' | 'headline-medium' | 'headline-small'
   | 'title-large' | 'title-medium' | 'title-small'
   | 'body-large' | 'body-medium' | 'body-small'
   | 'label-large' | 'label-medium' | 'label-small'
+/** A type-scale style, or its M3 Expressive emphasized twin (same size and tracking, heavier) */
+export type TextVariant = BaseTextVariant | `${BaseTextVariant}-emphasized`
 
 const props = withDefaults(
   defineProps<{
-    /** Typography variant from the Material 3 type scale */
+    /** Typography variant from the Material 3 type scale; add `-emphasized` for the M3 Expressive heavier twin */
     variant?: TextVariant
     /**
      * HTML tag to render (auto-selected based on variant — h1/h2/h3 for display/headline, p for title/body,
@@ -70,6 +73,22 @@ const variantClasses: Record<string, string> = {
   'label-large': 'text-label-large',
   'label-medium': 'text-label-medium',
   'label-small': 'text-label-small',
+  // Written out (not built from the name) so Tailwind finds every class when it scans the library
+  'display-large-emphasized': 'text-display-large-emphasized',
+  'display-medium-emphasized': 'text-display-medium-emphasized',
+  'display-small-emphasized': 'text-display-small-emphasized',
+  'headline-large-emphasized': 'text-headline-large-emphasized',
+  'headline-medium-emphasized': 'text-headline-medium-emphasized',
+  'headline-small-emphasized': 'text-headline-small-emphasized',
+  'title-large-emphasized': 'text-title-large-emphasized',
+  'title-medium-emphasized': 'text-title-medium-emphasized',
+  'title-small-emphasized': 'text-title-small-emphasized',
+  'body-large-emphasized': 'text-body-large-emphasized',
+  'body-medium-emphasized': 'text-body-medium-emphasized',
+  'body-small-emphasized': 'text-body-small-emphasized',
+  'label-large-emphasized': 'text-label-large-emphasized',
+  'label-medium-emphasized': 'text-label-medium-emphasized',
+  'label-small-emphasized': 'text-label-small-emphasized',
 }
 
 const colorClasses: Record<string, string> = {
@@ -103,7 +122,7 @@ const lineClasses: Record<number, string> = {
   6: 'line-clamp-6',
 }
 
-const resolvedTag = computed(() => props.tag || defaultTags[props.variant])
+const resolvedTag = computed(() => props.tag || defaultTags[props.variant.replace(/-emphasized$/, '')])
 
 const classes = computed(() => [
   variantClasses[props.variant],

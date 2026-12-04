@@ -23,6 +23,8 @@ const props = withDefaults(
     side?: 'left' | 'right'
     /** Avatar name — shows an MAvatar with these initials (left-side only) */
     avatar?: string
+    /** Photo for the avatar (left-side only); the initials of `avatar` show while it's missing or broken */
+    avatarSrc?: string
     /** Message status icon next to the timestamp (right-side only) */
     status?: 'sent' | 'delivered' | 'read'
     /** Bubble color for sent (right-side) messages */
@@ -107,8 +109,9 @@ const typingLabel = computed(() => (props.typing === 'audio' ? t.chatRecordingAu
 <template>
   <div class="flex gap-2" :class="isRight ? 'justify-end' : 'justify-start'">
     <MAvatar
-      v-if="avatar && !isRight"
+      v-if="(avatar || avatarSrc) && !isRight"
       :name="avatar"
+      :src="avatarSrc"
       :size="32"
       class="shrink-0 mt-auto"
     />
@@ -198,4 +201,14 @@ const typingLabel = computed(() => (props.typing === 'audio' ? t.chatRecordingAu
     transform: scaleY(0.6);
   }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] .m3-typing-dot,
+:root[data-m3-motion='reduce'] .m3-typing-mic,
+:root[data-m3-motion='reduce'] .m3-typing-bar {
+  animation: none;
+}
+:root[data-m3-motion='reduce'] .m3-typing-bar {
+  transform: scaleY(0.6);
+}
+
 </style>

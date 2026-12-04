@@ -27,7 +27,10 @@ export interface GeneratedScheme {
   dark: Record<string, string>
 }
 
-/** The `--color-*` roles a generated scheme sets. `success*` is a library extension and stays as themed. */
+/**
+ * The `--color-*` roles a generated scheme sets from M3's dynamic colors. The library's status extensions
+ * (`success*`, `warning*`) are added on top, harmonized with the seed (see `statusColors`).
+ */
 export const schemeRoles = [
   'primary', 'on-primary', 'primary-container', 'on-primary-container',
   'secondary', 'on-secondary', 'secondary-container', 'on-secondary-container',
@@ -74,8 +77,24 @@ export async function generateScheme(seed: string, options: SeedOptions = {}): P
     }
     return out
   }
-  return { light: build(false), dark: build(true) }
+  const light = build(false)
+  const dark = build(true)
+  // Status colors as M3 custom colors: the fixed green and amber nudged toward the seed's hue (Blend.harmonize,
+  // what Android does with custom colors), so they sit with the palette instead of against it
+  for (const [name, value] of Object.entries(statusColors)) {
+    const c = mcu.customColor(source.toInt(), { name, value: mcu.argbFromHex(value), blend: true })
+    for (const [out, group] of [[light, c.light], [dark, c.dark]] as const) {
+      out[name] = mcu.hexFromArgb(group.color)
+      out[`on-${name}`] = mcu.hexFromArgb(group.onColor)
+      out[`${name}-container`] = mcu.hexFromArgb(group.colorContainer)
+      out[`on-${name}-container`] = mcu.hexFromArgb(group.onColorContainer)
+    }
+  }
+  return { light, dark }
 }
+
+/** The base colors of the status extensions, before a seed harmonizes them */
+export const statusColors = { success: '#2e7d32', warning: '#ffb300' } as const
 
 /** CSS for a scheme under `[data-palette='<id>']` (light) and `[data-palette='<id>'].dark`, like palettes.css. */
 export function schemeToCss(scheme: GeneratedScheme, id: string): string {

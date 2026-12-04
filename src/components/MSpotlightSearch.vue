@@ -14,6 +14,7 @@ import MSpinner from './MSpinner.vue'
 import { useLocale } from '../composables/useLocale'
 import { useScrollLock } from '../composables/_useScrollLock'
 import { useEscapeStack } from '../composables/_useEscapeStack'
+import { useFocusTrap } from '../composables/_useFocusTrap'
 
 const locale = useLocale()
 
@@ -148,11 +149,14 @@ function onGlobalKeydown(e: KeyboardEvent) {
 watch(
   () => props.modelValue,
   (open) => {
-    if (open) nextTick(() => inputRef.value?.focus())
+    if (open) nextTick(() => inputRef.value?.focus({ preventScroll: true }))
   },
 )
 
 useScrollLock(() => props.modelValue)
+// Tab stays inside while open, and closing returns focus to whatever opened it
+const boxEl = ref<HTMLElement>()
+useFocusTrap(() => boxEl.value, () => props.modelValue, { initialFocus: () => inputRef.value })
 // Escape through the library's stack: opened over a dialog, it closes alone
 useEscapeStack(() => props.modelValue, close)
 
@@ -176,7 +180,7 @@ onBeforeUnmount(() => {
         class="fixed inset-0 z-50 flex items-start justify-center bg-scrim/32 pt-[12vh]"
         @click.self="close"
       >
-        <div class="spot-box flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-surface-container-high shadow-elevation-3">
+        <div ref="boxEl" role="dialog" aria-modal="true" :aria-label="placeholder || locale.search" class="spot-box flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-surface-container-high shadow-elevation-3">
           <!-- Search bar -->
           <div class="flex items-center gap-3 px-5 py-1">
             <MIcon name="search" :size="24" class="shrink-0 text-primary" />

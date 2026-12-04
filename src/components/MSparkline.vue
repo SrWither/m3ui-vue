@@ -8,6 +8,7 @@
  * @event hover With `interactive`: the index of the point under the pointer, or null when it leaves
  */
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
+import { shouldReduceMotion } from '../composables/motion'
 import { useLocale } from '../composables/useLocale'
 import { useSpring, DEFAULT_SPATIAL } from '../composables/_useSpring'
 
@@ -77,7 +78,7 @@ const domain = computed(() => {
 // Values as 0..1 of the scale; these are what spring when the data changes
 const targets = computed(() => props.data.map((v) => (v - domain.value.lo) / (domain.value.hi - domain.value.lo)))
 const shown = ref<number[]>([...targets.value])
-const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduceMotion = () => shouldReduceMotion()
 // In thousandths: useSpring settles within 0.05 of the target, which on a 0..1 scale would cut the last 5% short
 const { snap } = useSpring(() => targets.value.map((v) => v * 1000), (v) => (shown.value = v.map((n) => n / 1000)), DEFAULT_SPATIAL)
 watch(targets, () => {

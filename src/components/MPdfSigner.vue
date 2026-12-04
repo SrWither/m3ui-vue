@@ -25,7 +25,7 @@ import MSegmentedButton from './MSegmentedButton.vue'
 import MTextField from './MTextField.vue'
 import { fieldMissing, signPdf, type PdfSignField, type SignPdfOptions } from '../composables/pdfSign'
 import type { PdfSource } from '../composables/usePdf'
-import { useLocale, type M3Locale } from '../composables/useLocale'
+import { useLocale, type M3Locale, formatMessage } from '../composables/useLocale'
 
 defineOptions({ inheritAttrs: false })
 
@@ -82,7 +82,7 @@ const todo = computed(() => props.fields.filter((f) => mine(f) && (f.required ??
 const done = computed(() => todo.value.filter((f) => !fieldMissing(f)).length)
 const complete = computed(() => done.value === todo.value.length)
 watch(complete, (c, was) => { if (c && !was && props.mode === 'sign') emit('complete') })
-const progress = computed(() => locale.pdfSignProgress.replace('{done}', String(done.value)).replace('{total}', String(todo.value.length)))
+const progress = computed(() => formatMessage(locale.pdfSignProgress, { done: String(done.value), total: String(todo.value.length) }, locale.lang))
 
 function patch(id: string, change: Partial<PdfSignField>) {
   emit('update:fields', props.fields.map((f) => (f.id === id ? { ...f, ...change } : f)))
@@ -322,7 +322,7 @@ defineExpose({
               v-for="f in byPage.get(slot.page) ?? []"
               :id="fieldId(f)"
               :key="f.id"
-              class="m3-pdf-sign-field pointer-events-auto absolute flex items-center justify-center rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="m3-pdf-sign-field pointer-events-auto absolute flex items-center justify-center rounded-xs outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               :class="[
                 mode === 'prepare' ? 'cursor-move' : mine(f) ? 'cursor-pointer' : 'cursor-default opacity-40',
                 f.value ? 'm3-pdf-sign-filled' : 'm3-pdf-sign-empty',

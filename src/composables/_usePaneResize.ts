@@ -1,4 +1,5 @@
 import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
+import { shouldReduceMotion } from './motion'
 import { isRtl, logicalKey } from './_rtl'
 
 /**
@@ -127,7 +128,7 @@ let busy = false // dragging or settling: the watcher below leaves the width alo
   function animateTo(a: PaneAnchor, velocity = 0) {
     cancelAnimationFrame(raf)
     const target = resolve(a)
-    const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = shouldReduceMotion()
     if (reduced || !o.pane.value) {
       busy = false
       write(target)

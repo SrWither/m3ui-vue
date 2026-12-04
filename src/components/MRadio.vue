@@ -3,10 +3,16 @@
  * A single radio button, for when you lay out the options yourself. It's selected when `modelValue` equals its
  * `value`; for a plain list of options, MRadioGroup is simpler.
  *
+ * Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native
+ * listeners) goes on the native `<input>`.
+ *
  * @event update:modelValue Emitted with `value` when the radio is selected.
  */
 import { computed, ref, useId } from "vue";
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { vRipple } from "../directives/vRipple";
+
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
@@ -16,6 +22,8 @@ const props = withDefaults(
     value: unknown;
     /** Text next to the radio. Clicking it selects the radio too. */
     label?: string;
+    /** Supporting text under the label (M3 list-style two-line control); screen readers read it as the description */
+    description?: string;
     /** Grays the radio out and ignores clicks. */
     disabled?: boolean;
     /** Color role of the selected radio. */
@@ -26,6 +34,12 @@ const props = withDefaults(
 
 const emit = defineEmits<{ "update:modelValue": [unknown] }>();
 const id = useId();
+const descId = `${id}-desc`;
+function describedBy() {
+  return [props.description ? descId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined;
+}
+
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
 const isChecked = computed(() => props.modelValue === props.value);
 
 // Ring + dot color when checked, applied via currentColor on the SVG.
@@ -64,11 +78,11 @@ const iconColorClasses = computed(() => {
 </script>
 
 <template>
-  <label
+  <label v-bind="rootAttrs()"
     v-ripple="{ disabled, layer: () => rippleEl, centered: true }"
     :for="id"
-    class="group inline-flex items-center gap-3 select-none"
-    :class="disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer'"
+    class="group inline-flex gap-3 select-none"
+    :class="[disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer', description ? 'items-start' : 'items-center']"
   >
     <!--
       RadioButtonTokens.StateLayerSize = 40dp (was 48px). Unlike MCheckbox/MChip,
@@ -86,7 +100,9 @@ const iconColorClasses = computed(() => {
         CHANGELOG entry for the real bug this caused there).
       -->
       <input
-        :id="id"
+        v-bind="inputAttrs()"
+        :id="attrId() ?? id"
+        :aria-describedby="describedBy()"
         type="radio"
         class="peer sr-only"
         :checked="isChecked"
@@ -139,7 +155,10 @@ const iconColorClasses = computed(() => {
       </span>
     </span>
 
-    <span v-if="label" class="text-body-large text-on-surface">{{ label }}</span>
+    <span v-if="label || description" class="flex flex-col">
+      <span v-if="label" class="text-body-large text-on-surface">{{ label }}</span>
+      <span v-if="description" :id="descId" class="text-body-medium text-on-surface-variant">{{ description }}</span>
+    </span>
   </label>
 </template>
 
