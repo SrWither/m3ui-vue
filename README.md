@@ -460,12 +460,15 @@ Install only the packages you need:
 | Component | Packages |
 |---|---|
 | `MRichTextEditor` | `@tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/extension-underline @tiptap/extension-text-align @tiptap/extension-link @tiptap/extension-image @tiptap/extension-color @tiptap/extension-text-style @tiptap/extension-highlight` |
-| `MCodeEditor` `MJsonEditor` | `codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/theme-one-dark` |
+| `MCodeEditor` `MJsonEditor` | `codemirror @codemirror/view @codemirror/state @codemirror/commands @codemirror/language @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-css @codemirror/lang-python @codemirror/lang-vue @codemirror/lang-cpp @codemirror/lang-rust @codemirror/legacy-modes @codemirror/theme-one-dark` |
 | `MTerminal` | `@xterm/xterm @xterm/addon-fit` |
-| `MMarkdown` | `markdown-it` (+ optional `highlight.js` for syntax highlighting) |
+| `MMarkdown` | `markdown-it` (syntax highlighting is bundled) |
 | `MChart` | `chart.js vue-chartjs` |
 | `MQRCode` | `qrcode-generator` |
 | `MBarcode` | `jsbarcode` |
+| `MMap` and its family, `MAddressField` | `maplibre-gl` |
+| `MPdfViewer` | `pdfjs-dist` |
+| `MPdfSigner` | `pdfjs-dist pdf-lib` |
 
 ## About this project
 
