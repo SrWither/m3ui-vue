@@ -455,7 +455,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         class="fixed z-500 max-h-60 overflow-auto rounded-xs bg-surface-container shadow-elevation-2"
         :style="dropPos"
       >
-        <div v-if="searchable" class="sticky top-0 bg-surface-container px-3 py-2">
+        <div v-if="searchable" class="sticky top-0 z-10 bg-surface-container px-3 py-2">
           <div class="flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1.5">
             <MIcon name="search" :size="16" class="shrink-0 text-on-surface-variant" />
             <input
