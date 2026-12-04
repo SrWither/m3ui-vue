@@ -2,6 +2,9 @@
 /**
  * Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`,
+ * `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`.
+ *
  * @event update:modelValue Emitted whenever a tag is added or removed — powers v-model
  * @event debounced Emitted debounce ms after the tag list stops changing (only when debounce > 0)
  */
@@ -9,12 +12,15 @@ import { computed, ref, useId } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useDebounce } from '../composables/useDebounce'
 import { useLocale } from '../composables/useLocale'
 import { FIELD_PADDING_END, fieldLabelClasses, vOverflowTitle, type FieldEndInset } from '../composables/_fieldLayout'
 
 const locale = useLocale()
+defineOptions({ inheritAttrs: false })
+
 const props = withDefaults(
   defineProps<{
     /** Array of tags (v-model) */
@@ -97,7 +103,13 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
   emit('blur')
 })
 
-const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+const autoId = useId()
+const id = computed(() => attrId() ?? autoId)
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 const focused = ref(false)
 const inputValue = ref('')
 const fieldEl = ref<HTMLElement | null>(null)
@@ -241,7 +253,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" @focusout="onFocusOut" v-bind="rootAttrs()">
     <div
       ref="fieldEl"
       class="relative"
@@ -261,7 +273,6 @@ defineExpose({
 
       <!-- Trigger field -->
       <div
-        :id="id"
         :class="triggerClasses"
         @click="focusInput"
       >
@@ -285,8 +296,10 @@ defineExpose({
 
         <input
           ref="inputEl"
+          v-bind="inputAttrs()"
+          :id="id"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
           :value="inputValue"
           type="text"
           enterkeyhint="done"
@@ -307,7 +320,7 @@ defineExpose({
         />
       </div>
 
-      <label :class="labelClasses">
+      <label :for="id" :class="labelClasses">
         {{ label }}<span v-if="required" class="text-error">&nbsp;*</span>
       </label>
 

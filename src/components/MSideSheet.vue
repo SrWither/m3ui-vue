@@ -14,6 +14,8 @@ import MIcon from './MIcon.vue'
 import { useSheetMotion } from '../composables/_useSheetMotion'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import { useLocale } from '../composables/useLocale'
+import { focusableIn, useFocusTrap } from '../composables/_useFocusTrap'
+import { ref, useId } from 'vue'
 
 const locale = useLocale()
 const props = withDefaults(defineProps<{
@@ -32,6 +34,19 @@ useEscapeStack(() => props.modelValue, close)
 
 // Slide in/out and drag-to-dismiss, as springs (see _useSheetMotion).
 const motion = useSheetMotion('x', close)
+const titleId = `m3-side-sheet-${useId()}`
+
+// Modal: focus moves in on open (an `autofocus` element, else the first control past the handle and close
+// button), Tab stays inside, and closing returns focus to the opener
+const sheetPanelEl = ref<HTMLElement>()
+useFocusTrap(() => sheetPanelEl.value, () => props.modelValue, {
+  initialFocus: () => {
+    const root = sheetPanelEl.value
+    if (!root) return null
+    return root.querySelector<HTMLElement>('[autofocus], [data-autofocus]') ?? focusableIn(root).find((el) => !el.closest('[data-sheet-handle], [data-sheet-close]'))
+  },
+})
+
 </script>
 
 <template>
@@ -43,7 +58,11 @@ const motion = useSheetMotion('x', close)
 
         <!-- Panel -->
         <aside
+          ref="sheetPanelEl"
           data-sheet-panel
+          role="dialog"
+          aria-modal="true"
+          :aria-labelledby="title || $slots.header ? titleId : undefined"
           class="relative flex h-full flex-col bg-surface-container-low shadow-elevation-3"
           :class="[width, 'max-w-[90vw]']"
         >
@@ -58,10 +77,13 @@ const motion = useSheetMotion('x', close)
 
           <!-- Header -->
           <div v-if="title || $slots.header" class="flex shrink-0 items-center justify-between border-b border-outline-variant px-6 py-4">
-            <slot name="header">
-              <h2 class="text-title-large text-on-surface">{{ title }}</h2>
-            </slot>
+            <div :id="titleId" class="min-w-0">
+              <slot name="header">
+                <h2 class="text-title-large text-on-surface">{{ title }}</h2>
+              </slot>
+            </div>
             <button
+              data-sheet-close
               :aria-label="locale.close"
               type="button"
               class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8"

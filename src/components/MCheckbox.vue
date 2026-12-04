@@ -2,15 +2,21 @@
 /**
  * A checkbox with checked, indeterminate, and disabled states, and 4 semantic color options.
  *
+ * Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native
+ * listeners) goes on the native `<input>`.
+ *
  * @slot default Custom label content — overrides the label prop when provided
  * @event update:modelValue Emitted with the new checked state.
  * @event blur Emitted when the checkbox loses focus
  */
 import { vRipple } from '../directives/vRipple'
 import { ref } from "vue";
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import MIcon from "./MIcon.vue";
 import { useFieldValidation } from "../composables/_useFieldValidation";
 import type { ValidateOn, ValidationRule } from "../composables/validation";
+
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
@@ -22,6 +28,8 @@ const props = withDefaults(
     disabled?: boolean;
     /** Label text — overridden by the default slot when present */
     label?: string;
+    /** Supporting text under the label (M3 list-style two-line control); screen readers read it as the description */
+    description?: string;
     /** Checked/indeterminate color */
     color?: "primary" | "secondary" | "tertiary" | "error";
     /** Accessible name for the input when there's no visible label (e.g. a list row's checkbox). */
@@ -67,6 +75,13 @@ const validation = useFieldValidation({
 /** Its own `disabled` or its MForm's */
 const isDisabled = validation.disabled;
 const { hasError, message: errorMessage, messageId } = validation;
+const descId = `${messageId}-desc`;
+
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+// Ours (the error message) plus any the consumer passed
+function describedBy() {
+  return [props.description ? descId : '', errorMessage.value ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 
 // Same 4 named colors + fallback shape as MRadio's checkedColor map. M3's real
 // CheckboxTokens only define Primary (SelectedContainerColor) and Error (as an error
@@ -99,10 +114,10 @@ defineExpose({
 </script>
 
 <template>
-  <label
+  <label v-bind="rootAttrs()"
     v-ripple="{ disabled: isDisabled, layer: () => rippleEl, centered: true }"
     class="group inline-flex gap-2 select-none"
-    :class="[isDisabled ? 'cursor-not-allowed' : 'cursor-pointer', errorMessage ? 'items-start' : 'items-center']"
+    :class="[isDisabled ? 'cursor-not-allowed' : 'cursor-pointer', errorMessage || description ? 'items-start' : 'items-center']"
   >
     <!--
       CheckboxTokens.StateLayerSize = 40dp (was 48px), StateLayerShape = CornerFull. The
@@ -125,6 +140,7 @@ defineExpose({
         docs site; MSwitch's input, nested the same way this one now is again, never had it.
       -->
       <input
+        v-bind="inputAttrs()"
         type="checkbox"
         class="peer sr-only"
         :checked="modelValue"
@@ -134,7 +150,7 @@ defineExpose({
         :required="required"
         :aria-label="ariaLabel"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage ? messageId : undefined"
+        :aria-describedby="describedBy()"
         @change="emit('update:modelValue', !modelValue)"
         @blur="validation.onBlur(); emit('blur', $event)"
       />
@@ -182,7 +198,7 @@ defineExpose({
         />
       </span>
     </span>
-    <span v-if="label || $slots.default || errorMessage" class="flex flex-col">
+    <span v-if="label || $slots.default || description || errorMessage" class="flex flex-col">
       <span
         v-if="label || $slots.default"
         class="text-body-large"
@@ -190,6 +206,7 @@ defineExpose({
       >
         <slot>{{ label }}</slot><span v-if="required" class="text-error">&nbsp;*</span>
       </span>
+      <span v-if="description" :id="descId" class="text-body-medium text-on-surface-variant">{{ description }}</span>
       <span v-if="errorMessage" :id="messageId" role="alert" class="text-body-small text-error">{{ errorMessage }}</span>
     </span>
   </label>

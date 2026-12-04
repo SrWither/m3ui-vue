@@ -20,9 +20,12 @@ import { vTooltip } from '../directives/vTooltip'
 import type { TooltipPlacement } from '../composables/_tooltipTrigger'
 import MBadge from "./MBadge.vue";
 import MDrawerItemList from "./_MDrawerItemList.vue";
-import { motionSprings, type SpringSpec } from "../composables/motion";
+import { type SpringSpec } from "../composables/motion";
+// Springs of the app's motion scheme, read when each animation starts
+import { DEFAULT_SPATIAL, FAST_EFFECTS } from "../composables/_useSpring";
 import { sampleSpring, sampleAt, playSamples, prefersReducedMotion } from "../composables/_springAnimation";
 import { useScrollLock } from '../composables/_useScrollLock'
+import { useFocusTrap } from '../composables/_useFocusTrap'
 import { useDocumentRtl } from '../composables/_rtl'
 
 export interface DrawerItem {
@@ -217,6 +220,9 @@ function itemTag(item: DrawerItem) {
 }
 
 useScrollLock(() => props.modal && props.modelValue);
+// Modal: focus moves into the drawer on open, Tab stays inside, and closing returns it to the opener
+const modalEl = ref<HTMLElement>();
+useFocusTrap(() => modalEl.value, () => props.modal && props.modelValue);
 
 // ── Modal: slide in/out + swipe to close ────────────────────────────────────────────────────
 // After ModalNavigationDrawer (NavigationDrawer.kt), which is left/right only; top/bottom add a bottom sheet's
@@ -227,8 +233,6 @@ useScrollLock(() => props.modal && props.modelValue);
 //
 // Each spring plays as a Web Animation (see _springAnimation.ts): a rAF loop janked the open on phones. Only the
 // drag itself writes styles directly. Offsets are fractions of the panel's size, so opening never reads layout.
-const DEFAULT_SPATIAL = motionSprings.standard.defaultSpatial
-const FAST_EFFECTS = motionSprings.standard.fastEffects
 const FLING_VELOCITY = 400
 
 let panelEl: HTMLElement | null = null
@@ -489,6 +493,9 @@ function onPanelClickCapture(e: MouseEvent) {
     <Transition :css="false" @enter="onModalEnter" @leave="onModalLeave" appear>
       <div
         v-if="modelValue"
+        ref="modalEl"
+        role="dialog"
+        aria-modal="true"
         class="fixed inset-0 z-100 flex"
         :class="[
           (physicalSide === 'right' && !rtl) || (physicalSide === 'left' && rtl) ? 'justify-end' : '',

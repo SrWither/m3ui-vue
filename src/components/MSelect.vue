@@ -2,12 +2,16 @@
 /**
  * A single-value dropdown select, docked or as a modal dialog on smaller screens.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native
+ * listeners like `@keydown`) goes on the `role="combobox"` trigger.
+ *
  * @event update:modelValue Emitted with the selected option's value (`null` when the clear button empties it).
  */
 import { computed, ref, useId, onMounted, onUnmounted, watch } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import MIconButton from './MIconButton.vue'
 import { useFieldBg } from '../composables/useFieldBg'
 import { useLocale } from '../composables/useLocale'
@@ -105,6 +109,13 @@ const { hasError, message: errorMessage, messageId } = validation
 
 const locale = useLocale()
 const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+/** The trigger's id: the consumer's `id` if given (so `<label for>` works), else the generated one */
+const controlId = () => attrId() ?? id
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 // ARIA combobox + listbox: the trigger names itself by the label and points at the open list and its selected option
 const labelId = `${id}-label`
 const listId = `${id}-list`
@@ -271,7 +282,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" v-bind="$attrs" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" v-bind="rootAttrs()" @focusout="onFocusOut">
     <div
       ref="fieldEl"
       class="relative"
@@ -292,9 +303,10 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
 
       <!-- Custom trigger -->
       <div
-        :id="id"
+        v-bind="inputAttrs()"
+        :id="controlId()"
         :tabindex="isDisabled ? -1 : 0"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         role="combobox"
         aria-haspopup="listbox"
         :aria-expanded="open || modalOpen"
@@ -314,7 +326,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
       </div>
 
       <!-- Floating label -->
-      <label :id="labelId" :for="id" :class="labelClasses">
+      <label :id="labelId" :for="controlId()" :class="labelClasses">
         {{ label }}<span v-if="required" class="text-error">&nbsp;*</span>
       </label>
 

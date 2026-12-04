@@ -2,6 +2,9 @@
 /**
  * Select multiple values with removable chips and an optional in-dropdown search.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native
+ * listeners like `@keydown`) goes on the trigger.
+ *
  * @slot no-results Custom content shown in the dropdown when no options match the search query
  * @event update:modelValue Emitted with the new array of selected values.
  */
@@ -9,6 +12,7 @@ import { computed, ref, useId, onMounted, onUnmounted, nextTick, watch } from 'v
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { vTooltip } from '../directives/vTooltip'
 import MIconButton from './MIconButton.vue'
 import MCheckbox from './MCheckbox.vue'
@@ -119,6 +123,13 @@ const isDisabled = validation.disabled
 const { hasError, message: errorMessage, messageId } = validation
 
 const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+/** The trigger's id: the consumer's `id` if given (so `<label for>` works), else the generated one */
+const controlId = () => attrId() ?? id
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 const open = ref(false)
 const modalOpen = ref(false)
 // Focused (from the keyboard too) looks like open: M3's focused field, 2dp primary indicator and primary label,
@@ -320,7 +331,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" v-bind="$attrs" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" v-bind="rootAttrs()" @focusout="onFocusOut">
     <div
       ref="fieldEl"
       class="relative"
@@ -340,12 +351,13 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
 
       <!-- Trigger field -->
       <div
-        :id="id"
+        v-bind="inputAttrs()"
+        :id="controlId()"
         :class="triggerClasses"
         role="button"
         :tabindex="isDisabled ? -1 : 0"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
         :aria-expanded="open || modalOpen"
         :aria-haspopup="true"
         :aria-controls="open ? `${id}-list` : undefined"

@@ -458,7 +458,7 @@ defineExpose({ toCanvas, toBlob, rotate: turn, flip: flipX, reset, setAspect })
         tabindex="0"
         :aria-label="locale.cropArea"
         :aria-valuetext="`${Math.round(rect.width)} × ${Math.round(rect.height)}`"
-        class="absolute cursor-move outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+        class="absolute cursor-move outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         :class="shape === 'circle' ? 'rounded-full' : ''"
         :style="{ left: `${frame.left}px`, top: `${frame.top}px`, width: `${frame.width}px`, height: `${frame.height}px`, boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.55)' }"
         @pointerdown="onDown($event, 'move')"

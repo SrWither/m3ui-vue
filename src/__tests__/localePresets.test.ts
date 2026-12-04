@@ -9,6 +9,7 @@ import { jaLocale } from '../locales/ja'
 import { zhLocale } from '../locales/zh'
 import { koLocale } from '../locales/ko'
 import { arLocale } from '../locales/ar'
+import { plLocale } from '../locales/pl'
 
 const allLocales: [string, M3Locale][] = [
   ['es', esLocale],
@@ -19,6 +20,7 @@ const allLocales: [string, M3Locale][] = [
   ['zh', zhLocale],
   ['ko', koLocale],
   ['ar', arLocale],
+  ['pl', plLocale],
 ]
 
 const defaultKeys = Object.keys(defaultLocale) as (keyof M3Locale)[]

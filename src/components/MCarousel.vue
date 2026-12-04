@@ -41,7 +41,7 @@ export type CarouselFlingBehavior = 'single-advance' | 'multi-browse' | 'no-snap
  * exponential friction curve, an approximation of Android's spline decay.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useLocale } from '../composables/useLocale'
+import { useLocale, formatMessage } from '../composables/useLocale'
 import {
   Strategy,
   fullScreenKeylineList,
@@ -156,7 +156,7 @@ const resolvedHeight = computed(
 )
 
 function itemLabel(i: number) {
-  return t.carouselItem.replace('{index}', String(i + 1)).replace('{count}', String(props.items.length))
+  return formatMessage(t.carouselItem, { index: String(i + 1), count: String(props.items.length) }, t.lang)
 }
 
 function clampIndex(i: number, count: number) {
@@ -579,7 +579,7 @@ defineExpose({
 <template>
   <div
     ref="rootEl"
-    class="m3-carousel relative overflow-hidden outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+    class="m3-carousel relative overflow-hidden outline-none focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary"
     :class="horizontal ? 'touch-pan-y' : 'touch-pan-x'"
     :style="{ height: resolvedHeight }"
     role="region"

@@ -2,6 +2,9 @@
 /**
  * Multi-value autocomplete with inline search. Type to filter, Enter to toggle, Backspace to remove last chip.
  *
+ * Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native
+ * listeners like `@keydown`) goes on the `<input>`.
+ *
  * @event update:modelValue Emitted on selection change — powers v-model
  * @event debounced Emitted debounce ms after the user stops typing the search query (only when debounce > 0)
  */
@@ -9,6 +12,7 @@ import { computed, ref, useId, onMounted, onUnmounted, watch, nextTick } from 'v
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useSplitAttrs } from '../composables/_splitAttrs'
 import { vTooltip } from '../directives/vTooltip'
 import MIconButton from './MIconButton.vue'
 import MCheckbox from './MCheckbox.vue'
@@ -113,6 +117,13 @@ const { hasError, message: errorMessage, messageId } = validation
 
 const locale = useLocale()
 const id = useId()
+const { rootAttrs, inputAttrs, attrId } = useSplitAttrs()
+/** The trigger's id: the consumer's `id` if given (so `<label for>` works), else the generated one */
+const controlId = () => attrId() ?? id
+// Ours (the message below the field) plus any the consumer passed
+function describedBy() {
+  return [errorMessage.value || props.hint ? messageId : '', inputAttrs()['aria-describedby']].filter(Boolean).join(' ') || undefined
+}
 const open = ref(false)
 const modalOpen = ref(false)
 const modalSearch = ref('')
@@ -413,7 +424,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
 </script>
 
 <template>
-  <div ref="rootEl" class="flex flex-col gap-1" v-bind="$attrs" @focusout="onFocusOut">
+  <div ref="rootEl" class="flex flex-col gap-1" v-bind="rootAttrs()" @focusout="onFocusOut">
     <div
       ref="fieldEl"
       class="relative"
@@ -476,10 +487,11 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         </template>
 
         <input
-          :id="id"
+          v-bind="inputAttrs()"
+        :id="controlId()"
           ref="inputEl"
         :aria-invalid="hasError || undefined"
-        :aria-describedby="errorMessage || hint ? messageId : undefined"
+        :aria-describedby="describedBy()"
           type="text"
           :value="search"
           :placeholder="!label && !hasValue ? placeholder : undefined"
@@ -503,7 +515,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
       </div>
 
       <!-- Floating label -->
-      <label :for="id" :class="labelClasses">
+      <label :for="controlId()" :class="labelClasses">
         {{ label }}<span v-if="required" class="text-error">&nbsp;*</span>
       </label>
 

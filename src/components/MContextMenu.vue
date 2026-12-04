@@ -9,7 +9,7 @@
  */
 import { computed, inject, nextTick, onMounted, onUnmounted, provide, ref, useSlots, watch, type VNode } from 'vue'
 import MIcon from './MIcon.vue'
-import { splitMenuGroups } from '../composables/_menuGroups'
+import { splitMenuGroups, RenderNodes } from '../composables/_menuGroups'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import { useMenuNav } from '../composables/_useMenuNav'
 import { POPUP_MARGIN, fitPopup } from '../composables/_popupPosition'
@@ -348,16 +348,16 @@ onUnmounted(() => {
                 @click="popNav"
               >
                 <MIcon name="arrow_back" :size="20" class="shrink-0" />
-                <span class="flex-1 truncate"><component :is="() => currentNav?.header?.()" /></span>
+                <span class="flex-1 truncate"><RenderNodes :nodes="() => currentNav?.header?.()" /></span>
               </button>
               <hr class="my-1 border-outline-variant" />
-              <component :is="() => currentNav?.content?.()" />
+              <RenderNodes :nodes="() => currentNav?.content?.()" />
             </div>
             <div v-else key="root">
               <div v-if="isGrouped" class="flex flex-col gap-1 px-1.5">
                 <div v-for="(group, i) in groups" :key="i" class="rounded-lg shadow-elevation-2">
                   <div class="overflow-hidden rounded-lg" :class="panelBg">
-                    <component :is="() => group" />
+                    <RenderNodes :nodes="() => group" />
                   </div>
                 </div>
               </div>

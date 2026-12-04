@@ -64,7 +64,7 @@ onBeforeUnmount(() => flow.registerNodeEl(id, null))
 <template>
   <div
     ref="el"
-    class="m3-flow-node absolute top-0 left-0 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+    class="m3-flow-node absolute top-0 left-0 rounded-md outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
     :class="[node.class, draggable && (dragging ? 'cursor-grabbing' : 'cursor-grab')]"
     :style="{
       transform: `translate(${pos.x}px, ${pos.y}px)`,

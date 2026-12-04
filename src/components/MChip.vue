@@ -17,7 +17,7 @@ import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 import { FAST_EFFECTS, FAST_SPATIAL, useSpring } from '../composables/_useSpring'
 
-const NAMED_TONES = ['neutral', 'primary', 'success', 'error', 'tertiary', 'secondary'] as const
+const NAMED_TONES = ['neutral', 'primary', 'success', 'warning', 'error', 'tertiary', 'secondary'] as const
 type NamedTone = (typeof NAMED_TONES)[number]
 
 const props = withDefaults(
@@ -70,7 +70,8 @@ const isCustomColor = computed(
 const customStyle = computed(() => {
   if (!isCustomColor.value) return undefined
   return {
-    '--chip-bg': props.tone + '22',
+    // color-mix, not a hex alpha suffix: works with any CSS color (rgb(), a name, var(--x)…)
+    '--chip-bg': `color-mix(in srgb, ${props.tone} 13%, transparent)`,
     '--chip-color': props.tone,
   }
 })
@@ -98,6 +99,7 @@ const toneClasses = computed(() => {
     primary:   'border border-transparent bg-primary-container text-on-primary-container',
     secondary: 'border border-transparent bg-secondary-container text-on-secondary-container',
     success:   'border border-transparent bg-success-container text-on-success-container',
+    warning:   'border border-transparent bg-warning-container text-on-warning-container',
     error:     'border border-transparent bg-error-container text-on-error-container',
     tertiary:  'border border-transparent bg-tertiary-container text-on-tertiary-container',
   }

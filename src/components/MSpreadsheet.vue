@@ -822,7 +822,7 @@ defineExpose({
 
     <div
       ref="scroller"
-      class="m3-spreadsheet-scroller relative min-h-0 flex-1 select-none overflow-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+      class="m3-spreadsheet-scroller relative min-h-0 flex-1 select-none overflow-auto overscroll-contain outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
       tabindex="0"
       role="grid"
       :aria-label="label ?? locale.spreadsheet"
