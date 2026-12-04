@@ -322,7 +322,7 @@ defineExpose({
               v-for="f in byPage.get(slot.page) ?? []"
               :id="fieldId(f)"
               :key="f.id"
-              class="m3-pdf-sign-field pointer-events-auto absolute flex items-center justify-center rounded-xs outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="m3-pdf-sign-field pointer-events-auto absolute flex items-center justify-center rounded-xs outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               :class="[
                 mode === 'prepare' ? 'cursor-move' : mine(f) ? 'cursor-pointer' : 'cursor-default opacity-40',
                 f.value ? 'm3-pdf-sign-filled' : 'm3-pdf-sign-empty',

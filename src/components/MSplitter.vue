@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
       <MDragHandle
         :orientation="isHorizontal ? 'vertical' : 'horizontal'"
         :dragging="dragging"
-        class="rounded-md group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-primary"
+        class="rounded-md group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-secondary"
       />
     </div>
 

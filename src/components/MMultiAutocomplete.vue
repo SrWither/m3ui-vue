@@ -463,7 +463,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
               :aria-label="`${locale.remove} ${chip.label}`"
               v-if="!isDisabled"
               type="button"
-              class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-on-secondary-container/20"
+              class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-on-secondary-container/8"
               @click="removeChip(chip.value, $event)"
             >
               <MIcon name="close" :size="12" />
@@ -472,14 +472,14 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
           <span
             v-if="overflowCount > 0 && !chipsExpanded"
             v-tooltip="overflowLabels"
-            class="cursor-pointer rounded-full bg-surface-container-high px-2 py-0.5 text-label-small text-on-surface-variant transition-colors hover:bg-on-surface/12"
+            class="cursor-pointer rounded-full bg-surface-container-high px-2 py-0.5 text-label-small text-on-surface-variant transition-colors hover:bg-on-surface/8"
             @click.stop="chipsExpanded = true"
           >
             +{{ overflowCount }}
           </span>
           <span
             v-if="chipsExpanded && modelValue.length > maxChips"
-            class="cursor-pointer rounded-full bg-surface-container-high px-2 py-0.5 text-label-small text-on-surface-variant transition-colors hover:bg-on-surface/12"
+            class="cursor-pointer rounded-full bg-surface-container-high px-2 py-0.5 text-label-small text-on-surface-variant transition-colors hover:bg-on-surface/8"
             @click.stop="chipsExpanded = false"
           >
             <MIcon name="unfold_less" :size="14" />

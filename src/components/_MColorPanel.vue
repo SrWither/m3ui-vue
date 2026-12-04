@@ -249,7 +249,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
       aria-valuemin="0"
       aria-valuemax="100"
       :aria-valuetext="`${t.colorSaturation} ${Math.round(s)}%, ${t.colorBrightness} ${Math.round(v)}%`"
-      class="relative h-40 w-full shrink-0 cursor-crosshair touch-none rounded-md outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      class="relative h-40 w-full shrink-0 cursor-crosshair touch-none rounded-md outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
       :style="{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${hueColor})` }"
       @pointerdown="onPointerDown('area', $event)"
       @pointermove="onPointerMove('area', $event)"
@@ -320,7 +320,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
         <button
           v-if="showOriginal"
           type="button"
-          class="m3-cp-swatch flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-s-full outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="m3-cp-swatch flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-s-full outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
           :style="{ background: fill(original!) }"
           :aria-label="t.colorOriginal"
           v-tooltip="t.colorOriginal"
@@ -341,7 +341,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
     <div class="flex items-start gap-2">
       <button
         type="button"
-        class="flex h-10 shrink-0 cursor-pointer items-center gap-0.5 rounded-full bg-secondary-container pe-2 ps-3 text-label-large text-on-secondary-container outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-secondary-container),var(--color-on-secondary-container)_8%)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="flex h-10 shrink-0 cursor-pointer items-center gap-0.5 rounded-full bg-secondary-container pe-2 ps-3 text-label-large text-on-secondary-container outline-none transition-[background-color] duration-150 hover:bg-[color-mix(in_srgb,var(--color-secondary-container),var(--color-on-secondary-container)_8%)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         :aria-label="`${t.colorFormat}: ${formatLabel}`"
         @click="cycleFormat"
       >
@@ -387,7 +387,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
             v-for="color in group.colors"
             :key="color"
             type="button"
-            class="m3-cp-swatch m3-cp-morph flex aspect-square cursor-pointer items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="m3-cp-swatch m3-cp-morph flex aspect-square cursor-pointer items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
             :class="{ 'm3-cp-morph-selected': isSelected(color) }"
             :style="{ background: fill(color) }"
             :aria-label="color"

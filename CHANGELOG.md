@@ -34,6 +34,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`useDevice().isMobile` is right from the first render** (it was `false` until mounted), and on the server it follows the SSR viewport
 - **`MButton` with a custom `color` picks its text color by contrast** (it was always white), and the tonal variant is tinted with it
 - Every built-in reduced-motion check goes through `shouldReduceMotion()`
+- The keyboard focus ring is `secondary` everywhere, as in M3 (the color panel, `MFormBuilder`, the PDF viewer and signer, `MScrollField`, `MSeekBar`, `MSplitter` and `MSpreadsheet` used `primary`), and the chip remove buttons and "+N" pills of `MMultiSelect`, `MMultiAutocomplete` and `MTagInput`, and `MMapMeasure`'s buttons, hover at M3's 8% (were 12-20%)
 
 ### Fixed
 - `MDialog`, `MBottomSheet`, `MSideSheet`, the modal `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch` now move focus inside when they open, keep Tab inside, and give it back to what opened them

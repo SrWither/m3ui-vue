@@ -287,7 +287,7 @@ defineExpose({
             :aria-label="`${locale.remove} ${tag}`"
             v-if="!isDisabled"
             type="button"
-            class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-on-secondary-container/20"
+            class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-on-secondary-container/8"
             @click="removeTag(i, $event)"
           >
             <MIcon name="close" :size="12" />

@@ -261,7 +261,7 @@ defineExpose({
             v-for="t in palette"
             :key="t.type"
             type="button"
-            class="flex items-center gap-2 rounded-full px-3 py-1.5 text-start text-label-large text-on-surface-variant transition-colors hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-primary @3xl:rounded-lg"
+            class="flex items-center gap-2 rounded-full px-3 py-1.5 text-start text-label-large text-on-surface-variant transition-colors hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-secondary @3xl:rounded-lg"
             :data-type="t.type"
             @click="add(t.type)"
           >
