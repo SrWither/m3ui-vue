@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.11.0] - Unreleased
+## [1.11.0] - 2026-12-04
 
 ### Added
 - `warning` color role: `--color-warning`, `on-warning`, `warning-container` and `on-warning-container`, light and dark in `theme.css`, so `bg-warning-container` and the rest work like `success`. Dynamic color (`seed`) generates `success` and `warning` as M3 custom colors harmonized with the seed, as Android does
