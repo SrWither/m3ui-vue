@@ -41,6 +41,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `MNumberField`'s buttons said "Decrease"/"Increase" in English whatever the locale
 - `MChip`'s `tone`, `MButton`'s `color` and the color panel only worked with hex colors; any CSS color works now (`var(--x)`, `rgb()`, names)
 - `useToast().show()` during server rendering added to a list shared by every request
+- `MMultiSelect`'s search bar let the options' checkboxes show through it while the list scrolled (its sticky bar had no z-index); same for `MMortgageCalculator`'s schedule header
 - `MMenu`, `MContextMenu` and `MMenuItem`: expressive groups (`<MMenuDivider gap />`) and push submenus gave a hydration mismatch in Nuxt
 - The keyboard focus ring never showed in `MCarousel`, the color picker panel, `MImageCropper`, `MSpreadsheet`, `MPdfSigner`, `MScrollField` and `MFlow`'s nodes (Tailwind v4's `outline-none` sets the outline style to none, which the `focus-visible` width didn't undo)
 
