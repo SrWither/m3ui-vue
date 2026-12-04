@@ -44,8 +44,8 @@ const config = {
   },
   warning: {
     icon: 'warning',
-    container: 'bg-tertiary-container text-on-tertiary-container',
-    iconColor: 'text-tertiary',
+    container: 'bg-warning-container text-on-warning-container',
+    iconColor: 'text-warning',
   },
   error: {
     icon: 'error',

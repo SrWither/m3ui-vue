@@ -28,7 +28,7 @@ const t = useLocale()
 const STATUS_STYLE = {
   success: { icon: 'check_circle', bg: 'bg-success-container', text: 'text-on-success-container' },
   error: { icon: 'error', bg: 'bg-error-container', text: 'text-on-error-container' },
-  warning: { icon: 'warning', bg: 'bg-tertiary-container', text: 'text-on-tertiary-container' },
+  warning: { icon: 'warning', bg: 'bg-warning-container', text: 'text-on-warning-container' },
   info: { icon: 'info', bg: 'bg-primary-container', text: 'text-on-primary-container' },
   '404': { icon: 'search_off', bg: 'bg-surface-container-high', text: 'text-on-surface-variant' },
   '403': { icon: 'lock', bg: 'bg-error-container', text: 'text-on-error-container' },

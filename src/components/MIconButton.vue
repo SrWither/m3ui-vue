@@ -37,6 +37,11 @@ const props = withDefaults(
     shape?: 'rounded' | 'squared'
     /** M3's 5-tier icon button sizing (xs:32, sm:40, md:56, lg:96, xl:136), or a custom pixel value */
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | number
+    /**
+     * M3 Expressive width option (IconButtonDefaults' IconButtonWidthOption): `narrow` and `wide` keep the height and
+     * change only the width (sm: 32 / 40 / 52px). Ignored with a numeric size
+     */
+    width?: 'narrow' | 'default' | 'wide'
     /** Icon size in px. Default the size tier's (or 55% of a custom pixel `size`) */
     iconSize?: number
     /** Disables interaction */
@@ -96,15 +101,28 @@ function paintStyle() {
 }
 const tag = computed(() => props.to && !isToggle.value ? 'RouterLink' : 'button')
 
-// Container height/width (icon buttons are always square by default — real
-// `IconButtonDefaults.<tier>ContainerSize()` also has Narrow/Wide width options not
-// implemented here, matching the existing scope of MButton's size tiers) and icon size
+// Container height/width (square by default; the `width` prop's narrow/wide options are
+// `widthMap` above, from `IconButtonDefaults.<tier>ContainerSize(widthOption)`) and icon size
 // per M3's 5-tier `{XSmall,Small,Medium,Large,XLarge}IconButtonTokens.kt`. `squareRadius`
 // matches each tier's own `ContainerShapeSquare` (12px xs/sm, 16px md, 28px lg/xl) — same
 // pattern as MButton's size tiers.
 // Toggle radii (px) from the same token files: `square` is ContainerShapeSquare, `pressed`
 // PressedContainerShape, `checkedRound` SelectedContainerShapeRound (a round button squares off when
 // checked); SelectedContainerShapeSquare is CornerFull (a square one turns round), i.e. px / 2.
+// Widths of the narrow and wide options: icon size + twice each tier's Narrow/WideLeadingSpace
+// (IconButton{XSmall…XLarge}Tokens: xs 4/10dp, sm 4/14, md 12/24, lg 16/48, xl 32/72)
+const widthMap = {
+  xs: { narrow: 28, wide: 40 },
+  sm: { narrow: 32, wide: 52 },
+  md: { narrow: 48, wide: 72 },
+  lg: { narrow: 64, wide: 128 },
+  xl: { narrow: 104, wide: 184 },
+}
+const containerWidth = computed(() => {
+  if (typeof props.size === 'number' || !props.width || props.width === 'default') return resolved.value.px
+  return (widthMap[props.size] ?? widthMap.sm)[props.width]
+})
+
 const sizeMap = {
   xs: { px: 32, icon: 20, squareRadius: 'rounded-md', square: 12, pressed: 8, checkedRound: 12 },
   sm: { px: 40, icon: 24, squareRadius: 'rounded-md', square: 12, pressed: 8, checkedRound: 12 },
@@ -163,10 +181,15 @@ function onClick() {
  * per-variant Hovered/PressedColor tokens, which are all just the content color at a fixed
  * opacity (8% hover, 10% focus and press), the same universal state-layer pattern across every variant.
  */
+// M3's minimum touch target (minimumInteractiveComponentSize, 48dp): on a touch screen (pointer: coarse) an invisible
+// box centered on the button, so the 32px and 40px sizes still take a 48px tap. Not with a mouse: there it would only
+// widen the hover and overlap neighbors in dense toolbars. Needs the button not to clip (no overflow-hidden): the state layer
+// rounds itself instead, and the ripple clips in its own layer.
 const base =
-  'relative inline-flex shrink-0 items-center justify-center overflow-hidden transition-colors duration-150 cursor-pointer ' +
+  'relative inline-flex shrink-0 items-center justify-center transition-colors duration-150 cursor-pointer ' +
+  "pointer-coarse:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-12 pointer-coarse:after:min-w-12 " +
   'disabled:cursor-not-allowed disabled:text-on-surface/38 ' +
-  "before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
+  "before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
   'enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]'
 
@@ -234,7 +257,7 @@ const variantClasses = computed(() => {
     :aria-pressed="isToggle ? checked : undefined"
     :disabled="disabled"
     :class="[base, shapeClass, variantClasses, disabledContainerClasses]"
-    :style="[{ width: `${resolved.px}px`, height: `${resolved.px}px` }, colorStyle]"
+    :style="[{ width: `${containerWidth}px`, height: `${resolved.px}px` }, colorStyle]"
     v-ripple="{ disabled, color: rippleColor }"
     @pointerdown="onPointerDown"
     @pointerup="onPointerUp"

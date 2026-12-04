@@ -16,6 +16,9 @@
 @theme {
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, 'Fira Code', Consolas, monospace;
+  /* M3's brand typeface: display and headline styles use it, title/body/label keep the plain one (--font-sans).
+     The same as --font-sans until an app sets it */
+  --font-brand: var(--font-sans);
 
   /* Color roles */
   --color-primary: #6750a4;
@@ -56,6 +59,13 @@
   --color-on-success: #ffffff;
   --color-success-container: #c8e6c9;
   --color-on-success-container: #0d3311;
+
+  /* Warning: a library extension like success (M3 has no status roles besides error). The M3 custom-color tones
+     (40 / 100 / 90 / 10, dark 80 / 20 / 30 / 90) of amber #ffb300 */
+  --color-warning: #7e5700;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #ffdeac;
+  --color-on-warning-container: #281900;
 
   --color-background: #fffbfe;
   --color-on-background: #1c1b1f;
@@ -297,6 +307,11 @@
   --color-success-container: #2e7d32;
   --color-on-success-container: #c8e6c9;
 
+  --color-warning: #ffba38;
+  --color-on-warning: #432c00;
+  --color-warning-container: #604100;
+  --color-on-warning-container: #ffdeac;
+
   --color-background: #141218;
   --color-on-background: #e6e1e5;
 
@@ -371,6 +386,25 @@
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
+
+/* Display and headline styles in the brand typeface (M3 typography: brand for the expressive, large styles, plain
+   for the rest). In the components layer so a font utility on the same element (font-mono, font-sans) still wins */
+@layer components {
+  .text-display-large,
+  .text-display-large-emphasized,
+  .text-display-medium,
+  .text-display-medium-emphasized,
+  .text-display-small,
+  .text-display-small-emphasized,
+  .text-headline-large,
+  .text-headline-large-emphasized,
+  .text-headline-medium,
+  .text-headline-medium-emphasized,
+  .text-headline-small,
+  .text-headline-small-emphasized {
+    font-family: var(--font-brand, var(--font-sans));
+  }
 }
 
 /* Scrollbars: thin and in the theme's colors wherever something scrolls (M3 has no scrollbar spec; Android's
@@ -485,6 +519,12 @@ html.theme-transitioning *::after {
 @media (prefers-reduced-motion: reduce) {
   [data-m3-skeleton='pulse'], .m3-skeleton-shimmer::after { animation: none; }
 }
+/* createM3UI({ reducedMotion: 'always' }) */
+:root[data-m3-motion='reduce'] [data-m3-skeleton='pulse'],
+:root[data-m3-motion='reduce'] .m3-skeleton-shimmer::after { animation: none; }
+/* Tailwind's motion-safe: variant only reads the OS setting; the forced mode turns those animations off too */
+:root[data-m3-motion='reduce'] [class*='motion-safe:'] { animation: none !important; transition: none !important; }
+
 
 @keyframes m3-ctx-in {
   from { transform: translateY(-6px) scale(0.94); }

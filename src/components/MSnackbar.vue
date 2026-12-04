@@ -60,27 +60,26 @@ const variantStyles: Record<string, VariantStyle> = {
   },
   success: {
     container:
-      "bg-[#dcfce7] text-[#14532d] ring-1 ring-inset ring-[#14532d]/10 dark:bg-[#052e16] dark:text-[#bbf7d0] dark:ring-white/8",
-    icon: "text-[#16a34a] dark:text-[#4ade80]",
+      "bg-success-container text-on-success-container ring-1 ring-inset ring-on-success-container/8",
+    icon: "text-success",
     iconName: "check_circle",
-    action: "text-[#166534] hover:bg-[#14532d]/10 dark:text-[#86efac] dark:hover:bg-white/10",
-    close: "text-[#14532d]/50 hover:bg-[#14532d]/10 dark:text-[#bbf7d0]/50 dark:hover:bg-white/10",
-    progress: "bg-[#16a34a]/35 dark:bg-[#4ade80]/30",
+    action: "text-on-success-container hover:bg-on-success-container/10",
+    close: "text-on-success-container/60 hover:bg-on-success-container/10",
+    progress: "bg-on-success-container/25",
   },
   warning: {
     container:
-      "bg-[#fefce8] text-[#713f12] ring-1 ring-inset ring-[#713f12]/10 dark:bg-[#2d1a00] dark:text-[#fde68a] dark:ring-white/8",
-    icon: "text-[#d97706] dark:text-[#fcd34d]",
+      "bg-warning-container text-on-warning-container ring-1 ring-inset ring-on-warning-container/8",
+    icon: "text-warning",
     iconName: "warning",
-    action: "text-[#92400e] hover:bg-[#713f12]/10 dark:text-[#fcd34d] dark:hover:bg-white/10",
-    close: "text-[#713f12]/50 hover:bg-[#713f12]/10 dark:text-[#fde68a]/50 dark:hover:bg-white/10",
-    progress: "bg-[#d97706]/35 dark:bg-[#fcd34d]/30",
+    action: "text-on-warning-container hover:bg-on-warning-container/10",
+    close: "text-on-warning-container/60 hover:bg-on-warning-container/10",
+    progress: "bg-on-warning-container/25",
   },
   error: {
-    // error-container tokens are adaptive light/dark out of the box
     container:
       "bg-error-container text-on-error-container ring-1 ring-inset ring-on-error-container/8",
-    icon: "text-error dark:text-[#fca5a5]",
+    icon: "text-error",
     iconName: "error",
     action: "text-on-error-container hover:bg-on-error-container/10",
     close: "text-on-error-container/60 hover:bg-on-error-container/10",
@@ -121,7 +120,11 @@ const getVariantStyle = (variant: string): VariantStyle =>
             :class="t.color ? '' : getVariantStyle(t.variant).icon"
           />
 
-          <p class="flex-1 text-body-medium leading-snug">{{ t.message }}</p>
+          <div v-if="t.description" class="min-w-0 flex-1">
+            <p class="text-label-large leading-snug">{{ t.message }}</p>
+            <p class="mt-0.5 text-body-small leading-snug opacity-80">{{ t.description }}</p>
+          </div>
+          <p v-else class="flex-1 text-body-medium leading-snug">{{ t.message }}</p>
 
           <div class="flex shrink-0 items-center gap-0.5">
             <button

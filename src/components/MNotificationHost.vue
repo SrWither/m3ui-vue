@@ -30,17 +30,17 @@ const variantStyles: Record<string, { bg: string; icon: string; iconName: string
   },
   success: {
     bg: 'bg-inverse-surface text-inverse-on-surface',
-    icon: 'text-[#4ade80]',
+    icon: 'text-success-container',
     iconName: 'check_circle',
   },
   warning: {
     bg: 'bg-inverse-surface text-inverse-on-surface',
-    icon: 'text-[#fcd34d]',
+    icon: 'text-warning-container',
     iconName: 'warning',
   },
   error: {
     bg: 'bg-inverse-surface text-inverse-on-surface',
-    icon: 'text-[#f87171]',
+    icon: 'text-error-container',
     iconName: 'error',
   },
 }
