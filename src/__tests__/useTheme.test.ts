@@ -58,4 +58,18 @@ describe('useTheme', () => {
     await nextTick()
     expect(localStorage.getItem('m3-theme')).toBe('dark')
   })
+
+  it('isDark follows the applied scheme, resolving system against the media query', async () => {
+    const { theme, isDark } = withSetup()
+    theme.value = 'dark'
+    await nextTick()
+    expect(isDark.value).toBe(true)
+    theme.value = 'light'
+    await nextTick()
+    expect(isDark.value).toBe(false)
+    theme.value = 'system'
+    await nextTick()
+    expect(isDark.value).toBe(window.matchMedia('(prefers-color-scheme: dark)').matches)
+    expect(isDark.value).toBe(document.documentElement.classList.contains('dark'))
+  })
 })

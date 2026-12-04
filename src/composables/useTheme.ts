@@ -1,4 +1,4 @@
-import { ref, watchEffect, onMounted, onUnmounted } from 'vue'
+import { computed, ref, watchEffect, onMounted, onUnmounted } from 'vue'
 import { themeTransition } from './_themeTransition'
 import { initialState, readCookie, ssrValue, writeCookie } from './_ssrState'
 import { THEME_KEY, onStoragePrefix, storageKey } from './_storageKeys'
@@ -22,6 +22,8 @@ function readStored(): Theme {
 const theme = ref<Theme>(readStored())
 
 let _appliedDark: boolean | null = null
+// The scheme actually showing: `theme` resolved against the system preference when it's 'system'
+const dark = ref(false)
 
 function applyTheme(t: Theme) {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -33,6 +35,7 @@ function applyTheme(t: Theme) {
   else apply()
 
   _appliedDark = isDark
+  dark.value = isDark
 }
 
 // Apply immediately on module load (before any component mounts) — no animation
@@ -71,5 +74,8 @@ export function useTheme() {
   }
 
   // Server-side rendering with `createM3UI({ initialState })`: the user's theme as the server knows it
-  return { theme: ssrValue(theme, initialState()?.theme), cycle }
+  const serverTheme = initialState()?.theme
+  // On the server only an explicit 'dark' is known to be dark: 'system' depends on the device, so it renders light
+  const isDark = computed(() => (inBrowser ? dark.value : serverTheme === 'dark'))
+  return { theme: ssrValue(theme, serverTheme), isDark, cycle }
 }

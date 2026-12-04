@@ -55,6 +55,9 @@ function show(
   variant: NotificationVariant = 'info',
   options: NotificationOptions = {},
 ) {
+  // On the server there's no host to show it, and the list is module state shared by every request: a toast
+  // queued there would leak into other users' pages. Toasts are a client thing; -1 is an id nothing matches.
+  if (typeof document === 'undefined') return -1
   ensureMounted()
   const isLoading = options.loading ?? false
 

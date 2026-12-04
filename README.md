@@ -70,7 +70,7 @@ Roboto isn't required — without it, text falls back to `system-ui`.
 
 #### Using a different font
 
-Every component reads its typeface from two tokens in `theme.css`: `--font-sans` (default `'Roboto', system-ui, …`) and `--font-mono` (default `'Roboto Mono', ui-monospace, …`, used by `MCodeEditor` and `MMarkdown` code). Override them after importing the theme, and load the font yourself (CDN, `@fontsource/*`, or your own `@font-face`):
+Every component reads its typeface from tokens in `theme.css`: `--font-sans` (default `'Roboto', system-ui, …`), `--font-mono` (default `'Roboto Mono', ui-monospace, …`, used by `MCodeEditor` and `MMarkdown` code) and `--font-brand`, M3's brand typeface for the display and headline styles (defaults to `--font-sans`; title, body and label stay on the plain one). Override them after importing the theme, and load the font yourself (CDN, `@fontsource/*`, or your own `@font-face`):
 
 ```css
 @import '@m3ui-vue/m3ui-vue/theme';
@@ -78,6 +78,8 @@ Every component reads its typeface from two tokens in `theme.css`: `--font-sans`
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* optional: headlines in a brand face */
+  --font-brand: 'Fraunces', Georgia, serif;
 }
 ```
 

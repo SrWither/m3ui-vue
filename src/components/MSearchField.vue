@@ -48,11 +48,12 @@ const emit = defineEmits<{ 'update:modelValue': [string]; search: [string]; clea
 
 const locale = useLocale()
 const attrs = useAttrs()
-const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }))
-const inputAttrs = computed(() => {
+// Functions, not computeds: $attrs isn't reactive, so a computed over it goes stale in production builds
+const rootAttrs = () => ({ class: attrs.class, style: attrs.style })
+const inputAttrs = () => {
   const { class: _c, style: _s, ...rest } = attrs
   return rest
-})
+}
 
 const inputEl = ref<HTMLInputElement>()
 const placeholderText = computed(() => props.placeholder ?? locale.search)
@@ -93,7 +94,7 @@ defineExpose({
   <label
     class="m3-search-field flex min-w-0 items-center text-on-surface focus-within:ring-2 focus-within:ring-secondary"
     :class="[`m3-search-field-${size}`, { 'm3-search-field-slotted': $slots.leading }, disabled ? 'cursor-not-allowed opacity-38' : 'cursor-text']"
-    v-bind="rootAttrs"
+    v-bind="rootAttrs()"
   >
     <!-- A slotted 40px button sits 8px in and 4px from the text: its icon then lines up with the default one -->
     <span v-if="$slots.leading" class="-me-2 flex shrink-0 items-center"><slot name="leading" /></span>
@@ -108,7 +109,7 @@ defineExpose({
       enterkeyhint="search"
       class="min-w-0 flex-1 bg-transparent text-on-surface outline-none placeholder:text-on-surface-variant disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
       :class="size === 'sm' ? 'text-body-medium' : 'text-body-large'"
-      v-bind="inputAttrs"
+      v-bind="inputAttrs()"
       @input="onInput"
       @keydown="onKeydown"
     />

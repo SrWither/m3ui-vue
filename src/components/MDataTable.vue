@@ -12,6 +12,9 @@
  * @event rowClick Emitted with the row's data when you click a row (unless `selectOnRowClick` makes the click
  *   select it).
  * @event fetch Emitted instead of filtering locally when serverSide is true
+ * @event update:sort Emitted when a header click changes the sort — powers v-model:sort
+ * @event update:expanded Emitted with the open rows' keys when one is toggled — powers v-model:expanded
+ * @event update:hiddenColumns Emitted when the column menu hides or shows one — powers v-model:hidden-columns
  */
 import { computed, ref, useSlots, watch, onMounted } from 'vue'
 import MCheckbox from './MCheckbox.vue'
@@ -33,8 +36,12 @@ export interface DataTableColumn {
   minWidth?: string
   align?: 'left' | 'center' | 'right'
   pinned?: 'left' | 'right'
+  /** Starts hidden; the column menu (`columnToggle`) can show it */
   hidden?: boolean
 }
+
+/** The table's sort: a column key and its direction, or `null` for the rows' own order */
+export type DataTableSort = { key: string; dir: 'asc' | 'desc' } | null
 
 export interface DataTableGroup {
   key: string
@@ -52,8 +59,24 @@ const props = withDefaults(defineProps<{
   loading?: boolean
   /** Text when no rows (defaults to the locale string) */
   emptyText?: string
-  /** Unique key field in each row */
-  rowKey?: string
+  /** Unique key of each row: a field name, or a function of the row (e.g. a composite key) */
+  rowKey?: string | ((row: Record<string, any>) => string | number)
+  /** Classes for a row: a string for every row, or a function of the row and its index on the page */
+  rowClass?: string | ((row: Record<string, any>, index: number) => string | string[] | Record<string, boolean> | undefined)
+  /** The table's caption, for screen readers (visually hidden): what the table lists */
+  caption?: string
+  /**
+   * The sort (v-model:sort): pass it to control or persist it (URL, storage), leave it out and the table keeps its
+   * own
+   */
+  sort?: DataTableSort
+  /** Keys of the expanded rows (v-model:expanded); the table keeps its own when left out */
+  expanded?: (string | number)[]
+  /**
+   * Keys of the hidden columns (v-model:hidden-columns), the ones unchecked in the column menu. Left out, the table
+   * keeps its own, starting from the columns marked `hidden`
+   */
+  hiddenColumns?: string[]
   /**
    * Enable row selection with checkboxes (by default only the checkbox toggles a row; clicking the row itself
    * still emits row-click)
@@ -156,6 +179,9 @@ const emit = defineEmits<{
   'update:page': [number]
   rowClick: [Record<string, any>]
   fetch: [DataTableFetchParams]
+  'update:sort': [DataTableSort]
+  'update:expanded': [(string | number)[]]
+  'update:hiddenColumns': [string[]]
 }>()
 
 const slots = useSlots()
@@ -171,22 +197,38 @@ function hasActions() { return !!slots['row-actions'] }
 function hasExpand() { return props.expandable && !!slots['row-expand'] }
 
 const search = ref('')
-const sortKey = ref('')
-const sortDir = ref<'asc' | 'desc' | ''>('')
+// Sort, expanded rows and hidden columns are controlled when their prop is passed (v-model:*), internal otherwise
+const localSort = ref<DataTableSort>(null)
+const sortState = computed(() => (props.sort !== undefined ? props.sort : localSort.value))
+const sortKey = computed(() => sortState.value?.key ?? '')
+const sortDir = computed<'asc' | 'desc' | ''>(() => sortState.value?.dir ?? '')
+function setSort(v: DataTableSort) {
+  localSort.value = v
+  emit('update:sort', v)
+}
 const internalPage = ref(1)
-const expanded = ref<Set<any>>(new Set())
-const hiddenCols = ref<Set<string>>(new Set())
+const localExpanded = ref<(string | number)[]>([])
+const expanded = computed(() => new Set(props.expanded ?? localExpanded.value))
+// A column's own `hidden` is where it starts: the column menu can show it again
+const localHidden = ref<string[]>(props.columns.filter((c) => c.hidden).map((c) => c.key))
+const hiddenCols = computed(() => new Set(props.hiddenColumns ?? localHidden.value))
+function toggleColumn(key: string) {
+  const list = [...hiddenCols.value]
+  const next = hiddenCols.value.has(key) ? list.filter((k) => k !== key) : [...list, key]
+  localHidden.value = next
+  emit('update:hiddenColumns', next)
+}
 const colWidths = ref<Record<string, number>>({})
 const showColMenu = ref(false)
 
 const visibleColumns = computed(() =>
-  props.columns.filter(c => !c.hidden && !hiddenCols.value.has(c.key))
+  props.columns.filter(c => !hiddenCols.value.has(c.key))
 )
 
 function toggleSort(key: string) {
-  if (sortKey.value !== key) { sortKey.value = key; sortDir.value = 'asc' }
-  else if (sortDir.value === 'asc') sortDir.value = 'desc'
-  else { sortKey.value = ''; sortDir.value = '' }
+  if (sortKey.value !== key) setSort({ key, dir: 'asc' })
+  else if (sortDir.value === 'asc') setSort({ key, dir: 'desc' })
+  else setSort(null)
 }
 
 const currentPage = computed({
@@ -272,7 +314,9 @@ const selected = computed({
   get: () => props.modelValue ?? [],
   set: (val) => emit('update:modelValue', val),
 })
-function rowId(row: Record<string, any>) { return row[props.rowKey] }
+function rowId(row: Record<string, any>) {
+  return typeof props.rowKey === 'function' ? props.rowKey(row) : row[props.rowKey]
+}
 function isSelected(row: Record<string, any>) { return selected.value.some(r => rowId(r) === rowId(row)) }
 const revealOnHover = computed(() => props.selectable && props.checkboxes === 'hover' && selected.value.length === 0)
 // Hidden until the row (or the header row) is hovered or holds the focus; always there without hover
@@ -290,9 +334,10 @@ function toggleAll() {
 
 function toggleExpand(row: Record<string, any>) {
   const id = rowId(row)
-  const next = new Set(expanded.value)
-  next.has(id) ? next.delete(id) : next.add(id)
-  expanded.value = next
+  const list = [...expanded.value]
+  const next = expanded.value.has(id) ? list.filter((k) => k !== id) : [...list, id]
+  localExpanded.value = next
+  emit('update:expanded', next)
 }
 function isExpanded(row: Record<string, any>) { return expanded.value.has(rowId(row)) }
 
@@ -441,7 +486,7 @@ function colStyle(col: DataTableColumn) {
           <label v-for="col in columns" :key="col.key" class="flex cursor-pointer items-center gap-2 px-3 py-1.5 hover:bg-on-surface/4">
             <MCheckbox
               :model-value="!hiddenCols.has(col.key)"
-              @update:model-value="hiddenCols.has(col.key) ? hiddenCols.delete(col.key) : hiddenCols.add(col.key)"
+              @update:model-value="toggleColumn(col.key)"
             />
             <span class="text-body-small text-on-surface">{{ col.label }}</span>
           </label>
@@ -454,6 +499,7 @@ function colStyle(col: DataTableColumn) {
     <!-- Table -->
     <div class="overflow-x-auto" :style="{ minHeight }">
       <table class="w-full border-collapse">
+        <caption v-if="caption" class="sr-only">{{ caption }}</caption>
         <thead :class="stickyHeader ? 'sticky top-0 z-1' : ''">
           <tr class="group/row bg-surface-container-high">
             <th v-if="hasExpand()" class="w-10 px-2" :class="dense ? 'py-2' : 'py-3'" />
@@ -527,9 +573,10 @@ function colStyle(col: DataTableColumn) {
 
           <!-- Data rows -->
           <template v-else>
-            <template v-for="row in visibleRows" :key="rowId(row)">
+            <template v-for="(row, ri) in visibleRows" :key="rowId(row)">
               <tr
                 :class="[
+                  typeof rowClass === 'function' ? rowClass(row, ri) : rowClass,
                   'group/row border-t border-outline-variant transition-colors duration-100',
                   'hover:bg-on-surface/4',
                   selectable && isSelected(row) ? 'bg-primary/6' : '',

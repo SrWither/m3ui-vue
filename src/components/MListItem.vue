@@ -46,10 +46,12 @@ const props = withDefaults(
     leading?: ListItemLeading
     /** Name for the avatar (when leading='avatar') */
     avatarName?: string
+    /** Photo for the avatar (when leading='avatar'); the initials of `avatarName` show while it's missing or broken */
+    avatarSrc?: string
     /** Image URL (when leading='image') */
     image?: string
     /** Icon container background color (when leading='icon-container') */
-    iconContainerColor?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'
+    iconContainerColor?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'
     /** Trailing icon name */
     trailingIcon?: string
     /** Trailing text label */
@@ -170,7 +172,7 @@ const isActive = computed(() => {
 const resolvedLeading = computed(() => {
   if (props.leading) return props.leading
   if (props.icon) return 'icon'
-  if (props.avatarName) return 'avatar'
+  if (props.avatarName || props.avatarSrc) return 'avatar'
   if (props.image) return 'image'
   return null
 })
@@ -189,6 +191,7 @@ const iconContainerClasses: Record<string, string> = {
   tertiary: 'bg-tertiary-container text-on-tertiary-container',
   error: 'bg-error-container text-on-error-container',
   success: 'bg-success-container text-on-success-container',
+  warning: 'bg-warning-container text-on-warning-container',
 }
 
 const isDense = computed(() => list?.dense.value ?? false)
@@ -485,7 +488,7 @@ function handleTrailingToggle() {
           >
             <MIcon :name="icon!" :size="24" />
           </div>
-          <MAvatar v-else-if="resolvedLeading === 'avatar'" :name="avatarName!" :size="40" class="shrink-0" />
+          <MAvatar v-else-if="resolvedLeading === 'avatar'" :name="avatarName" :src="avatarSrc" :size="40" class="shrink-0" />
           <img v-else-if="resolvedLeading === 'image'" :src="image" alt="" class="h-14 w-14 shrink-0 rounded-md object-cover">
           <MCheckbox v-else-if="resolvedLeading === 'checkbox'" :model-value="isChecked" class="shrink-0" data-mli-part />
         </slot>
@@ -503,7 +506,7 @@ function handleTrailingToggle() {
           </div>
         </template>
         <template v-else-if="resolvedLeading === 'avatar'">
-          <MAvatar :name="avatarName!" :size="40" class="shrink-0" />
+          <MAvatar :name="avatarName" :src="avatarSrc" :size="40" class="shrink-0" />
         </template>
         <template v-else-if="resolvedLeading === 'image'">
           <img :src="image" alt="" class="h-14 w-14 shrink-0 rounded-md object-cover">

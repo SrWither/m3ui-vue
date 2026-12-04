@@ -183,6 +183,17 @@ describe('SSR', () => {
       expect(await renderToString(app)).toBe('<p>large medium</p>')
     })
 
+    it('reports a phone viewport through useDevice()', async () => {
+      const render = async (width?: number) => {
+        const app = createSSRApp({ setup: () => { const { isMobile } = lib.useDevice(); return () => h('p', String(isMobile.value)) } })
+        app.use(lib.createM3UI(width ? { initialState: { viewport: { width, height: 800 } } } : {}))
+        return renderToString(app)
+      }
+      expect(await render(390)).toBe('<p>true</p>')
+      expect(await render(1280)).toBe('<p>false</p>')
+      expect(await render()).toBe('<p>false</p>')
+    })
+
     it('without it, keeps reporting the module defaults', async () => {
       expect(await state({ palette: 'red' })).toBe('system purple standard standard')
     })
