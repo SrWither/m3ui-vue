@@ -228,3 +228,19 @@ describe('SSR', () => {
     expect(html).toContain('data-m3-state-layer="dragged"')
   })
 })
+
+describe('MLink on the server', () => {
+  it('tells absolute links to the site itself from external ones with initialState.host', async () => {
+    const render = (host?: string) => renderToString(createSSRApp({
+      render: () => [
+        h(lib.MLink, { href: 'https://example.com/docs' }, () => 'own'),
+        h(lib.MLink, { href: 'https://other.org/' }, () => 'other'),
+      ],
+    }).use(lib.createM3UI({ initialState: { host } })))
+    const withHost = await render('example.com')
+    expect(withHost.match(/target="_blank"/g)?.length).toBe(1)
+    expect(withHost).toMatch(/href="https:\/\/other\.org\/"[^>]*target="_blank"|target="_blank"[^>]*href="https:\/\/other\.org\/"/)
+    expect((await render()).match(/target="_blank"/g)?.length).toBe(2)
+  })
+})
+

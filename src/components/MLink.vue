@@ -12,6 +12,7 @@ import { computed, getCurrentInstance } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 import type { ItemLink } from '../composables/_useItemLink'
+import { initialState } from '../composables/_ssrState'
 
 const props = withDefaults(defineProps<{
   /** A vue-router location: a RouterLink with vue-router, an `<a href>` (string only) without it */
@@ -56,6 +57,9 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ click: [MouseEvent] }>()
 const t = useLocale()
 const hasRouter = !!getCurrentInstance()?.appContext.components.RouterLink
+// On the server there's no window.location: the host from createM3UI({ initialState: { host } }) (the Nuxt module
+// passes the request's), else every absolute link counts as external
+const serverHost = typeof window === 'undefined' ? initialState()?.host : undefined
 
 const url = computed(() => props.href ?? (typeof props.to === 'string' ? props.to : undefined))
 
@@ -63,7 +67,10 @@ const isExternal = computed(() => {
   if (props.external !== undefined) return props.external
   const u = url.value
   if (!u || !/^(https?:)?\/\//i.test(u)) return false
-  if (typeof window === 'undefined') return true
+  if (typeof window === 'undefined') {
+    if (!serverHost) return true
+    try { return new URL(u, `http://${serverHost}/`).host.toLowerCase() !== serverHost } catch { return true }
+  }
   try { return new URL(u, window.location.href).host !== window.location.host } catch { return false }
 })
 const opensNewTab = computed(() => !props.disabled && (props.newTab ?? isExternal.value))

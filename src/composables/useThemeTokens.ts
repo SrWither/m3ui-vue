@@ -2,6 +2,7 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 import { STYLE_ID } from './_storageKeys'
 import { THEME_TRANSITION_MS } from './_themeTransition'
 import { cubicBezier } from './motion'
+import { isHydrating } from './_hydration'
 
 export interface ThemeTokensOptions {
   /**
@@ -49,7 +50,9 @@ function mix(from: string, to: string, t: number): string {
  * The current values of some color tokens (`['primary', 'surface']` → `--color-primary`…), kept up to date across
  * light/dark, palette, contrast and generated (seed) palette changes: for what can't use CSS variables, like a
  * Chart.js dataset, a canvas or a MapLibre layer's paint. Values settle after the theme switch's color transition;
- * with `{ live: true }` they also follow it frame by frame (as `rgba()` midway). Empty strings on the server.
+ * with `{ live: true }` they also follow it frame by frame (as `rgba()` midway). Empty strings on the server, and
+ * while hydrating a server-rendered page (`createM3UI({ isHydrating })`, which `@m3ui-vue/nuxt` passes) until the
+ * component is mounted, so the first client render matches the server's.
  *
  * ```ts
  * const colors = useThemeTokens(['primary', 'tertiary', 'outline-variant'] as const)
@@ -61,7 +64,10 @@ export function useThemeTokens<T extends string>(names: readonly T[], options: T
     const style = getComputedStyle(document.documentElement)
     return Object.fromEntries(names.map((n) => [n, style.getPropertyValue(`--color-${n}`).trim()])) as Record<T, string>
   }
-  const tokens = ref(typeof document === 'undefined' ? Object.fromEntries(names.map((n) => [n, ''])) as Record<T, string> : read()) as Ref<Record<T, string>>
+  const empty = () => Object.fromEntries(names.map((n) => [n, ''])) as Record<T, string>
+  // On the server, and while hydrating, the values aren't known: read them once mounted
+  const deferred = typeof document === 'undefined' || isHydrating()
+  const tokens = ref(deferred ? empty() : read()) as Ref<Record<T, string>>
   let observer: MutationObserver | undefined
   let settle: ReturnType<typeof setTimeout> | undefined
   let frame = 0
@@ -91,6 +97,7 @@ export function useThemeTokens<T extends string>(names: readonly T[], options: T
   }
 
   onMounted(() => {
+    if (deferred) update()
     const root = document.documentElement
     // Dark mode (class), a palette or contrast (attributes), or a generated palette rewriting its <style> in <head>
     const isPaletteStyle = (node: Node | null) => (node instanceof Element ? node : node?.parentElement)?.id === STYLE_ID

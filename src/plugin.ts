@@ -141,6 +141,7 @@ function resolveInitialState(options: M3UIOptions): ResolvedInitialState {
   const viewport = state.viewport && size(state.viewport.width) && size(state.viewport.height) ? state.viewport : undefined
   return {
     viewport,
+    host: typeof state.host === 'string' && state.host ? state.host.toLowerCase() : undefined,
     theme: state.theme && THEMES.includes(state.theme) ? state.theme : 'system',
     palette: forced ? fallbackPalette : state.palette || fallbackPalette,
     contrast: (forced && options.contrast) || contrast || options.contrast || 'standard',

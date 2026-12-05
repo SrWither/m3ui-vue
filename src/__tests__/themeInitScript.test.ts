@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { themeInitScript, type ThemeInitOptions } from '../composables/themeInitScript'
+import { seedPaletteCss, themeInitScript, type ThemeInitOptions } from '../composables/themeInitScript'
 
 const html = document.documentElement
 
@@ -80,6 +80,20 @@ describe('themeInitScript', () => {
     expect(document.getElementById('m3-dynamic-palette')?.textContent).toBe('[data-palette=seed]{}')
   })
 
+  it('applies a seed default\'s CSS (seedCss) on a first visit, or always when forced', () => {
+    run({ seedCss: '[data-palette=seed]{--x:1}' })
+    expect(html.getAttribute('data-palette')).toBe('seed')
+    expect(document.getElementById('m3-dynamic-palette')?.textContent).toBe('[data-palette=seed]{--x:1}')
+    document.getElementById('m3-dynamic-palette')?.remove()
+    html.removeAttribute('data-palette')
+    localStorage.setItem('m3-palette', 'red')
+    run({ seedCss: 'x' })
+    expect(html.getAttribute('data-palette')).toBe('red')
+    expect(document.getElementById('m3-dynamic-palette')).toBeNull()
+    run({ seedCss: 'x', persistPalette: false })
+    expect(html.getAttribute('data-palette')).toBe('seed')
+  })
+
   it('ignores cached CSS of another palette', () => {
     localStorage.setItem('m3-palette', 'red')
     localStorage.setItem('m3-palette-css', JSON.stringify({ id: 'seed', css: 'x' }))
@@ -128,5 +142,14 @@ describe('themeInitScript', () => {
 
   it('escapes the options it inlines', () => {
     expect(themeInitScript({ palette: '</script><script>alert(1)' })).not.toContain('</script>')
+  })
+})
+
+describe('seedPaletteCss', () => {
+  it('generates the seed palette\'s light and dark blocks, status colors included', async () => {
+    const css = await seedPaletteCss('#b33b15')
+    expect(css).toContain("[data-palette='seed'] {")
+    expect(css).toContain("[data-palette='seed'].dark {")
+    expect(css).toMatch(/--color-info: #[0-9a-f]{6};/)
   })
 })

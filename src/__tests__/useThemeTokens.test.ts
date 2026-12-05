@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, type Ref } from 'vue'
 import { useThemeTokens } from '../composables/useThemeTokens'
+import { M3_HYDRATING_KEY } from '../composables/_hydration'
 
 const root = document.documentElement
 afterEach(() => {
@@ -18,6 +19,17 @@ function use(live = false) {
 const flush = () => new Promise((r) => setTimeout(r, 0))
 
 describe('useThemeTokens', () => {
+  it('renders empty while hydrating, like the server, and reads the tokens once mounted', () => {
+    root.style.setProperty('--color-primary', '#6750a4')
+    const seen: string[] = []
+    let tokens!: Ref<Record<'primary', string>>
+    mount(defineComponent({
+      setup: () => { tokens = useThemeTokens(['primary'] as const); return () => { seen.push(tokens.value.primary); return h('div') } },
+    }), { global: { provide: { [M3_HYDRATING_KEY as symbol]: () => true } } })
+    expect(seen[0]).toBe('')
+    expect(tokens.value.primary).toBe('#6750a4')
+  })
+
   it('reads the tokens from <html>', () => {
     root.style.setProperty('--color-primary', '#6750a4')
     const { tokens, w } = use()

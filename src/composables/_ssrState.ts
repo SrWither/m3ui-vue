@@ -11,10 +11,15 @@ export interface M3InitialState {
   contrast?: ContrastLevel
   /** The browser window's size: the adaptive layouts and `useWindowSizeClass()` render for it instead of compact. */
   viewport?: { width: number; height: number }
+  /**
+   * The site's host as the request names it (`example.com`, `localhost:3000`), so `MLink` tells absolute links to
+   * the site itself from external ones on the server as it does in the browser.
+   */
+  host?: string
 }
 
 /** `initialState` with the plugin's defaults filled in (the viewport stays optional: there's no default for it). */
-export type ResolvedInitialState = Required<Omit<M3InitialState, 'viewport'>> & Pick<M3InitialState, 'viewport'>
+export type ResolvedInitialState = Required<Omit<M3InitialState, 'viewport' | 'host'>> & Pick<M3InitialState, 'viewport' | 'host'>
 
 // Internal: `createM3UI({ initialState })`, resolved against the plugin's defaults
 export const M3_INITIAL_STATE_KEY: InjectionKey<ResolvedInitialState> = Symbol('m3-initial-state')
