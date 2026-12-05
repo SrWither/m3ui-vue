@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.13.3] - Unreleased
+
+### Fixed
+- `MSwitch` toggles with Enter as well as Space (a native checkbox only takes Space); a held key doesn't repeat it
+
 ## [1.13.2] - 2026-12-05
 
 ### Added
