@@ -68,6 +68,7 @@ function update(patch: Partial<MortgageInput>) {
 }
 
 const loan = computed(() => Math.max(0, props.modelValue.price - props.modelValue.down))
+const downPercentFmt = computed(() => new Intl.NumberFormat(locale.lang, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }))
 const downPercent = computed(() => (props.modelValue.price > 0 ? (props.modelValue.down / props.modelValue.price) * 100 : 0))
 
 const schedule = computed(() =>
@@ -131,7 +132,7 @@ defineExpose({ loan, monthly, schedule })
             :min="0"
             :max="modelValue.price"
             :step="1000"
-            :hint="`${downPercent.toFixed(1)}%`"
+            :hint="downPercentFmt.format(downPercent / 100)"
             leading-icon="savings"
             data-field="down"
             @update:model-value="(v) => update({ down: Math.min(v ?? 0, modelValue.price) })"

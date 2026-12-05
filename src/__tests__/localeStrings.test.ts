@@ -9,6 +9,12 @@ import MBar from '../components/MBar.vue'
 import MCopyButton from '../components/MCopyButton.vue'
 import MExportButton from '../components/MExportButton.vue'
 import MBreadcrumbs from '../components/MBreadcrumbs.vue'
+import MPinInput from '../components/MPinInput.vue'
+import MPasswordMeter from '../components/MPasswordMeter.vue'
+import MRating from '../components/MRating.vue'
+import MFloorPlan from '../components/MFloorPlan.vue'
+import MOrderBook from '../components/MOrderBook.vue'
+import MMortgageCalculator from '../components/MMortgageCalculator.vue'
 
 // Built-in text that used to be hard-coded (Spanish in MStepper/MVirtualTable, English elsewhere) follows the app's
 // locale, and props still win.
@@ -40,5 +46,21 @@ describe('built-in text follows the locale', () => {
     expect(mount(MCopyButton, { props: { value: 'x', label: 'Mine' }, ...es }).find('button').attributes('aria-label')).toBe('Mine')
     expect(mount(MExportButton, { props: { data: [] }, ...es }).text()).toContain(esLocale.export)
     expect(mount(MBreadcrumbs, { props: { items: [{ label: 'Home' }] }, ...es }).find('nav').attributes('aria-label')).toBe(esLocale.breadcrumb)
+  })
+
+  it('MPinInput, MPasswordMeter, MRating and MFloorPlan take their default text from the locale', () => {
+    expect(mount(MPinInput, { props: { modelValue: '', length: 4 }, ...es }).find('input').attributes('aria-label')).toBe('Dígito 1 de 4')
+    expect(mount(MPasswordMeter, { props: { value: 'a' }, ...es }).text()).toBe('Muy débil')
+    expect(mount(MPasswordMeter, { props: { value: 'a', labels: ['x', 'x', 'x', 'x', 'x'] }, ...es }).text()).toBe('x')
+    expect(mount(MRating, { props: { modelValue: 3.5, readonly: true }, ...es }).find('[aria-label]').attributes('aria-label')).toBe('3,5 de 5')
+    const plan = mount(MFloorPlan, { props: { tables: [{ id: 1, label: 'T1', x: 100, y: 100, status: 'bill' }] }, ...es })
+    expect(plan.find('[role="button"]').attributes('aria-label')).toContain('Cuenta pedida')
+  })
+
+  it('MOrderBook and MMortgageCalculator format percentages with the locale', () => {
+    const book = mount(MOrderBook, { props: { bids: [[99.5, 1]], asks: [[100.5, 1]] }, ...es }).text()
+    expect(book).toMatch(/1,000\s?%/)
+    const mortgage = mount(MMortgageCalculator, { props: { modelValue: { price: 300000, down: 45000, rate: 5, years: 30 } }, ...es }).text()
+    expect(mortgage).toMatch(/15,0\s?%/)
   })
 })

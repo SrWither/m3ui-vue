@@ -122,7 +122,7 @@ const props = withDefaults(defineProps<{
   /** The plan's size in plan units */
   width?: number
   height?: number
-  /** Status keys to their look */
+  /** Status keys to their look. Defaults to `free`, `occupied`, `bill` and `reserved`, labeled from the locale */
   statuses?: Record<string, FloorStatus>
   /** Drag tables around; otherwise a click opens one */
   editable?: boolean
@@ -209,12 +209,6 @@ const props = withDefaults(defineProps<{
 }>(), {
   width: 1000,
   height: 600,
-  statuses: () => ({
-    free: { label: 'Free', color: 'surface' },
-    occupied: { label: 'Occupied', color: 'primary', icon: 'restaurant' },
-    bill: { label: 'Bill requested', color: 'tertiary', icon: 'receipt_long' },
-    reserved: { label: 'Reserved', color: 'secondary', icon: 'event' },
-  }),
   editable: false,
   grid: 10,
   showGrid: true,
@@ -334,6 +328,12 @@ const emit = defineEmits<{
   move: [moved: { id: string | number; x: number; y: number }[]]
 }>()
 const locale = useLocale()
+const statuses = computed<Record<string, FloorStatus>>(() => props.statuses ?? {
+  free: { label: locale.floorFree, color: 'surface' },
+  occupied: { label: locale.floorOccupied, color: 'primary', icon: 'restaurant' },
+  bill: { label: locale.floorBillRequested, color: 'tertiary', icon: 'receipt_long' },
+  reserved: { label: locale.floorReserved, color: 'secondary', icon: 'event' },
+})
 
 const root = ref<HTMLElement>()
 /** A finger: bigger handles */
@@ -609,7 +609,7 @@ const placed = computed(() =>
   tables.value.map((t) => {
     const at = draft.value?.get(t.id) ?? { x: t.x, y: t.y }
     const size = sizeDraft.value?.id === t.id ? { w: sizeDraft.value.w, h: sizeDraft.value.h } : sizeOf(t)
-    return { t, x: at.x, y: at.y, size, chairs: chairsOf(t, size), status: t.status ? props.statuses[t.status] : undefined }
+    return { t, x: at.x, y: at.y, size, chairs: chairsOf(t, size), status: t.status ? statuses.value[t.status] : undefined }
   }),
 )
 const ROLES = new Set(['primary', 'secondary', 'tertiary', 'error', 'success', 'surface'])
@@ -1656,7 +1656,7 @@ const context: FloorPlanContext = {
   kinds,
   tableSize: (t: FloorTable) => sizeOf(t),
   measure: computed(() => props.measure),
-  statuses: computed(() => props.statuses),
+  statuses,
   size: computed(() => ({ width: props.width, height: props.height })),
   canUndo: computed(() => past.value.length > 0 || !!drawing.value),
   canRedo: computed(() => future.value.length > 0),
@@ -1808,7 +1808,8 @@ async function toPNG(pixelRatio = 2): Promise<Blob> {
 // ── Measurements: lengths in your unit while editing ──
 const measured = (v: number) => {
   const m = props.measure!
-  return `${(v / m.per).toFixed(m.decimals ?? 2)} ${m.unit}`
+  const d = m.decimals ?? 2
+  return `${new Intl.NumberFormat(locale.lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v / m.per)} ${m.unit}`
 }
 const measureLabels = computed(() => {
   const out: { x: number; y: number; text: string }[] = []

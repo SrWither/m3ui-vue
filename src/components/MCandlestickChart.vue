@@ -256,6 +256,7 @@ const change = computed(() => {
   const prev = props.data[shownIdx.value - 1]
   return c.close - (prev ? prev.close : c.open)
 })
+const changePercentFmt = computed(() => new Intl.NumberFormat(locale.lang, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'always' }))
 const changePercent = computed(() => {
   const c = shown.value
   if (!c) return 0
@@ -461,7 +462,7 @@ defineExpose({
           <span><span class="text-on-surface-variant">{{ locale.chartHigh }}</span> {{ price(shown.high) }}</span>
           <span><span class="text-on-surface-variant">{{ locale.chartLow }}</span> {{ price(shown.low) }}</span>
           <span><span class="text-on-surface-variant">{{ locale.chartClose }}</span> {{ price(shown.close) }}</span>
-          <span :style="{ color: change >= 0 ? upColor : downColor }">{{ change >= 0 ? '+' : '' }}{{ changePercent.toFixed(2) }}%</span>
+          <span :style="{ color: change >= 0 ? upColor : downColor }">{{ changePercentFmt.format(changePercent / 100) }}</span>
           <span v-if="hasVolume && shown.volume !== undefined"><span class="text-on-surface-variant">{{ locale.chartVolume }}</span> {{ compact(shown.volume) }}</span>
         </template>
       </slot>

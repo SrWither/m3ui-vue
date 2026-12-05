@@ -1022,6 +1022,25 @@ export interface M3Locale {
   showingRange: string
   /** MFlow's role for screen readers (aria-roledescription) */
   flowRoleDescription: string
+
+  // Assorted component strings (1.13.2)
+  /** Each MPinInput box's accessible name: `{index}`, `{total}` */
+  pinDigit: string
+  /** MRichTextEditor's placeholder when none is given */
+  editorPlaceholder: string
+  /** MPasswordMeter's default labels, weakest to strongest */
+  passwordVeryWeak: string
+  passwordWeak: string
+  passwordFair: string
+  passwordGood: string
+  passwordStrong: string
+  /** MFloorPlan's default table statuses */
+  floorFree: string
+  floorOccupied: string
+  floorBillRequested: string
+  floorReserved: string
+  /** MRating's value for screen readers: `{value}`, `{max}` */
+  ratingValue: string
 }
 
 export const defaultLocale: M3Locale = {
@@ -1879,6 +1898,18 @@ export const defaultLocale: M3Locale = {
   shaderUnsupported: 'Shaders are not supported in this browser.',
   showingRange: 'showing {start}–{end}',
   flowRoleDescription: 'flow diagram',
+  pinDigit: 'Digit {index} of {total}',
+  editorPlaceholder: 'Start writing...',
+  passwordVeryWeak: 'Very weak',
+  passwordWeak: 'Weak',
+  passwordFair: 'Fair',
+  passwordGood: 'Good',
+  passwordStrong: 'Strong',
+  floorFree: 'Free',
+  floorOccupied: 'Occupied',
+  floorBillRequested: 'Bill requested',
+  floorReserved: 'Reserved',
+  ratingValue: '{value} of {max}',
 }
 
 export const M3_LOCALE_KEY: InjectionKey<MaybeRef<Partial<M3Locale>>> = Symbol('m3-locale')

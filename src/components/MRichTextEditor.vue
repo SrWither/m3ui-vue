@@ -196,7 +196,7 @@ onMounted(async () => {
       Link.configure({ openOnClick: false }),
       Image,
       Highlight.configure({ multicolor: true }),
-      Placeholder.configure({ placeholder: props.placeholder ?? 'Start writing...' }),
+      Placeholder.configure({ placeholder: () => props.placeholder ?? locale.editorPlaceholder }),
       TextStyle,
       Color,
     ],

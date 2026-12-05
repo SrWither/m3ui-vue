@@ -92,6 +92,7 @@ const bidRows = computed(() => build(props.bids, 'bid'))
 const askRows = computed(() => build(props.asks, 'ask'))
 const maxTotal = computed(() => Math.max(bidRows.value.at(-1)?.total ?? 0, askRows.value.at(-1)?.total ?? 0, 1e-12))
 
+const percentFmt = computed(() => new Intl.NumberFormat(locale.lang, { style: 'percent', minimumFractionDigits: 3, maximumFractionDigits: 3 }))
 const spread = computed(() => {
   const b = bidRows.value[0]?.price
   const a = askRows.value[0]?.price
@@ -179,7 +180,7 @@ function pick(r: Row, side: 'bid' | 'ask') {
             <MIcon v-if="direction" :name="direction === 'up' ? 'arrow_upward' : 'arrow_downward'" :size="18" />
           </span>
           <span v-if="spread" class="ms-auto text-label-medium text-on-surface-variant" data-spread>
-            {{ locale.bookSpread }} {{ priceFmt.format(spread.value) }} ({{ spread.percent.toFixed(3) }}%)
+            {{ locale.bookSpread }} {{ priceFmt.format(spread.value) }} ({{ percentFmt.format(spread.percent / 100) }})
           </span>
         </slot>
       </div>
@@ -212,7 +213,7 @@ function pick(r: Row, side: 'bid' | 'ask') {
             <MIcon v-if="direction" :name="direction === 'up' ? 'arrow_upward' : 'arrow_downward'" :size="18" />
           </span>
           <span v-if="spread" class="ms-auto text-label-medium text-on-surface-variant" data-spread>
-            {{ locale.bookSpread }} {{ priceFmt.format(spread.value) }} ({{ spread.percent.toFixed(3) }}%)
+            {{ locale.bookSpread }} {{ priceFmt.format(spread.value) }} ({{ percentFmt.format(spread.percent / 100) }})
           </span>
         </slot>
       </div>

@@ -6,18 +6,18 @@
  * @event score Emitted whenever value changes — -1 for an empty value, or 0-4 otherwise
  */
 import { computed, watch } from 'vue'
+import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
     /** Password to score */
     value: string
-    /** 5 labels, weakest to strongest. */
+    /** 5 labels, weakest to strongest. Defaults to the locale's `passwordVeryWeak` … `passwordStrong` */
     labels?: string[]
     /** Length considered "long enough" — also used (+4) as the "very long" bonus threshold. */
     minLength?: number
   }>(),
   {
-    labels: () => ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'],
     minLength: 8,
   },
 )
@@ -43,7 +43,9 @@ const TEXT_COLORS = ['text-error', 'text-error', 'text-tertiary', 'text-primary'
 
 const barColor = computed(() => COLORS[score.value])
 const textColor = computed(() => TEXT_COLORS[score.value])
-const label = computed(() => props.labels[score.value] ?? '')
+const locale = useLocale()
+const labels = computed(() => props.labels ?? [locale.passwordVeryWeak, locale.passwordWeak, locale.passwordFair, locale.passwordGood, locale.passwordStrong])
+const label = computed(() => labels.value[score.value] ?? '')
 
 watch([() => props.value, score], () => emit('score', hasValue.value ? score.value : -1), { immediate: true })
 </script>

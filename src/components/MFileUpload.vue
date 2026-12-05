@@ -148,8 +148,9 @@ function isAccepted(file: File) {
 
 function formatSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  const fmt = new Intl.NumberFormat(locale.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  if (bytes < 1024 * 1024) return `${fmt.format(bytes / 1024)} KB`
+  return `${fmt.format(bytes / (1024 * 1024))} MB`
 }
 
 function processFiles(fileList: FileList | File[]) {

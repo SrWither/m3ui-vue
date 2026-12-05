@@ -11,6 +11,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
+import { useLocale, formatMessage } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
@@ -66,6 +67,7 @@ const props = withDefaults(
   },
 )
 
+const locale = useLocale()
 const totalLength = computed(() => (props.groups?.length ? props.groups.reduce((a, b) => a + b, 0) : props.length))
 
 // Index (0-based) of the last box in each group except the last — a
@@ -251,7 +253,7 @@ defineExpose({
           autocomplete="one-time-code"
           maxlength="1"
           :disabled="isDisabled"
-          :aria-label="`Digit ${i + 1} of ${totalLength}`"
+          :aria-label="formatMessage(locale.pinDigit, { index: i + 1, total: totalLength }, locale.lang)"
           :aria-invalid="hasError || undefined"
           :aria-describedby="errorMessage || hint ? messageId : undefined"
           :class="boxClasses"

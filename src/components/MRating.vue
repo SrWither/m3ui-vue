@@ -12,6 +12,7 @@ import { computed, ref } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MIcon from './MIcon.vue'
+import { useLocale, formatMessage } from '../composables/useLocale'
 
 // Not part of the official M3 spec — built from M3 primitives instead: filled/outlined
 // Material Symbol pairs, on-surface-variant for the unselected icon, a 40px circular
@@ -202,7 +203,11 @@ function stateLayerClass(i: number) {
   return pressed.value ? 'opacity-[0.10]' : 'opacity-[0.08]'
 }
 
-const valueText = computed(() => `${clamp(props.modelValue || 0)} / ${props.max}`)
+const locale = useLocale()
+const valueText = computed(() => {
+  const fmt = new Intl.NumberFormat(locale.lang, { maximumFractionDigits: 2 })
+  return formatMessage(locale.ratingValue, { value: fmt.format(clamp(props.modelValue || 0)), max: fmt.format(props.max) }, locale.lang)
+})
 
 defineExpose({
   /** Checks its rules and shows the result; resolves to whether they pass */
