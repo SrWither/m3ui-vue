@@ -15,6 +15,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `MDataTable`: a column's `render` draws its cells from code (text or VNodes made with `h()`); a `cell-<key>` slot still wins
 
 ### Changed
+- **Focus rings follow M3's focus indicator everywhere: 3px `secondary`, 2px outside the element** (inside it where a parent clips), instead of each component's own 2px ring; `MCheckbox`'s wraps its box so it clears the label
+- **State layers at M3's opacities**: hovers that were 4% (table and tree rows, date picker cells, command palette, expansion panel…) are 8%; `MSplitter`'s handle 8/10/16%
 - **`MAlert`'s `info` type (its default) and `MResult`'s `info` status use the new `info` colors instead of `primary-container`**
 - **The ready-made palettes in `palettes.css` set `success`, `warning` and `info`, harmonized with each palette's seed**, instead of every palette sharing the baseline's green and amber (`monochrome` keeps them)
 - **Default text that was English in every app now follows the locale**: `MRichTextEditor`'s placeholder, `MPasswordMeter`'s labels, `MFloorPlan`'s default table statuses. New locale strings `pinDigit`, `editorPlaceholder`, `passwordVeryWeak`, `passwordWeak`, `passwordFair`, `passwordGood`, `passwordStrong`, `floorFree`, `floorOccupied`, `floorBillRequested`, `floorReserved` and `ratingValue` in every locale
