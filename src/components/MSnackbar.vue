@@ -131,7 +131,7 @@ const getVariantStyle = (variant: string): VariantStyle =>
               v-if="t.action"
               type="button"
               class="cursor-pointer rounded px-2 py-1 text-label-large font-semibold transition-colors"
-              :class="t.color ? 'text-white/90 hover:bg-white/15' : getVariantStyle(t.variant).action"
+              :class="t.color ? 'text-white/90 hover:bg-white/8' : getVariantStyle(t.variant).action"
               @click="
                 () => {
                   t.action!.onClick();
@@ -145,7 +145,7 @@ const getVariantStyle = (variant: string): VariantStyle =>
             <button
               type="button"
               class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors"
-              :class="t.color ? 'text-white/60 hover:bg-white/15' : getVariantStyle(t.variant).close"
+              :class="t.color ? 'text-white/60 hover:bg-white/8' : getVariantStyle(t.variant).close"
               :aria-label="closeAriaLabel ?? locale.close"
               @click="dismiss(t.id)"
             >

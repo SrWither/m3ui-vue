@@ -403,7 +403,7 @@ const locale = useLocale()
       :href="l.url ?? '#'"
       :target="l.url ? '_blank' : undefined"
       :rel="l.url ? 'noopener noreferrer' : undefined"
-      class="absolute rounded-xs hover:bg-primary/12"
+      class="absolute rounded-xs hover:bg-primary/8"
       :class="{ 'pointer-events-none': tool !== 'select' }"
       :style="{ left: `${l.left * linkScale}px`, top: `${l.top * linkScale}px`, width: `${l.width * linkScale}px`, height: `${l.height * linkScale}px` }"
       @click="(e: MouseEvent) => { if (!l.url) { e.preventDefault(); emit('link', { dest: l.dest }) } else emit('link', { url: l.url }) }"

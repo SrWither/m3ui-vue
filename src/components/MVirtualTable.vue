@@ -138,7 +138,7 @@ const locale = useLocale()
         <div
           v-for="{ row, index, top } in visibleRows"
           :key="row[rowKey] ?? index"
-          class="absolute start-0 end-0 flex border-t border-outline-variant transition-colors duration-75 hover:bg-on-surface/4"
+          class="absolute start-0 end-0 flex border-t border-outline-variant transition-colors duration-75 hover:bg-on-surface/8"
           :class="index % 2 === 0 ? '' : 'bg-surface-container-lowest/50'"
           :style="{ top: `${top}px`, height: `${rowHeight}px` }"
           @click="emit('rowClick', row)"

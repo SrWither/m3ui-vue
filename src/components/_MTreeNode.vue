@@ -86,7 +86,7 @@ function onAfterLeave(el: Element) {
         !node.disabled && isSelected
           ? 'bg-primary/10'
           : !node.disabled
-            ? 'hover:bg-on-surface/4'
+            ? 'hover:bg-on-surface/8'
             : '',
       ]"
       @click="onRowClick"

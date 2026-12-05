@@ -413,7 +413,7 @@ const hasActions = computed(() => !!slots['row-actions'])
               :key="rowId(row)"
               :class="[
                 'group/row border-t border-outline-variant transition-colors duration-100',
-                'hover:bg-on-surface/4',
+                'hover:bg-on-surface/8',
                 selectable && isSelected(row) ? 'bg-primary/6' : '',
                 selectable && selectOnRowClick ? 'cursor-pointer' : '',
               ]"

@@ -228,7 +228,7 @@ function onDialog(open: boolean) {
                     ? 'border border-primary text-primary cursor-pointer hover:bg-primary/8'
                     : day.current
                       ? 'cursor-pointer text-on-surface hover:bg-on-surface/8'
-                      : 'cursor-pointer text-on-surface-variant/50 hover:bg-on-surface/4',
+                      : 'cursor-pointer text-on-surface-variant/50 hover:bg-on-surface/8',
             ]"
             :disabled="day.disabled"
             @click="selectDay(day)"

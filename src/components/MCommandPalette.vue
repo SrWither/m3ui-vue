@@ -186,7 +186,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
                   type="button"
                   :data-cmd-active="filtered.indexOf(item) === activeIndex || undefined"
                   class="flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start transition-colors"
-                  :class="filtered.indexOf(item) === activeIndex ? 'bg-primary/12 text-primary' : 'text-on-surface hover:bg-on-surface/4'"
+                  :class="filtered.indexOf(item) === activeIndex ? 'bg-primary/12 text-primary' : 'text-on-surface hover:bg-on-surface/8'"
                   @click="selectItem(item)"
                   @pointerenter="activeIndex = filtered.indexOf(item)"
                 >

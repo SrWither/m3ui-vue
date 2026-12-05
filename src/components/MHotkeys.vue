@@ -151,7 +151,7 @@ const grouped = () => {
           <div
             v-for="b in bindings"
             :key="b.keys"
-            class="flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-on-surface/4"
+            class="flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-on-surface/8"
             :class="b.disabled && 'opacity-38'"
           >
             <span class="text-body-medium text-on-surface">{{ b.label }}</span>

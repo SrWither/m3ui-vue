@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
       class="group z-10 flex shrink-0 items-center justify-center outline-none transition-colors"
       :class="[
         isHorizontal ? 'w-2 cursor-col-resize' : 'h-2 cursor-row-resize',
-        dragging ? 'bg-primary/20' : 'bg-outline-variant/40 hover:bg-primary/12 focus-visible:bg-primary/12',
+        dragging ? 'bg-primary/16' : 'bg-outline-variant/40 hover:bg-primary/8 focus-visible:bg-primary/10',
       ]"
       style="touch-action: none"
       @pointerdown="onPointerDown"

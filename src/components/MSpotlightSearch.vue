@@ -218,7 +218,7 @@ onBeforeUnmount(() => {
                   type="button"
                   :data-spot-active="results.indexOf(item) === activeIndex || undefined"
                   class="flex w-full cursor-pointer items-center gap-3 px-5 py-3 text-start transition-colors"
-                  :class="results.indexOf(item) === activeIndex ? 'bg-primary/12' : 'hover:bg-on-surface/4'"
+                  :class="results.indexOf(item) === activeIndex ? 'bg-primary/12' : 'hover:bg-on-surface/8'"
                   @click="selectResult(item)"
                   @pointerenter="activeIndex = results.indexOf(item)"
                 >

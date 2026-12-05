@@ -73,7 +73,7 @@ const wrapperClass = computed(() => {
       :type="expandable ? 'button' : undefined"
       class="flex w-full items-center gap-4 px-5 py-4 text-start transition-colors duration-150 focus-visible:outline-none focus-visible:bg-on-surface/10"
       :class="expandable ? [
-        disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer hover:bg-on-surface/4',
+        disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer hover:bg-on-surface/8',
         isOpen ? 'bg-on-surface/4' : '',
       ] : ''"
       :aria-expanded="expandable ? isOpen : undefined"

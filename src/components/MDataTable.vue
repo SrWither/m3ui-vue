@@ -493,7 +493,7 @@ function colStyle(col: DataTableColumn) {
       <div v-if="columnToggle" class="relative">
         <MIconButton icon="view_column" :label="columnsLabel ?? locale.columns" :size="36" @click="showColMenu = !showColMenu" />
         <div v-if="showColMenu" class="absolute end-0 top-full z-10 mt-1 min-w-40 rounded-lg bg-surface-container py-2 shadow-elevation-3">
-          <label v-for="col in columns" :key="col.key" class="flex cursor-pointer items-center gap-2 px-3 py-1.5 hover:bg-on-surface/4">
+          <label v-for="col in columns" :key="col.key" class="flex cursor-pointer items-center gap-2 px-3 py-1.5 hover:bg-on-surface/8">
             <MCheckbox
               :model-value="!hiddenCols.has(col.key)"
               @update:model-value="toggleColumn(col.key)"
@@ -588,7 +588,7 @@ function colStyle(col: DataTableColumn) {
                 :class="[
                   typeof rowClass === 'function' ? rowClass(row, ri) : rowClass,
                   'group/row border-t border-outline-variant transition-colors duration-100',
-                  'hover:bg-on-surface/4',
+                  'hover:bg-on-surface/8',
                   selectable && isSelected(row) ? 'bg-primary/6' : '',
                   striped ? 'even:bg-surface-container-lowest' : '',
                   selectable && selectOnRowClick ? 'cursor-pointer' : '',

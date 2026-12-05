@@ -345,7 +345,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
                           ? 'border border-primary text-primary rounded-full cursor-pointer hover:bg-primary/8'
                           : day.current
                             ? 'cursor-pointer text-on-surface rounded-full hover:bg-on-surface/8'
-                            : 'cursor-pointer text-on-surface-variant/50 rounded-full hover:bg-on-surface/4',
+                            : 'cursor-pointer text-on-surface-variant/50 rounded-full hover:bg-on-surface/8',
                 ]"
                 :disabled="day.disabled"
                 @mouseenter="picking === 'end' && (hovered = day.iso)"
