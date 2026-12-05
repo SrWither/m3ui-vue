@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.14.0] - Unreleased
+## [1.14.0] - 2026-12-05
 
 ### Added
 - `MParticles` and `useParticles()` (new `/particles` entry, on tsParticles as optional peers `@tsparticles/engine` + `@tsparticles/slim`): `links`, `snow`, `bubbles` and `stars` presets in the theme's colors (token names or CSS colors, a list for one color per particle) that follow dark mode and palette changes; `options` merged over the preset; sized to their own box or `fullScreen`; paused under reduced motion
