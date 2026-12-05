@@ -91,3 +91,22 @@ describe('useColorPalette', () => {
     expect(localStorage.getItem('m3-palette')).toBe('sand')
   })
 })
+
+describe('palettes.css status colors', () => {
+  it('every ready-made palette sets success, warning and info in light and dark, harmonized with its seed', async () => {
+    const { readFileSync } = await import('node:fs')
+    const css = readFileSync('src/styles/palettes.css', 'utf8')
+    const theme = readFileSync('src/styles/theme.css', 'utf8')
+    for (const role of ['info', 'on-info', 'info-container', 'on-info-container']) expect(theme.match(new RegExp(`--color-${role}:`, 'g'))?.length).toBe(2)
+    for (const p of palettes) {
+      if (p.id === 'purple' || p.id === 'monochrome') continue
+      for (const sel of [`[data-palette='${p.id}'] {`, `[data-palette='${p.id}'].dark {`]) {
+        const start = css.indexOf(sel)
+        const block = css.slice(start, css.indexOf('\n}', start))
+        for (const c of ['success', 'warning', 'info']) {
+          for (const role of [c, `on-${c}`, `${c}-container`, `on-${c}-container`]) expect(block, `${sel} ${role}`).toContain(`--color-${role}:`)
+        }
+      }
+    }
+  })
+})
