@@ -7,6 +7,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.13.2] - Unreleased
 
+### Added
+- `MDataTable`: a column's `render` draws its cells from code (text or VNodes made with `h()`); a `cell-<key>` slot still wins
+
 ### Changed
 - **Default text that was English in every app now follows the locale**: `MRichTextEditor`'s placeholder, `MPasswordMeter`'s labels, `MFloorPlan`'s default table statuses. New locale strings `pinDigit`, `editorPlaceholder`, `passwordVeryWeak`, `passwordWeak`, `passwordFair`, `passwordGood`, `passwordStrong`, `floorFree`, `floorOccupied`, `floorBillRequested`, `floorReserved` and `ratingValue` in every locale
 - **Percentages and decimals are formatted for the locale** (`0,125 %` in Spanish) in `MOrderBook`'s spread, `MCandlestickChart`'s change, `MMortgageCalculator`'s down payment, `MFileUpload`'s file sizes and `MFloorPlan`'s measurements
