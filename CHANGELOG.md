@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.13.1] - Unreleased
+
+### Fixed
+- Overlays teleported to `<body>` from inside an `MScheme` (`MDialog`, menus, tooltips, sheets, select dropdowns, pickers, `v-tooltip`…) keep its colors instead of showing the app's palette
+- A light/dark switch also transitions the colors of an `MScheme`, instead of snapping them
+
 ## [1.13.0] - 2026-12-05
 
 ### Added
