@@ -12,9 +12,9 @@
     "semantic_hash": "f61180fe689860444f103430f328873f"
   },
   "package.json": {
-    "mtime": 1796452815.6431847,
-    "seen": 1796452818.7369933,
-    "ast_hash": "d3a5ea3f9b0f5e85e6405c65c8fbcde2",
+    "mtime": 1796457060.4286537,
+    "seen": 1796457066.9710114,
+    "ast_hash": "b23f9b7d079627026e1b4d5fe13e66a4",
     "semantic_hash": ""
   },
   "scripts/generate-api.mjs": {
@@ -630,10 +630,10 @@
     "semantic_hash": "34a9cf81d0e8c34cb9f83712ae4b1a78"
   },
   "src/__tests__/themeTransition.test.ts": {
-    "mtime": 1792259362.666054,
-    "seen": 1793318638.6111774,
-    "ast_hash": "0eb22d5b6964867c5f2e845d91ffa553",
-    "semantic_hash": "0eb22d5b6964867c5f2e845d91ffa553"
+    "mtime": 1796457068.8458588,
+    "seen": 1796482993.1815403,
+    "ast_hash": "118a6457bc1ac5110edb497b14cb43cf",
+    "semantic_hash": ""
   },
   "src/__tests__/useAutoGrow.test.ts": {
     "mtime": 1792686059.6699874,
@@ -828,9 +828,9 @@
     "semantic_hash": "065d0b02937a42f3ea3eecf8a557ea74"
   },
   "src/components/MAutocomplete.vue": {
-    "mtime": 1796409720.7831097,
-    "seen": 1796409730.4248753,
-    "ast_hash": "53f923a1987da8199ee867311b549d46",
+    "mtime": 1796482520.7144253,
+    "seen": 1796482993.1816273,
+    "ast_hash": "315c8677b6744f1cd48fd289d840050a",
     "semantic_hash": ""
   },
   "src/components/MAvatar.vue": {
@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "src/components/MBottomSheet.vue": {
-    "mtime": 1796409720.7833679,
-    "seen": 1796409730.424895,
-    "ast_hash": "03a9dd5db55277d961f5e32b70f32054",
+    "mtime": 1796482520.71504,
+    "seen": 1796482993.1816607,
+    "ast_hash": "dd37ea800ecc63104dc77c90de3f3758",
     "semantic_hash": ""
   },
   "src/components/MBottomSheetScaffold.vue": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "src/components/MColorPicker.vue": {
-    "mtime": 1795998438.4095602,
-    "seen": 1795998444.3774168,
-    "ast_hash": "03deeaf700e608285d85c3ae5a3cea46",
+    "mtime": 1796482520.713478,
+    "seen": 1796482993.1817083,
+    "ast_hash": "cc9cf77282f689ae96d06932cefab90e",
     "semantic_hash": ""
   },
   "src/components/MColorPickerModal.vue": {
@@ -972,9 +972,9 @@
     "semantic_hash": "2a45ab89e1c23d2308a2d5e73a73551d"
   },
   "src/components/MCommandPalette.vue": {
-    "mtime": 1796409720.7836387,
-    "seen": 1796409730.4249454,
-    "ast_hash": "191fc845be87703f052dafc4c9ee3ef3",
+    "mtime": 1796482520.713711,
+    "seen": 1796482993.1817122,
+    "ast_hash": "ea9ffcadcc90ae3ecc8029a2c5d0818f",
     "semantic_hash": ""
   },
   "src/components/MConfirmDialog.vue": {
@@ -990,15 +990,15 @@
     "semantic_hash": "7da8f6c231ac89b63a5637f5242bd508"
   },
   "src/components/MContainerTransform.vue": {
-    "mtime": 1795998438.4096522,
-    "seen": 1795998444.3774214,
-    "ast_hash": "142a0279201499def29b496070a4294d",
+    "mtime": 1796482520.713591,
+    "seen": 1796482993.1817207,
+    "ast_hash": "20a29cd1301479bc0fa25c00f1a0d76d",
     "semantic_hash": ""
   },
   "src/components/MContextMenu.vue": {
-    "mtime": 1796409720.7838595,
-    "seen": 1796409730.4249566,
-    "ast_hash": "893d1e4240b9ce7d00712b65eb74fc76",
+    "mtime": 1796482520.714591,
+    "seen": 1796482993.1817226,
+    "ast_hash": "0c9a1b546ced10a99db43b0060babc17",
     "semantic_hash": ""
   },
   "src/components/MCopyButton.vue": {
@@ -1014,9 +1014,9 @@
     "semantic_hash": ""
   },
   "src/components/MDatePicker.vue": {
-    "mtime": 1795998438.409855,
-    "seen": 1795998444.37743,
-    "ast_hash": "6821bf41a31911cbec8549da7bddf6c0",
+    "mtime": 1796482520.714501,
+    "seen": 1796482993.1817396,
+    "ast_hash": "1ac393e324a8c190370fea75b169b379",
     "semantic_hash": ""
   },
   "src/components/MDatePickerModal.vue": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "src/components/MDateRangePicker.vue": {
-    "mtime": 1795998438.4099169,
-    "seen": 1795998444.3774316,
-    "ast_hash": "0595630653db1c74f1d7e157289c657f",
+    "mtime": 1796482520.71387,
+    "seen": 1796482993.1817436,
+    "ast_hash": "dba31fe52bbea2f5ea3ff54e1996300f",
     "semantic_hash": ""
   },
   "src/components/MDateRangePickerModal.vue": {
@@ -1038,9 +1038,9 @@
     "semantic_hash": ""
   },
   "src/components/MDialog.vue": {
-    "mtime": 1796409720.784133,
-    "seen": 1796409730.4249856,
-    "ast_hash": "5ff160ade9e000122a494e0ea4bca21c",
+    "mtime": 1796482520.7142613,
+    "seen": 1796482993.1817482,
+    "ast_hash": "00b65c8e34e2284831f0a375def404f2",
     "semantic_hash": ""
   },
   "src/components/MDivider.vue": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": "0957c2fcaabcaf308183f0ace68f7aa8"
   },
   "src/components/MFab.vue": {
-    "mtime": 1796067160.225532,
-    "seen": 1796067857.7775347,
-    "ast_hash": "f7b1d8a1e35cbd6a24a03508ecdada91",
+    "mtime": 1796482520.7135708,
+    "seen": 1796482993.1817803,
+    "ast_hash": "0a2d050ce78f177a68370e3c8e813ba5",
     "semantic_hash": ""
   },
   "src/components/MFabMenu.vue": {
@@ -1194,9 +1194,9 @@
     "semantic_hash": "a7d8542132665ca6a52a5cdfb72d2219"
   },
   "src/components/MLightbox.vue": {
-    "mtime": 1796409720.7856076,
-    "seen": 1796409730.425091,
-    "ast_hash": "e55719ce5d4d8c0d76dc9f92a4233eb2",
+    "mtime": 1796482520.7134037,
+    "seen": 1796482993.1818447,
+    "ast_hash": "7335ac80b80574e85b3efc9b5a71d1b4",
     "semantic_hash": ""
   },
   "src/components/MList.vue": {
@@ -1236,10 +1236,10 @@
     "semantic_hash": ""
   },
   "src/components/MLoadingOverlay.vue": {
-    "mtime": 1795981609.3988516,
-    "seen": 1795982883.2998922,
-    "ast_hash": "8ba0ca35a6d21540f2f7519ad7033df8",
-    "semantic_hash": "8ba0ca35a6d21540f2f7519ad7033df8"
+    "mtime": 1796482520.7140532,
+    "seen": 1796482993.181861,
+    "ast_hash": "88facc535feba065cfaba8e2cef87442",
+    "semantic_hash": ""
   },
   "src/components/MMap.vue": {
     "mtime": 1796409720.7859168,
@@ -1338,9 +1338,9 @@
     "semantic_hash": "5e1973c291d329c73d522a4863e3b213"
   },
   "src/components/MMenu.vue": {
-    "mtime": 1796409720.7861733,
-    "seen": 1796409730.4251544,
-    "ast_hash": "c4dc92e1a6182ea0a911dc7b32aea3ad",
+    "mtime": 1796482520.7148418,
+    "seen": 1796482993.181903,
+    "ast_hash": "e32ac680e6983ad06a6d5d280e781ce1",
     "semantic_hash": ""
   },
   "src/components/MMenuDivider.vue": {
@@ -1350,21 +1350,21 @@
     "semantic_hash": "34f585ee5d3a79df1ac16c674afa25a0"
   },
   "src/components/MMenuItem.vue": {
-    "mtime": 1796409720.786355,
-    "seen": 1796409730.425159,
-    "ast_hash": "9aae7dad26d2a49d6b63bfc4c8c66d3d",
+    "mtime": 1796482520.7129607,
+    "seen": 1796482993.181909,
+    "ast_hash": "d1131940077f9fde251453cd304b1aeb",
     "semantic_hash": ""
   },
   "src/components/MMultiAutocomplete.vue": {
-    "mtime": 1796409720.7865493,
-    "seen": 1796409730.4251647,
-    "ast_hash": "978e90ca40c364bbb2df4061a853ecac",
+    "mtime": 1796482520.7149467,
+    "seen": 1796482993.1819143,
+    "ast_hash": "2dfe3199dfa206d30c66846bae3fe865",
     "semantic_hash": ""
   },
   "src/components/MMultiSelect.vue": {
-    "mtime": 1796409720.786634,
-    "seen": 1796409730.4251664,
-    "ast_hash": "e0b8716a7a529bb8caee2ed5ccf38c97",
+    "mtime": 1796482520.7147481,
+    "seen": 1796482993.1819162,
+    "ast_hash": "c40566790724cf909c2289560c0eeb61",
     "semantic_hash": ""
   },
   "src/components/MNavigationBar.vue": {
@@ -1374,15 +1374,15 @@
     "semantic_hash": "99b4eb285d2dc4abd74216e2764d8963"
   },
   "src/components/MNavigationDrawer.vue": {
-    "mtime": 1796409720.7867165,
-    "seen": 1796409730.4251704,
-    "ast_hash": "87e4a334deb5a5ef8684d1706f78c2fc",
+    "mtime": 1796482520.713143,
+    "seen": 1796482993.1819198,
+    "ast_hash": "03def146dbfe24825ea531b974e1ca16",
     "semantic_hash": ""
   },
   "src/components/MNavigationRail.vue": {
-    "mtime": 1796409720.7868521,
-    "seen": 1796409730.4251726,
-    "ast_hash": "369923176777c170e3495338d3b3df68",
+    "mtime": 1796482520.7127028,
+    "seen": 1796482993.181922,
+    "ast_hash": "bfd8e38fbea2071cdae8b2eea36c3b38",
     "semantic_hash": ""
   },
   "src/components/MNavigationSuite.vue": {
@@ -1404,10 +1404,10 @@
     "semantic_hash": ""
   },
   "src/components/MOverlay.vue": {
-    "mtime": 1795981609.406645,
-    "seen": 1795982883.299923,
-    "ast_hash": "11a52d4730a1df9328781377f1590da1",
-    "semantic_hash": "11a52d4730a1df9328781377f1590da1"
+    "mtime": 1796482520.712545,
+    "seen": 1796482993.1819377,
+    "ast_hash": "fa07464d69811e5ccbb1681e802b9744",
+    "semantic_hash": ""
   },
   "src/components/MPageProgress.vue": {
     "mtime": 1795998438.4117494,
@@ -1506,10 +1506,10 @@
     "semantic_hash": ""
   },
   "src/components/MScheme.vue": {
-    "mtime": 1795981609.4123359,
-    "seen": 1795982883.2999437,
-    "ast_hash": "2c703f7f1aa0ec6e89641972efa89606",
-    "semantic_hash": "2c703f7f1aa0ec6e89641972efa89606"
+    "mtime": 1796482526.562287,
+    "seen": 1796482993.1820016,
+    "ast_hash": "6688c2c9cc8df7531649c373c6abf193",
+    "semantic_hash": ""
   },
   "src/components/MScrollField.vue": {
     "mtime": 1796409720.7880924,
@@ -1524,9 +1524,9 @@
     "semantic_hash": ""
   },
   "src/components/MSearchBar.vue": {
-    "mtime": 1795981609.4127815,
-    "seen": 1795982883.2999463,
-    "ast_hash": "e7aba61407fc77ef2e904ff68db8af00",
+    "mtime": 1796482520.7145658,
+    "seen": 1796482993.1820104,
+    "ast_hash": "2d21027e2f3331089485dc8d6ca7178c",
     "semantic_hash": ""
   },
   "src/components/MSearchField.vue": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "src/components/MSelect.vue": {
-    "mtime": 1796409720.7883418,
-    "seen": 1796409730.4252684,
-    "ast_hash": "9dedfa210b58892f52c8c955ea7b40c6",
+    "mtime": 1796482520.7141407,
+    "seen": 1796482993.1820228,
+    "ast_hash": "3d07586c2aff0b4b61f027422b23cdfe",
     "semantic_hash": ""
   },
   "src/components/MShader.vue": {
@@ -1578,9 +1578,9 @@
     "semantic_hash": "ee037de283fdb57e7b8aa5ac6b5c2761"
   },
   "src/components/MSideSheet.vue": {
-    "mtime": 1796409720.7883894,
-    "seen": 1796409730.4252772,
-    "ast_hash": "a204e6e883c2bbd6cc55a00d42bca43b",
+    "mtime": 1796482520.7141871,
+    "seen": 1796482993.1820314,
+    "ast_hash": "00cd95c942f25c87ddeb144dc39ca6cc",
     "semantic_hash": ""
   },
   "src/components/MSignaturePad.vue": {
@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "src/components/MSplitButton.vue": {
-    "mtime": 1795998438.4126801,
-    "seen": 1795998444.3775573,
-    "ast_hash": "007c7e2e32fb87622e505a4af06c3267",
+    "mtime": 1796482520.7143252,
+    "seen": 1796482993.1820543,
+    "ast_hash": "37ebdac4f01268a95c7335c8bf47acf9",
     "semantic_hash": ""
   },
   "src/components/MSplitter.vue": {
@@ -1644,9 +1644,9 @@
     "semantic_hash": ""
   },
   "src/components/MSpotlightSearch.vue": {
-    "mtime": 1796409720.7886467,
-    "seen": 1796409730.4253,
-    "ast_hash": "95df3219e8cae1ac92bfad46e1d1f280",
+    "mtime": 1796482520.7127907,
+    "seen": 1796482993.1820586,
+    "ast_hash": "4fb3a95b743e935aeabb4a0cdbec6093",
     "semantic_hash": ""
   },
   "src/components/MStack.vue": {
@@ -1734,9 +1734,9 @@
     "semantic_hash": ""
   },
   "src/components/MTimePicker.vue": {
-    "mtime": 1795998438.4131808,
-    "seen": 1795998444.3775728,
-    "ast_hash": "096dd36639165d03c823164b7d1e9e5a",
+    "mtime": 1796482520.7119684,
+    "seen": 1796482993.182092,
+    "ast_hash": "99f253fadae48a24433298599ec97ae9",
     "semantic_hash": ""
   },
   "src/components/MTimePickerModal.vue": {
@@ -1776,10 +1776,10 @@
     "semantic_hash": ""
   },
   "src/components/MTooltip.vue": {
-    "mtime": 1795981609.4219997,
-    "seen": 1795982883.2999814,
-    "ast_hash": "ed60fcad16a41ae09ab49ea6e049e5ba",
-    "semantic_hash": "ed60fcad16a41ae09ab49ea6e049e5ba"
+    "mtime": 1796482520.7139132,
+    "seen": 1796482993.1821074,
+    "ast_hash": "c77c55905955f4ae8e82a5f38df52f6c",
+    "semantic_hash": ""
   },
   "src/components/MTopAppBar.vue": {
     "mtime": 1795981609.4220982,
@@ -1788,9 +1788,9 @@
     "semantic_hash": "e94aa44d0f90535883f1044e44f98250"
   },
   "src/components/MTour.vue": {
-    "mtime": 1796409720.7892528,
-    "seen": 1796409730.4253583,
-    "ast_hash": "1ec776773e381215bbb56c07cc1bb8c6",
+    "mtime": 1796482520.7137895,
+    "seen": 1796482993.182112,
+    "ast_hash": "aa83ee55178509eb6c36545a8ac0fe20",
     "semantic_hash": ""
   },
   "src/components/MTransferList.vue": {
@@ -1956,9 +1956,9 @@
     "semantic_hash": "f84aa21e6461579a0ffdf6a4c5ddb957"
   },
   "src/composables/_themeTransition.ts": {
-    "mtime": 1796409720.7898421,
-    "seen": 1796409730.4254868,
-    "ast_hash": "fa895dbcaf3ea2e335444fc7440fb51d",
+    "mtime": 1796457070.7683704,
+    "seen": 1796482993.182237,
+    "ast_hash": "30f3aa0eef1811b343b875b1ddf0e227",
     "semantic_hash": ""
   },
   "src/composables/_tooltipTrigger.ts": {
@@ -2286,10 +2286,10 @@
     "semantic_hash": "67d822c41bf130b5490150bd689c0b7a"
   },
   "src/directives/vTooltip.ts": {
-    "mtime": 1792705607.5758264,
-    "seen": 1793318638.6113884,
-    "ast_hash": "c831a74173a2ee498edb55f10b2d9690",
-    "semantic_hash": "c831a74173a2ee498edb55f10b2d9690"
+    "mtime": 1796482526.5623677,
+    "seen": 1796482993.1824229,
+    "ast_hash": "44a2d9bdd3ed30da2742a3154c3b611d",
+    "semantic_hash": ""
   },
   "src/env.d.ts": {
     "mtime": 1781752844.771173,
@@ -2388,9 +2388,9 @@
     "semantic_hash": "689441434b46ec48bdca507415c8f5a8"
   },
   "tsconfig.build.json": {
-    "mtime": 1796452867.9443715,
-    "seen": 1796454136.667029,
-    "ast_hash": "2942964a458b92e177a542e76ad09fa0",
+    "mtime": 1796482520.718942,
+    "seen": 1796482993.1824756,
+    "ast_hash": "4250c5ce1054c2b46b45305cfa017ccf",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -2670,9 +2670,9 @@
     "semantic_hash": ""
   },
   "src/components/MGantt.vue": {
-    "mtime": 1796409720.7851036,
-    "seen": 1796409730.4250624,
-    "ast_hash": "3cf38fc0a54359107213d8f99a6c9c43",
+    "mtime": 1796482520.7124562,
+    "seen": 1796482993.1818204,
+    "ast_hash": "29a480849d6f2bbd4c493a060b0c7eba",
     "semantic_hash": ""
   },
   "src/components/MGanttControls.vue": {
@@ -3138,9 +3138,9 @@
     "semantic_hash": ""
   },
   "src/components/MPhoneInput.vue": {
-    "mtime": 1796409720.7874932,
-    "seen": 1796409730.425202,
-    "ast_hash": "8472fca615dabc9e66af14dbade528e9",
+    "mtime": 1796482520.7140105,
+    "seen": 1796482993.1819496,
+    "ast_hash": "9c7a8c6cb38352777dfe28e5579ca16a",
     "semantic_hash": ""
   },
   "src/components/MTypewriter.vue": {
@@ -3234,9 +3234,9 @@
     "semantic_hash": ""
   },
   "src/components/MAddressField.vue": {
-    "mtime": 1795981609.3808112,
-    "seen": 1795982883.2997947,
-    "ast_hash": "5d8a6f3fce69c4f910d7bd688ef2ddb4",
+    "mtime": 1796482520.7128685,
+    "seen": 1796482993.1816084,
+    "ast_hash": "28ea3f6c812cd60ba08bf9c0a56758e9",
     "semantic_hash": ""
   },
   "src/__tests__/MFilterBuilder.test.ts": {
@@ -3276,9 +3276,9 @@
     "semantic_hash": ""
   },
   "src/components/MMentionField.vue": {
-    "mtime": 1795981609.4026845,
-    "seen": 1795982883.2999084,
-    "ast_hash": "846de6a7a34e9e28de2f2b0533bae6b5",
+    "mtime": 1796482520.7132332,
+    "seen": 1796482993.181901,
+    "ast_hash": "10ad4d7fc772ab6c04d1037b163c1e4b",
     "semantic_hash": ""
   },
   "src/composables/_caretPosition.ts": {
@@ -3945,6 +3945,24 @@
     "mtime": 1796452852.8098547,
     "seen": 1796454136.6665986,
     "ast_hash": "85dfefe66eea8040dd827cceacf14912",
+    "semantic_hash": ""
+  },
+  "src/__tests__/schemePortal.test.ts": {
+    "mtime": 1796482558.8946178,
+    "seen": 1796482993.1815124,
+    "ast_hash": "f6ab33e33a94819344439a3d689e4663",
+    "semantic_hash": ""
+  },
+  "src/components/_MPortal.vue": {
+    "mtime": 1796482691.9473732,
+    "seen": 1796482993.1821616,
+    "ast_hash": "ba8a0bdae26105fab8dc365de0a28714",
+    "semantic_hash": ""
+  },
+  "src/composables/_schemeScope.ts": {
+    "mtime": 1796482602.8625023,
+    "seen": 1796482993.1822236,
+    "ast_hash": "418c2fbae2632100b8d562ccc5394411",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

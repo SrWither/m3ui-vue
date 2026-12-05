@@ -1,4 +1,5 @@
 import type { Directive } from 'vue'
+import { applySchemeOf } from '../composables/_schemeScope'
 import { createTooltipTrigger, placeTooltip, type TooltipPlacement } from '../composables/_tooltipTrigger'
 
 /** Options for `v-tooltip`. */
@@ -46,6 +47,8 @@ function open(el: HTMLElement, state: TooltipState) {
     tip.className = TIP_CLASS
     tip.id = state.id
     tip.setAttribute('role', 'tooltip')
+    // Appended to <body>: it keeps the colors of the MScheme the element is in
+    applySchemeOf(el, tip)
     document.body.appendChild(tip)
     state.tip = tip
     tip.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })

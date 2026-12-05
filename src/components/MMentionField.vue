@@ -13,6 +13,7 @@
  * @event update:mentions The picked items still in the text changed
  * @event mention An item was picked: `(item, trigger)`
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId, watch, watchEffect } from 'vue'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
 import MAvatar from './MAvatar.vue'
@@ -346,7 +347,7 @@ defineExpose({
     />
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <div
       v-if="open"
       :id="listId"
@@ -384,5 +385,5 @@ defineExpose({
         </slot>
       </div>
     </div>
-  </Teleport>
+  </MPortal>
 </template>

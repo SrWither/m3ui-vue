@@ -36,7 +36,8 @@ const imageSeeds = new Map<string, Promise<string>>()
  *   the scheme is applied yet
  * @event seed Emitted with the seed color read from `image`
  */
-import { computed, onMounted, onUnmounted, shallowRef, watch } from 'vue'
+import { computed, onMounted, onUnmounted, provide, shallowRef, watch } from 'vue'
+import { SCHEME_SCOPE_KEY } from '../composables/_schemeScope'
 import { generateScheme, seedFromImage, type SchemeVariant } from '../composables/dynamicColor'
 import { hasPaletteCss, palettes } from '../composables/useColorPalette'
 
@@ -137,6 +138,12 @@ const style = computed(() => {
   for (const [role, value] of Object.entries(dark ? scheme.value.dark : scheme.value.light)) out[`--color-${role}`] = value
   return out
 })
+
+// Overlays teleported out of this element (dialogs, menus, tooltips…) put the same scheme around themselves
+provide(
+  SCHEME_SCOPE_KEY,
+  computed(() => ({ class: paletteAttr.value && isDark.value ? 'dark' : undefined, palette: paletteAttr.value, style: style.value })),
+)
 </script>
 
 <template>

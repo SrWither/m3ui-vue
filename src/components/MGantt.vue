@@ -35,6 +35,7 @@
  * @event change A drag or a key changed tasks: `{ tasks, kind }` with the changed tasks and `'move' | 'resize' | 'progress' | 'reorder' | 'rename'`
  * @event delete Tasks were deleted: `{ tasks }`
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onBeforeUnmount, onBeforeUpdate, onMounted, onUpdated, provide, ref, shallowRef, toRaw, useSlots, watch } from 'vue'
 import { GANTT_KEY, TIMELINE_CONTROLS_KEY, type GanttColumn, type GanttContext, type GanttScale } from '../composables/useGantt'
 import {
@@ -1654,7 +1655,7 @@ defineExpose(context)
       </div>
     </div>
 
-    <Teleport to="body">
+    <MPortal>
       <div
         v-if="tooltipTask && !linkDraft && !rowDrop"
         class="pointer-events-none fixed z-[300] -translate-x-1/2 -translate-y-full rounded-md bg-surface-container px-3 py-2 text-on-surface shadow-elevation-2"
@@ -1672,7 +1673,7 @@ defineExpose(context)
           </div>
         </slot>
       </div>
-    </Teleport>
+    </MPortal>
     <div class="sr-only" aria-live="polite">{{ message }}</div>
   </div>
 </template>

@@ -18,6 +18,7 @@
  * @event update:step Emitted when the current step changes (v-model:step)
  * @event finish Emitted when the user completes the last step (clicks the finish button)
  */
+import MPortal from './_MPortal.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import MButton from './MButton.vue'
 import MIcon from './MIcon.vue'
@@ -296,7 +297,7 @@ onBeforeUnmount(() => { stopListeners(); clearHighlight() })
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <!-- Overlay -->
     <Transition name="m3-tour" appear>
       <div v-if="modelValue && step && !interactive" class="fixed inset-0 z-200 bg-scrim/32" @click="close" />
@@ -370,7 +371,7 @@ onBeforeUnmount(() => { stopListeners(); clearHighlight() })
         </slot>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style>

@@ -11,6 +11,7 @@
  * @event select A place was picked
  * @event blur Focus left the field and its list
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onBeforeUnmount, provide, ref, shallowRef, useId, watch, watchEffect } from 'vue'
 import { FORM_KEY, useFieldValidation, type FormContext } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -295,7 +296,7 @@ defineExpose({
     </MTextField>
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <div
       v-if="visible"
       :id="listId"
@@ -334,5 +335,5 @@ defineExpose({
         </div>
       </template>
     </div>
-  </Teleport>
+  </MPortal>
 </template>

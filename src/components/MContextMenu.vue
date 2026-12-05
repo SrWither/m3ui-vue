@@ -7,6 +7,7 @@
  *   automatically and positions the panel at the cursor, clamped to stay on-screen.
  * @slot default Menu items — use MMenuItem, MMenuDivider, or any element.
  */
+import MPortal from './_MPortal.vue'
 import { computed, inject, nextTick, onMounted, onUnmounted, provide, ref, useSlots, watch, type VNode } from 'vue'
 import MIcon from './MIcon.vue'
 import { splitMenuGroups, RenderNodes } from '../composables/_menuGroups'
@@ -308,7 +309,7 @@ onUnmounted(() => {
     <slot name="trigger" />
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <Transition :css="false" @enter="panelEnter" @leave="panelLeave">
       <div
         v-if="visible"
@@ -367,5 +368,5 @@ onUnmounted(() => {
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

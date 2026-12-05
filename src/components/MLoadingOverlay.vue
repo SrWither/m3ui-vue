@@ -6,6 +6,7 @@
  * @slot default Extra content shown below the spinner/text, in either mode
  * @slot content The content the overlay is layered on top of (only used when fullscreen is false)
  */
+import MPortal from './_MPortal.vue'
 import MSpinner from './MSpinner.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -25,7 +26,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <Teleport v-if="fullscreen" to="body">
+  <MPortal v-if="fullscreen">
     <Transition
       appear
       enter-active-class="transition-opacity duration-200"
@@ -44,7 +45,7 @@ withDefaults(defineProps<{
         <slot />
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 
   <div v-else v-bind="$attrs" class="relative">
     <slot name="content" />

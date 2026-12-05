@@ -12,6 +12,7 @@
  * @event update:expanded Emitted when the sheet moves between partially and fully expanded (or closes) —
  *   powers v-model:expanded
  */
+import MPortal from './_MPortal.vue'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { focusableIn, useFocusTrap } from '../composables/_useFocusTrap'
 import MIcon from './MIcon.vue'
@@ -221,7 +222,7 @@ const squareCorners = computed(() => props.squareCornersWhenFull && isExpanded.v
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <Transition :css="false" @enter="motion.onEnter" @leave="motion.onLeave" appear>
       <div v-if="modelValue" class="fixed inset-0 z-200 flex flex-col justify-end">
         <!-- Scrim -->
@@ -293,5 +294,5 @@ const squareCorners = computed(() => props.squareCornersWhenFull && isExpanded.v
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

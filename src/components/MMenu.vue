@@ -6,6 +6,7 @@
  * @slot trigger The element that opens the menu when clicked; `open` tells whether it's open.
  * @slot default The menu's items (MMenuItem, MMenuDivider or your own markup); `close()` closes the menu.
  */
+import MPortal from './_MPortal.vue'
 import { computed, inject, nextTick, onMounted, onUnmounted, provide, ref, useSlots, watch, type VNode } from 'vue'
 import MIcon from './MIcon.vue'
 import { splitMenuGroups, RenderNodes } from '../composables/_menuGroups'
@@ -387,7 +388,7 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
     <slot name="trigger" :open="open" />
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <Transition :css="false" @enter="panelEnter" @leave="panelLeave">
       <div
         v-if="open"
@@ -447,5 +448,5 @@ const origin = computed(() => `${originX.value} ${openAbove.value ? 'bottom' : '
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

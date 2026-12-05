@@ -4,6 +4,7 @@
  *
  * @event update:modelValue Emitted with the picked date.
  */
+import MPortal from './_MPortal.vue'
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -255,7 +256,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
     <p v-else-if="hint" :id="messageId" class="px-4 text-body-small text-on-surface-variant">{{ hint }}</p>
 
     <!-- Calendar dropdown -->
-    <Teleport to="body">
+    <MPortal>
       <Transition
         enter-active-class="transition-[opacity,transform] duration-150"
         enter-from-class="opacity-0 -translate-y-1 scale-[0.98]"
@@ -329,6 +330,6 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
           </div>
         </div>
       </Transition>
-    </Teleport>
+    </MPortal>
   </div>
 </template>

@@ -8,6 +8,7 @@
  * @event update:modelValue Emitted on selection change — powers v-model
  * @event debounced Emitted debounce ms after the user stops typing the search query (only when debounce > 0)
  */
+import MPortal from './_MPortal.vue'
 import { computed, ref, useId, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -549,7 +550,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
   </div>
 
   <!-- Docked dropdown -->
-  <Teleport to="body">
+  <MPortal>
     <Transition
       enter-active-class="transition-[opacity,transform] duration-150"
       enter-from-class="opacity-0 -translate-y-1 scale-[0.98]"
@@ -644,7 +645,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

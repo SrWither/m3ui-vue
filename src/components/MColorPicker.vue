@@ -6,6 +6,7 @@
  *
  * @event update:modelValue Emitted with the picked color, live while dragging or typing.
  */
+import MPortal from './_MPortal.vue'
 import { nextTick, onUnmounted, ref, watch } from 'vue'
 import { useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -221,7 +222,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
     <p v-if="errorMessage" :id="messageId" role="alert" class="px-4 text-body-small text-error">{{ errorMessage }}</p>
     <p v-else-if="hint" :id="messageId" class="px-4 text-body-small text-on-surface-variant">{{ hint }}</p>
 
-    <Teleport to="body">
+    <MPortal>
       <Transition name="m3-cp-drop">
         <div
           v-if="open"
@@ -245,7 +246,7 @@ const onFocusOut = useFocusLeave(() => rootEl.value, () => {
           />
         </div>
       </Transition>
-    </Teleport>
+    </MPortal>
   </div>
 </template>
 

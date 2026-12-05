@@ -26,6 +26,7 @@
  * Motion follows the library's convention: plain JS springs (Standard DefaultSpatial,
  * dampingRatio 0.9 / stiffness 700) stepped in one rAF loop that writes transforms directly.
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { shouldReduceMotion } from '../composables/motion'
 import { isHydrating } from '../composables/_hydration'
@@ -808,7 +809,7 @@ defineExpose({ open, close, next, prev })
     <slot />
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <div
       v-if="rendered"
       ref="rootEl"
@@ -917,5 +918,5 @@ defineExpose({ open, close, next, prev })
 
       <span class="sr-only" aria-live="polite">{{ positionLabel }}</span>
     </div>
-  </Teleport>
+  </MPortal>
 </template>

@@ -45,6 +45,8 @@ describe('themeTransition', () => {
       expect(css).toContain("@property --color-primary { syntax: '<color>'")
       expect(css).toContain('@property --color-on-tertiary-fixed-variant')
       expect(css).toContain('html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }')
+      // MScheme redefines the tokens on its own element: they transition there as well
+      expect(css).toMatch(/html\.theme-switching \.m3-scheme \{ transition: --color-background 250ms ease, .*--color-primary 250ms ease.* !important; \}/)
     })
 
     themeTransition(apply)

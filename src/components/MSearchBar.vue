@@ -13,6 +13,7 @@
  * @event search Emitted when Enter is pressed in the input, with the current query
  * @event update:expanded Emitted when the expanded state changes — powers v-model:expanded
  */
+import MPortal from './_MPortal.vue'
 import { computed, inject, ref, watch, onMounted, onUnmounted, nextTick, useId } from 'vue'
 import MIcon from './MIcon.vue'
 import MIconButton from './MIconButton.vue'
@@ -202,7 +203,7 @@ useEscapeStack(() => expanded.value, () => close())
     </div>
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <Transition :name="fullscreen ? 'm3-searchbar-full' : 'm3-searchbar-docked'">
       <div
         v-if="expanded"
@@ -258,7 +259,7 @@ useEscapeStack(() => expanded.value, () => close())
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

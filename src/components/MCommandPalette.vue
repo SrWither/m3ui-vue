@@ -7,6 +7,7 @@
  * @event select Emitted when an item is chosen (click, or Enter) — fires before the item's own onSelect
  *   callback runs
  */
+import MPortal from './_MPortal.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
@@ -148,7 +149,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <Transition name="m3-cmd" appear>
       <div
         v-if="modelValue"
@@ -217,7 +218,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

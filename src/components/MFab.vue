@@ -7,6 +7,7 @@
  *   `close()` closes it.
  * @event click Emitted when the FAB itself is clicked (not a speed-dial item)
  */
+import MPortal from './_MPortal.vue'
 import { computed, inject, onMounted, onUnmounted, ref, useSlots } from 'vue'
 import MIcon from './MIcon.vue'
 import { vRipple } from '../directives/vRipple'
@@ -395,7 +396,7 @@ onUnmounted(() => {
     </component>
   </div>
 
-  <Teleport to="body">
+  <MPortal>
     <template v-if="hasItems">
       <div
         v-for="(item, i) in items"
@@ -447,7 +448,7 @@ onUnmounted(() => {
         <slot name="content" :close="() => open = false" />
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

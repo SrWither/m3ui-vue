@@ -26,9 +26,13 @@ const STYLE_ID = 'm3-theme-transition'
 
 // Injected only while switching: a registered <color> computes to rgb(), and code reading a token with
 // getPropertyValue() expects it as written
+// MScheme sets the tokens again on its own element (inline, or through data-palette), so they transition there too:
+// its content reads those, not <html>'s. The rule outranks the `*` one, both being !important.
+const tokenTransition = COLOR_TOKENS.map((t) => `${t} ${DURATION}ms ease`).join(', ')
 const css = COLOR_TOKENS.map((t) => `@property ${t} { syntax: '<color>'; inherits: true; initial-value: transparent; }`).join('\n')
-  + `\nhtml.theme-switching { transition: ${COLOR_TOKENS.map((t) => `${t} ${DURATION}ms ease`).join(', ')}; }`
+  + `\nhtml.theme-switching { transition: ${tokenTransition}; }`
   + '\nhtml.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }'
+  + `\nhtml.theme-switching .m3-scheme { transition: ${tokenTransition} !important; }`
 
 // Gecko: a CSS feature only it has, or its user agent ("Gecko/<version>" or "Firefox/"; Chromium and WebKit only
 // say "like Gecko", and Firefox on iOS is WebKit and says "FxiOS")

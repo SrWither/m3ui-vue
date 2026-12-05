@@ -14,6 +14,7 @@
  * @event update:modelValue Open/closed state for v-model
  * @event select Fires when an item is clicked — use to track the selected item
  */
+import MPortal from './_MPortal.vue'
 import { ref, reactive, watch, provide, computed, nextTick, onBeforeUnmount } from "vue";
 import MIcon from "./MIcon.vue";
 import { vTooltip } from '../directives/vTooltip'
@@ -489,7 +490,7 @@ function onPanelClickCapture(e: MouseEvent) {
 
 <template>
   <!-- ── Modal variant ──────────────────────────────────────── -->
-  <Teleport v-if="modal" to="body">
+  <MPortal v-if="modal">
     <Transition :css="false" @enter="onModalEnter" @leave="onModalLeave" appear>
       <div
         v-if="modelValue"
@@ -645,7 +646,7 @@ function onPanelClickCapture(e: MouseEvent) {
         </nav>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 
   <!-- ── Standard (inline) variant ──────────────────────────── -->
   <template v-else>

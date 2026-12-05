@@ -15,6 +15,7 @@
  * @slot actions Row of action buttons — wraps to a new line instead of overflowing when labels are long
  * @event update:modelValue Emitted when the dialog should open/close — powers v-model
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
 import MIconButton from './MIconButton.vue'
 import { useLocale } from '../composables/useLocale'
@@ -155,7 +156,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <!-- Basic dialog -->
     <!-- appear: a dialog mounted already open (v-if + modelValue in the same tick) animates in too -->
     <Transition v-if="!fullscreen" name="m3-dialog" appear>
@@ -274,7 +275,7 @@ onUnmounted(() => {
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

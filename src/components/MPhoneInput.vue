@@ -16,6 +16,7 @@
  * @event update:valid Emitted when the number becomes (in)valid for its country — powers v-model:valid
  * @event blur Focus left the field and its country list
  */
+import MPortal from './_MPortal.vue'
 import { computed, inject, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { FORM_KEY, useFieldValidation, useFocusLeave } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
@@ -464,7 +465,7 @@ defineExpose({
     <p v-else-if="hint" :id="messageId" class="px-4 text-body-small text-on-surface-variant">{{ hint }}</p>
 
     <!-- Country list: a menu surface (surface-container, elevation 2) with a search field on top -->
-    <Teleport to="body">
+    <MPortal>
       <Transition
         enter-active-class="transition duration-150 ease-out"
         enter-from-class="opacity-0 -translate-y-1"
@@ -524,6 +525,6 @@ defineExpose({
           </ul>
         </div>
       </Transition>
-    </Teleport>
+    </MPortal>
   </div>
 </template>

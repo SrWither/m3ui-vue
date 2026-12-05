@@ -6,6 +6,7 @@
  * @slot menu Custom dropdown content. Used instead of items. Call close() to dismiss.
  * @event click Emitted when the main (left) button is clicked
  */
+import MPortal from './_MPortal.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import MIcon from './MIcon.vue'
 import { vRipple } from '../directives/vRipple'
@@ -229,7 +230,7 @@ onUnmounted(() => {
   </div>
 
   <!-- Dropdown menu -->
-  <Teleport to="body">
+  <MPortal>
     <Transition
       enter-active-class="transition-[opacity,transform] duration-150"
       enter-from-class="opacity-0 -translate-y-1 scale-[0.98]"
@@ -274,7 +275,7 @@ onUnmounted(() => {
         <slot name="menu" :close="() => open = false" />
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

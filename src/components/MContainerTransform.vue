@@ -11,6 +11,7 @@
  * @slot expanded The expanded view, with `{ close, item }` (`item` is what the controller's `open` was given)
  * @event update:open The expanded view opened or closed (v-model:open)
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useContainerTransform, type ContainerTransformController } from '../composables/useContainerTransform'
 import {
@@ -272,7 +273,7 @@ const panelStyle = computed(() => (props.mode === 'dialog' ? { width: `min(${pro
   <span v-if="$slots.default" ref="anchor" class="contents">
     <slot :open="openFromSlot" :is-open="ctl.isOpen.value" />
   </span>
-  <Teleport to="body">
+  <MPortal>
     <div v-if="mounted" class="fixed inset-0 z-50" :class="!scrim && 'pointer-events-none'">
       <div
         v-if="scrim"
@@ -302,7 +303,7 @@ const panelStyle = computed(() => (props.mode === 'dialog' ? { width: `min(${pro
         </div>
       </div>
     </div>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style>

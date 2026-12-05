@@ -8,6 +8,7 @@
  * @event update:modelValue Emitted with false when the scrim is clicked (or Escape is pressed with closeOnEscape),
  *   for v-model support
  */
+import MPortal from './_MPortal.vue'
 import { computed } from 'vue'
 import { useEscapeStack } from '../composables/_useEscapeStack'
 import { useScrollLock } from '../composables/_useScrollLock'
@@ -59,7 +60,7 @@ const fade = {
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <Transition appear v-bind="transition ? { name: transition } : fade">
       <div v-if="modelValue" class="fixed inset-0" :style="style">
         <div
@@ -72,5 +73,5 @@ const fade = {
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

@@ -10,6 +10,7 @@
  * @event update:modelValue Emitted when the sheet closes (scrim click, drag-to-dismiss from the left edge, Escape, or
  *   the close button) — powers v-model
  */
+import MPortal from './_MPortal.vue'
 import MIcon from './MIcon.vue'
 import { useSheetMotion } from '../composables/_useSheetMotion'
 import { useEscapeStack } from '../composables/_useEscapeStack'
@@ -50,7 +51,7 @@ useFocusTrap(() => sheetPanelEl.value, () => props.modelValue, {
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <Transition :css="false" @enter="motion.onEnter" @leave="motion.onLeave" appear>
       <div v-if="modelValue" class="fixed inset-0 z-200 flex justify-end">
         <!-- Scrim -->
@@ -105,5 +106,5 @@ useFocusTrap(() => sheetPanelEl.value, () => props.modelValue, {
         </aside>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

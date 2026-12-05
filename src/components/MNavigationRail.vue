@@ -8,6 +8,7 @@
  * @event update:expanded Emitted when the modal panel closes (modal mode only) — pair with :expanded for
  *   v-model:expanded. With `hideOnCollapse`, swiping the panel away closes it too
  */
+import MPortal from './_MPortal.vue'
 import { computed, nextTick, onMounted, ref, watch, onUnmounted } from 'vue'
 import MIcon from './MIcon.vue'
 import MBadge from './MBadge.vue'
@@ -533,7 +534,7 @@ useFocusTrap(() => modalEl.value, () => !!(props.modal && props.expanded))
     intentionally a near-duplicate of the inline rail's (see the top-of-file "not DRY" note
     in CLAUDE.md for pickers/modals) — check here too if fixing a pill/label bug above.
   -->
-  <Teleport v-if="modal" to="body">
+  <MPortal v-if="modal">
     <Transition :css="false" @enter="onPanelEnter" @leave="onPanelLeave">
       <div v-if="expanded" ref="modalEl" role="dialog" aria-modal="true" class="fixed inset-0 z-100">
         <div class="wnr-scrim absolute inset-0 bg-scrim/32" @click="close" />
@@ -629,7 +630,7 @@ useFocusTrap(() => modalEl.value, () => !!(props.modal && props.expanded))
         </nav>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

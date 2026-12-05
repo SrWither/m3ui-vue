@@ -8,6 +8,7 @@
  * @event search Emitted as the query changes (debounced by the debounce prop) — drive your own filtering and
  *   update results in response
  */
+import MPortal from './_MPortal.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import MIcon from './MIcon.vue'
 import MSpinner from './MSpinner.vue'
@@ -173,7 +174,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <MPortal>
     <Transition name="m3-spot" appear>
       <div
         v-if="modelValue"
@@ -258,7 +259,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>
 
 <style scoped>

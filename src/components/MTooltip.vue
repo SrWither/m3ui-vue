@@ -7,6 +7,7 @@
  * @slot content Rich-tooltip body content (only used when rich is true)
  * @slot actions Rich-tooltip action buttons row (only used when rich is true)
  */
+import MPortal from './_MPortal.vue'
 import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { createTooltipTrigger, placeTooltip } from '../composables/_tooltipTrigger'
 
@@ -76,7 +77,7 @@ onUnmounted(() => trigger?.destroy())
     <slot />
   </span>
 
-  <Teleport to="body">
+  <MPortal>
     <Transition
       enter-active-class="transition-opacity duration-150"
       enter-from-class="opacity-0"
@@ -117,5 +118,5 @@ onUnmounted(() => trigger?.destroy())
         </div>
       </div>
     </Transition>
-  </Teleport>
+  </MPortal>
 </template>

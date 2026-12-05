@@ -15,6 +15,7 @@
  *   with #children, since clicking those just opens/toggles the submenu instead.
  * @event update:checked Emitted on click when `checked` is set, with the new value — powers v-model:checked
  */
+import MPortal from './_MPortal.vue'
 import { vRipple } from '../directives/vRipple'
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, useSlots, watch, type VNode } from 'vue'
 import { splitMenuGroups, RenderNodes } from '../composables/_menuGroups'
@@ -293,7 +294,7 @@ function onSubPointerLeave(e: PointerEvent) {
     </component>
 
     <!-- Submenu (flyout variant only — "push" mode is rendered by the root MMenu/MContextMenu panel) -->
-    <Teleport v-if="hasChildren && nav?.mode !== 'push'" to="body">
+    <MPortal v-if="hasChildren && nav?.mode !== 'push'">
       <Transition
         enter-active-class="transition-opacity duration-100"
         enter-from-class="opacity-0"
@@ -322,6 +323,6 @@ function onSubPointerLeave(e: PointerEvent) {
           </div>
         </div>
       </Transition>
-    </Teleport>
+    </MPortal>
   </div>
 </template>
