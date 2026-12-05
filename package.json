@@ -67,6 +67,10 @@
       "types": "./dist/qrcode.d.ts",
       "import": "./dist/qrcode.js"
     },
+    "./particles": {
+      "types": "./dist/particles.d.ts",
+      "import": "./dist/particles.js"
+    },
     "./barcode": {
       "types": "./dist/barcode.d.ts",
       "import": "./dist/barcode.js"
@@ -126,7 +130,9 @@
   "peerDependencies": {
     "maplibre-gl": "^5.0.0 || ^6.0.0",
     "tailwindcss": "^4.0.0",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "@tsparticles/engine": ">=4.6.0",
+    "@tsparticles/slim": ">=4.6.0"
   },
   "peerDependenciesMeta": {
     "@tiptap/vue-3": {
@@ -239,6 +245,12 @@
     },
     "pdf-lib": {
       "optional": true
+    },
+    "@tsparticles/engine": {
+      "optional": true
+    },
+    "@tsparticles/slim": {
+      "optional": true
     }
   },
   "devDependencies": {
@@ -268,6 +280,8 @@
     "@tiptap/extension-underline": "^3.35.0",
     "@tiptap/starter-kit": "^3.35.0",
     "@tiptap/vue-3": "^3.35.0",
+    "@tsparticles/engine": "^4.6.0",
+    "@tsparticles/slim": "^4.6.0",
     "@types/jsbarcode": "^3.11.4",
     "@types/markdown-it": "^14.2.0",
     "@vitejs/plugin-vue": "^6.0.11",

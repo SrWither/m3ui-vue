@@ -334,6 +334,7 @@ import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 import { MChart } from '@m3ui-vue/m3ui-vue/chart'
 import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
 import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'
+import { MParticles, useParticles } from '@m3ui-vue/m3ui-vue/particles'
 ```
 
 ### API reference for AI agents
@@ -468,6 +469,7 @@ Install only the packages you need:
 | `MChart` | `chart.js vue-chartjs` |
 | `MQRCode` | `qrcode-generator` |
 | `MBarcode` | `jsbarcode` |
+| `MParticles` `useParticles` | `@tsparticles/engine @tsparticles/slim` |
 | `MMap` and its family, `MAddressField` | `maplibre-gl` |
 | `MPdfViewer` | `pdfjs-dist` |
 | `MPdfSigner` | `pdfjs-dist pdf-lib` |

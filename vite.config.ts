@@ -22,6 +22,7 @@ export default defineConfig({
         flow: resolve(import.meta.dirname, 'src/flow.ts'),
         gantt: resolve(import.meta.dirname, 'src/gantt.ts'),
         draw: resolve(import.meta.dirname, 'src/draw.ts'),
+        particles: resolve(import.meta.dirname, 'src/particles.ts'),
         'locales/index': resolve(import.meta.dirname, 'src/locales/index.ts'),
       },
       formats: ['es'],
@@ -41,6 +42,7 @@ export default defineConfig({
         'maplibre-gl',
         /^pdfjs-dist(\/|$)/,
         'pdf-lib',
+        /^@tsparticles\//,
       ],
       output: {
         globals: { vue: 'Vue' },

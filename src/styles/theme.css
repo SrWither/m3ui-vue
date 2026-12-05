@@ -419,6 +419,15 @@
   }
 }
 
+/* MParticles: a positioned box the canvas fills; size it from outside (h-64, absolute inset-0…) */
+@layer base {
+  .m3-particles {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+}
+
 /* Scrollbars: thin and in the theme's colors wherever something scrolls (M3 has no scrollbar spec; Android's
    are thin overlays). Phones keep their own overlay scrollbars. Components that scroll as part of their design
    (tabs, thumbnail strips, carousels) hide theirs; use `scrollbar-none` to do the same in your markup. */
