@@ -5,7 +5,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.12.0] - Unreleased
+## [1.13.0] - 2026-12-05
+
+### Added
+- `MMenuBar`: a desktop-style menu bar (File, Edit, View…) built from `MMenu`. Menus are data (`MenuBarMenu[]` of `MenuBarItem`: icons, shortcut hints, checks, selection, dividers, submenus, `onSelect`); with one open, hovering another title or ←/→ moves to it; ←/→/↓/Home/End between titles, focus back on the title after a pick. A menu can be an icon button (`icon`, the label becomes its name). It's what `@m3ui-vue/electron`'s `MTitleBar` renders for its menus. New locale strings `menuBarLabel` and `appMenuLabel` in every locale
+- `MSpinWheel`: `labels` (`'auto'`, `'upright'` or `'radial'`) and `highlightResult`
+
+### Changed
+- **`MSpinWheel` redesign**: rounded slices with a gap between them, a rim with pegs, a rounded pointer and a centered hub, icons sized to the wheel instead of 24px, and labels laid out upright or along the radius depending on the room (`labels`). **After a spin the other slices dim (`highlightResult`, on by default)**
+- **`MCoinFlip` has thickness**: an edge that shows while it turns, instead of a flat disc
+
+## [1.12.0] - 2026-12-04
 
 ### Added
 - Games family, from the main entry point with no dependencies. Each component animates to a result you pass (`spin(index)`, `roll([3, 5])`, `flip('tails')`, from your server for anything with money on it) and only draws one itself, with `crypto.getRandomValues`, when you don't. Results are announced to screen readers in the app's language
