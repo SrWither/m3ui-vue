@@ -14,6 +14,7 @@ export interface ButtonGroupOption<T = unknown> {
  *
  * @event update:modelValue Emitted on selection change — powers v-model
  */
+import { TOUCH_TARGET } from '../composables/_touchTarget'
 import { computed, ref } from 'vue'
 import MIcon from './MIcon.vue'
 import { FAST_SPATIAL, useSpring } from '../composables/_useSpring'
@@ -222,9 +223,9 @@ useSpring(
       :key="String(opt.value)"
       type="button"
       :ref="(el) => { buttons[i] = el as HTMLElement | null }"
-      class="btn-group-item relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition-[background-color,color] duration-200"
+      class="btn-group-item relative inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap transition-[background-color,color] duration-200"
       :class="[
-        s.h, s.px, s.text,
+        TOUCH_TARGET, s.h, s.px, s.text,
         opt.disabled ? 'cursor-not-allowed opacity-[0.38]' : 'cursor-pointer',
         isSelected(opt.value) ? selectedColors : unselectedColors,
       ]"

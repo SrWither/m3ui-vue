@@ -14,6 +14,7 @@ export interface SegmentedOption<V extends string | number = string | number> {
  * @event update:modelValue Emitted on selection change — powers v-model
  * @event blur Emitted when focus leaves the segments
  */
+import { TOUCH_TARGET } from '../composables/_touchTarget'
 import { vRipple } from '../directives/vRipple'
 import { ref } from 'vue'
 import MIcon from './MIcon.vue'
@@ -103,7 +104,7 @@ function toggle(opt: SegmentedOption<V>, modelValue: M, multi: boolean) {
   <div
     ref="rootEl"
     v-bind="$attrs"
-    class="inline-flex overflow-hidden rounded-full border border-outline"
+    class="inline-flex rounded-full border border-outline"
     role="group"
     :aria-invalid="hasError || undefined"
     :aria-describedby="errorMessage ? messageId : undefined"
@@ -114,8 +115,12 @@ function toggle(opt: SegmentedOption<V>, modelValue: M, multi: boolean) {
       :key="opt.value"
       v-ripple="{ disabled: opt.disabled }"
       type="button"
-      class="relative inline-flex grow items-center justify-center gap-2 text-label-large font-medium transition-[background-color,color] duration-150 outline-none before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity before:duration-150 enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]"
+      class="relative inline-flex grow items-center justify-center gap-2 text-label-large font-medium transition-[background-color,color] duration-150 outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity before:duration-150 enabled:hover:before:opacity-[0.08] enabled:focus-visible:before:opacity-[0.1] enabled:active:before:opacity-[0.1]"
       :class="[
+        // The pill's ends round the first and last segment (the group doesn't clip, so the touch target reaches past it)
+        TOUCH_TARGET,
+        i === 0 && 'rounded-s-full',
+        i === options.length - 1 && 'rounded-e-full',
         density === 'compact' ? 'h-8 px-3' : density === 'comfortable' ? 'h-10 px-4' : 'h-10 px-6',
         i > 0 ? (opt.disabled ? 'border-s border-outline/12' : 'border-s border-outline') : '',
         opt.disabled ? 'cursor-not-allowed' : 'cursor-pointer',

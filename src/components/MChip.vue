@@ -11,6 +11,7 @@
  * @event update:selected Filter and input chips: emitted on click with the new selected state — powers
  *   v-model:selected
  */
+import { TOUCH_TARGET } from '../composables/_touchTarget'
 import { vRipple } from '../directives/vRipple'
 import { computed, ref, useSlots } from 'vue'
 import MIcon from './MIcon.vue'
@@ -186,7 +187,7 @@ function onTypedClick() {
 }
 
 const interactiveClasses =
-  "relative cursor-pointer before:content-[''] before:pointer-events-none before:absolute before:inset-0 " +
+  "relative cursor-pointer before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
   'hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1] ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary'
@@ -196,7 +197,7 @@ const interactiveClasses =
   <span
     v-if="type"
     ref="typedEl"
-    class="relative inline-flex h-8 items-center overflow-hidden align-middle text-label-large transition-[background-color,box-shadow,color] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-inset has-[button:focus-visible]:ring-secondary"
+    class="relative inline-flex h-8 items-center align-middle text-label-large transition-[background-color,box-shadow,color] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-inset has-[button:focus-visible]:ring-secondary"
     :class="[typedContainer, type === 'assist' || type === 'suggestion' ? 'rounded-sm' : 'rounded-md']"
   >
     <!-- Typed chip: the container is a span so an input chip's remove button can sit beside (not inside) the
@@ -204,8 +205,8 @@ const interactiveClasses =
     <button
       v-ripple="{ disabled }"
       type="button"
-      class="flex h-full items-center gap-2 outline-none before:pointer-events-none before:absolute before:inset-0 before:bg-current before:opacity-0 before:transition-opacity"
-      :class="[typedPadding, disabled ? 'cursor-not-allowed' : 'cursor-pointer hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1]']"
+      class="flex h-full items-center gap-2 rounded-[inherit] outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity"
+      :class="[TOUCH_TARGET, typedPadding, disabled ? 'cursor-not-allowed' : 'cursor-pointer hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1]']"
       :disabled="disabled"
       :aria-pressed="selectable ? selected : undefined"
       @pointerdown="pressed = true"
@@ -244,8 +245,10 @@ const interactiveClasses =
     v-ripple="clickable ? { disabled } : false"
     :type="clickable ? 'button' : undefined"
     :disabled="clickable && disabled ? true : undefined"
-    class="inline-flex h-8 items-center gap-1.5 overflow-hidden px-3 text-label-large transition-colors"
+    class="inline-flex h-8 items-center gap-1.5 px-3 text-label-large transition-colors"
     :class="[
+      // Clickable: no clipping, so the touch target can reach past the chip (the state layer rounds itself)
+      clickable ? TOUCH_TARGET : 'overflow-hidden',
       shapeClass,
       toneClasses,
       clickable && !disabled ? interactiveClasses : '',

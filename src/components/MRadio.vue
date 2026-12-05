@@ -8,6 +8,7 @@
  *
  * @event update:modelValue Emitted with `value` when the radio is selected.
  */
+import { TOUCH_TARGET } from '../composables/_touchTarget'
 import { computed, ref, useId } from "vue";
 import { useSplitAttrs } from '../composables/_splitAttrs'
 import { vRipple } from "../directives/vRipple";
@@ -91,7 +92,7 @@ const iconColorClasses = computed(() => {
       focus, not just hover/press) plus the icon color darkening above. So no focus-ring
       span here, just `peer-focus-visible:` added to this same state-layer's opacity.
     -->
-    <span class="relative -m-2.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+    <span class="relative -m-2.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full" :class="TOUCH_TARGET">
       <!--
         Input stays nested inside this `relative` span (a true sibling of the state-layer
         span below, satisfying `peer-*`'s sibling-combinator requirement) rather than hoisted

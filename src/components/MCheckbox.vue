@@ -9,6 +9,7 @@
  * @event update:modelValue Emitted with the new checked state.
  * @event blur Emitted when the checkbox loses focus
  */
+import { TOUCH_TARGET } from '../composables/_touchTarget'
 import { vRipple } from '../directives/vRipple'
 import { ref } from "vue";
 import { useSplitAttrs } from '../composables/_splitAttrs'
@@ -127,6 +128,7 @@ defineExpose({
     <!-- With a message under the text, the box lines up with the text's first line instead of the middle -->
     <span
       class="relative -m-[11px] inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+      :class="TOUCH_TARGET"
       :style="errorMessage ? { marginTop: '-8px' } : undefined"
     >
       <!--
