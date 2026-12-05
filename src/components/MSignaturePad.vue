@@ -13,6 +13,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useFieldValidation } from '../composables/_useFieldValidation'
 import type { ValidateOn, ValidationRule } from '../composables/validation'
+import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
@@ -191,6 +192,8 @@ const containerClasses = computed(() => {
   }
   return ['rounded-t-sm bg-surface-container-highest border-b', hasError.value ? 'border-error' : 'border-on-surface-variant']
 })
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -205,7 +208,7 @@ const containerClasses = computed(() => {
       :width="width"
       :height="height"
       role="img"
-      aria-label="Signature pad"
+      :aria-label="locale.signaturePad"
       :aria-invalid="hasError || undefined"
       :aria-describedby="errorMessage ? messageId : undefined"
       @pointerdown="onPointerDown"

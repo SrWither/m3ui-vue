@@ -2285,7 +2285,7 @@ defineExpose(context as FlowContext)
     tabindex="0"
     role="application"
     :aria-label="label ?? locale.flowCanvas"
-    aria-roledescription="flow"
+    :aria-roledescription="locale.flowRoleDescription"
     @pointerdown="onPointerDown"
     @pointerenter="pointer.inside = true"
     @pointerleave="pointer.inside = false"

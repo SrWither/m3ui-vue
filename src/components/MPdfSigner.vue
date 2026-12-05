@@ -100,7 +100,7 @@ const padWidth = ref(400)
 watch(() => dialog.value?.tab, () => nextTick(() => { if (padBox.value?.clientWidth) padWidth.value = padBox.value.clientWidth - 2 }))
 
 function today() {
-  return new Intl.DateTimeFormat(undefined, props.dateFormat).format(new Date())
+  return new Intl.DateTimeFormat(locale.lang, props.dateFormat).format(new Date())
 }
 function fill(f: PdfSignField, force = false) {
   if (props.mode !== 'sign' || !mine(f)) return

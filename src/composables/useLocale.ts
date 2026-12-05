@@ -1000,6 +1000,28 @@ export interface M3Locale {
   /** A card's accessible name: `{rank}`, `{suit}` */
   playingCardName: string
   playingCardFaceDown: string
+
+  // Assorted component strings (1.13.1)
+  /** Marks an optional step or field */
+  optional: string
+  /** Copies something to the clipboard (MCopyButton) */
+  copy: string
+  /** Shown once copied (MCopyButton) */
+  copied: string
+  /** Exports data (MExportButton) */
+  export: string
+  /** MBreadcrumbs' navigation landmark */
+  breadcrumb: string
+  /** MSignaturePad's drawing area */
+  signaturePad: string
+  /** MCodeEditor's label for text with no language */
+  plainText: string
+  /** MShader's fallback when the browser can't run it */
+  shaderUnsupported: string
+  /** The rows on screen in MVirtualTable's footer, `{start}` and `{end}` */
+  showingRange: string
+  /** MFlow's role for screen readers (aria-roledescription) */
+  flowRoleDescription: string
 }
 
 export const defaultLocale: M3Locale = {
@@ -1847,6 +1869,16 @@ export const defaultLocale: M3Locale = {
   playingCardClubs: 'clubs',
   playingCardName: '{rank} of {suit}',
   playingCardFaceDown: 'Face-down card',
+  optional: 'Optional',
+  copy: 'Copy',
+  copied: 'Copied',
+  export: 'Export',
+  breadcrumb: 'Breadcrumb',
+  signaturePad: 'Signature pad',
+  plainText: 'Plain text',
+  shaderUnsupported: 'Shaders are not supported in this browser.',
+  showingRange: 'showing {start}–{end}',
+  flowRoleDescription: 'flow diagram',
 }
 
 export const M3_LOCALE_KEY: InjectionKey<MaybeRef<Partial<M3Locale>>> = Symbol('m3-locale')
@@ -1916,8 +1948,14 @@ function pluralForm(name: string, body: string, vars: Record<string, string | nu
     pluralRules.set(lang, rules)
   }
   const text = forms.get(`=${n}`) ?? forms.get(Number.isNaN(n) ? 'other' : rules.select(n)) ?? forms.get('other') ?? ''
-  // Inner placeholders ({name} inside a form) are filled too; # is the number as given
-  return formatMessage(text.replace(/#/g, String(raw ?? '')), vars, lang)
+  // Inner placeholders ({name} inside a form) are filled too; # is the number, grouped as the language writes it
+  // ("1,200", "1.200") when given as a number, as given otherwise
+  const shown = typeof raw === 'number' ? formatNumber(raw, lang) : String(raw ?? '')
+  return formatMessage(text.replace(/#/g, shown), vars, lang)
+}
+
+function formatNumber(n: number, lang: string) {
+  try { return n.toLocaleString(lang) } catch { return n.toLocaleString('en') }
 }
 
 export function __setAppLocale(locale: MaybeRef<Partial<M3Locale>> | null) {

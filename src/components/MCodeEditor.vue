@@ -112,7 +112,7 @@ const langLabel = computed(() => {
     cpp: 'C++',
     rust: 'Rust',
     asm: 'Assembly',
-    plain: 'Texto',
+    plain: t.plainText,
   }
   return labels[props.language]
 })

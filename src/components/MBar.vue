@@ -15,6 +15,7 @@
  */
 import { computed } from 'vue'
 import MIcon from './MIcon.vue'
+import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
@@ -76,6 +77,8 @@ const hasAnyControl = computed(() => showMinimize.value || showMaximize.value ||
 function onDblclick() {
   if (props.doubleClickMaximize) emit('maximize')
 }
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -128,7 +131,7 @@ function onDblclick() {
         v-if="showMinimize"
         type="button"
         class="m3-bar-btn"
-        aria-label="Minimize"
+        :aria-label="locale.windowMinimize"
         @click="emit('minimize')"
       >
         <MIcon name="horizontal_rule" :size="16" />
@@ -137,7 +140,7 @@ function onDblclick() {
         v-if="showMaximize"
         type="button"
         class="m3-bar-btn"
-        :aria-label="maximized ? 'Restore' : 'Maximize'"
+        :aria-label="maximized ? locale.windowRestore : locale.windowMaximize"
         @click="emit('maximize')"
       >
         <MIcon :name="maximized ? 'filter_none' : 'crop_square'" :size="14" />
@@ -146,7 +149,7 @@ function onDblclick() {
         v-if="showClose"
         type="button"
         class="m3-bar-btn m3-bar-btn-close"
-        aria-label="Close"
+        :aria-label="locale.close"
         @click="emit('close')"
       >
         <MIcon name="close" :size="16" />

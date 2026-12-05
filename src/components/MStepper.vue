@@ -6,6 +6,7 @@
  */
 import { computed } from 'vue'
 import MIcon from './MIcon.vue'
+import { useLocale } from '../composables/useLocale'
 
 export interface StepItem {
   label: string
@@ -43,6 +44,8 @@ const canClick = computed(() => !props.linear)
 function select(index: number) {
   if (canClick.value) emit('update:modelValue', index)
 }
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -89,7 +92,7 @@ function select(index: number) {
             {{ step.description }}
           </span>
           <span v-if="step.optional" class="text-body-small text-on-surface-variant">
-            Opcional
+            {{ locale.optional }}
           </span>
         </div>
       </div>
@@ -159,7 +162,7 @@ function select(index: number) {
             {{ step.description }}
           </p>
           <p v-if="step.optional" class="text-body-small text-on-surface-variant">
-            Opcional
+            {{ locale.optional }}
           </p>
 
           <!-- Slot for step content when active -->

@@ -7,6 +7,7 @@
  * @event exported Emitted after a successful download is triggered
  */
 import MButton from './MButton.vue'
+import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
@@ -16,7 +17,7 @@ const props = withDefaults(
     format?: 'csv' | 'json'
     /** Filename without extension — the extension is added automatically */
     filename?: string
-    /** Button label (overridden by the default slot) */
+    /** Button label (overridden by the default slot; default: the locale's `export`) */
     label?: string
     /** Leading Material Symbol icon */
     icon?: string
@@ -30,7 +31,6 @@ const props = withDefaults(
   {
     format: 'csv',
     filename: 'export',
-    label: 'Export',
     icon: 'download',
     variant: 'outlined',
     size: 'sm',
@@ -79,10 +79,12 @@ function onClick() {
     emit('error', err)
   }
 }
+
+const locale = useLocale()
 </script>
 
 <template>
   <MButton :variant="variant" :size="size" :icon="icon" :disabled="disabled" @click="onClick">
-    <slot>{{ label }}</slot>
+    <slot>{{ label ?? locale.export }}</slot>
   </MButton>
 </template>

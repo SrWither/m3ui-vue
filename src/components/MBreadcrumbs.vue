@@ -5,6 +5,7 @@
  * @event select Emitted when a non-last, non-disabled item is clicked
  */
 import MIcon from './MIcon.vue'
+import { useLocale } from '../composables/useLocale'
 
 export interface BreadcrumbItem {
   label: string
@@ -21,10 +22,12 @@ withDefaults(defineProps<{
 }>(), { separator: 'chevron_right' })
 
 defineEmits<{ select: [BreadcrumbItem, number] }>()
+
+const locale = useLocale()
 </script>
 
 <template>
-  <nav aria-label="Breadcrumb" class="scrollbar-none flex items-center gap-1 overflow-x-auto text-label-large">
+  <nav :aria-label="locale.breadcrumb" class="scrollbar-none flex items-center gap-1 overflow-x-auto text-label-large">
     <template v-for="(item, i) in items" :key="i">
       <!-- Separator -->
       <MIcon

@@ -14,6 +14,7 @@
 /// <reference types="@webgpu/types" />
 import { ref, shallowRef, onMounted, onBeforeUnmount, watch } from 'vue'
 import MSpinner from './MSpinner.vue'
+import { useLocale } from '../composables/useLocale'
 
 /** Thrown when a backend can't run at all in this browser (no API, no adapter, no context) — as
  *  opposed to a shader authoring error — so the component can show #fallback instead of #error. */
@@ -571,6 +572,8 @@ defineExpose({
     await setup()
   },
 })
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -586,7 +589,7 @@ defineExpose({
     <div v-else-if="status === 'fallback'" class="absolute inset-0 flex items-center justify-center p-4">
       <slot name="fallback">
         <p class="text-center text-body-medium text-on-surface-variant">
-          Shaders are not supported in this browser.
+          {{ locale.shaderUnsupported }}
         </p>
       </slot>
     </div>

@@ -7,6 +7,7 @@ import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import type { PdfPage, PdfState } from '../composables/usePdf'
 import type { PdfAnnotation, PdfTool } from './MPdfViewer.vue'
 import MIcon from './MIcon.vue'
+import { useLocale } from '../composables/useLocale'
 
 type Viewport = ReturnType<PdfPage['getViewport']>
 
@@ -376,6 +377,8 @@ onBeforeUnmount(() => {
 })
 
 defineExpose({ root, currentHit })
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -446,7 +449,7 @@ defineExpose({ root, currentHit })
         class="m3-pdf-note absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full shadow-elevation-2 outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         :class="{ 'ring-2 ring-primary': s.a.id === selectedId }"
         :style="{ left: `${s.x}px`, top: `${s.y}px`, backgroundColor: s.a.color }"
-        :aria-label="s.a.text || 'Note'"
+        :aria-label="s.a.text || locale.pdfNote"
         @click="(e: MouseEvent) => { e.stopPropagation(); if (tool === 'eraser') emit('erase', s.a.id); else emit('select', { id: s.a.id, anchor: (e.currentTarget as Element).getBoundingClientRect() }) }"
       >
         <MIcon name="sticky_note_2" :size="16" filled class="text-black/70" />

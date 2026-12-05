@@ -9,7 +9,7 @@ describe('formatMessage', () => {
 
   it('picks the plural form for the language', () => {
     const pl = '{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}'
-    expect([1, 2, 5, 22, 25, 1.5].map((n) => formatMessage(pl, { count: n }, 'pl'))).toEqual(['1 plik', '2 pliki', '5 plików', '22 pliki', '25 plików', '1.5 pliku'])
+    expect([1, 2, 5, 22, 25, 1.5].map((n) => formatMessage(pl, { count: n }, 'pl'))).toEqual(['1 plik', '2 pliki', '5 plików', '22 pliki', '25 plików', '1,5 pliku'])
     expect(formatMessage('{n, plural, =0 {none} one {one night} other {# nights}}', { n: 0 })).toBe('none')
     expect(formatMessage('{n, plural, one {# night} other {# nights}}', { n: '3' })).toBe('3 nights')
   })

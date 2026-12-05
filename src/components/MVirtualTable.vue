@@ -7,6 +7,8 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import MIcon from './MIcon.vue'
+import { useLocale, formatMessage } from '../composables/useLocale'
+import { countLabel } from '../composables/_countLabel'
 
 export interface VTableColumn {
   key: string
@@ -95,6 +97,8 @@ onMounted(() => {
 onBeforeUnmount(() => ro?.disconnect())
 
 function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 'right' ? 'text-end' : 'text-start' }
+
+const locale = useLocale()
 </script>
 
 <template>
@@ -157,9 +161,9 @@ function alignClass(a?: string) { return a === 'center' ? 'text-center' : a === 
     <!-- Footer -->
     <div class="border-t border-outline-variant bg-surface-container-lowest px-4 py-2">
       <span class="text-label-small text-on-surface-variant">
-        {{ sortedRows.length.toLocaleString() }} filas
+        {{ countLabel(locale.recordCount, sortedRows.length, locale.lang) }}
         <template v-if="visibleRange.end - visibleRange.start < sortedRows.length">
-          · mostrando {{ visibleRange.start + 1 }}–{{ visibleRange.end }}
+          · {{ formatMessage(locale.showingRange, { start: (visibleRange.start + 1).toLocaleString(locale.lang), end: visibleRange.end.toLocaleString(locale.lang) }, locale.lang) }}
         </template>
       </span>
     </div>

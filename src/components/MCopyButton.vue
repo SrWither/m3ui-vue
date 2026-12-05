@@ -7,6 +7,7 @@
  */
 import { onUnmounted, ref } from 'vue'
 import MIconButton from './MIconButton.vue'
+import { useLocale } from '../composables/useLocale'
 
 const props = withDefaults(
   defineProps<{
@@ -16,9 +17,9 @@ const props = withDefaults(
     icon?: string
     /** Icon shown right after a successful copy */
     copiedIcon?: string
-    /** aria-label in the idle state */
+    /** aria-label in the idle state (default: the locale's `copy`) */
     label?: string
-    /** aria-label right after a successful copy */
+    /** aria-label right after a successful copy (default: the locale's `copied`) */
     copiedLabel?: string
     /** Visual style (same as MIconButton) */
     variant?: 'standard' | 'filled' | 'tonal' | 'outlined'
@@ -34,8 +35,6 @@ const props = withDefaults(
   {
     icon: 'content_copy',
     copiedIcon: 'check',
-    label: 'Copy',
-    copiedLabel: 'Copied',
     variant: 'standard',
     shape: 'rounded',
     size: 'sm',
@@ -63,12 +62,14 @@ async function onClick() {
 }
 
 onUnmounted(() => clearTimeout(resetTimer))
+
+const locale = useLocale()
 </script>
 
 <template>
   <MIconButton
     :icon="copied ? copiedIcon : icon"
-    :label="copied ? copiedLabel : label"
+    :label="copied ? (copiedLabel ?? locale.copied) : (label ?? locale.copy)"
     :variant="variant"
     :shape="shape"
     :size="size"
