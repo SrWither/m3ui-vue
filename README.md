@@ -486,7 +486,7 @@ around what I need and what I have time for.
 
 Contributions are very welcome:
 
-- **Found a bug?** [Open an issue](https://github.com/SrWither/m3ui-vue/issues) with steps
+- **Found a bug?** [Open an issue](https://github.com/m3ui-vue/m3ui-vue/issues) with steps
   to reproduce it (a minimal example helps a lot).
 - **Want to fix something or add a feature?** Pull requests are appreciated. For larger
   changes, opening an issue first to discuss the idea is a good way to avoid wasted effort.
