@@ -5,7 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.13.3] - Unreleased
+## [1.14.0] - Unreleased
+
+### Added
+- `MParticles` and `useParticles()` (new `/particles` entry, on tsParticles as optional peers `@tsparticles/engine` + `@tsparticles/slim`): `links`, `snow`, `bubbles` and `stars` presets in the theme's colors (token names or CSS colors, a list for one color per particle) that follow dark mode and palette changes; `options` merged over the preset; sized to their own box or `fullScreen`; paused under reduced motion
+- Plugins: the `/kit` entry with what a component made outside the library needs to behave like its own (springs and `playSamples`, `isRtl`/`logicalKey`, `useEscapeStack`, `useScrollLock`, `useFocusTrap`, `MPortal`, `TOUCH_TARGET`, `useSplitAttrs`, `isHydrating`, the state layer/ripple/focus directives), stable under semver
+- `defineM3Plugin({ name, colors, install })`, installed with `app.use()` or the new `createM3UI({ plugins })`
+- `usePluginLocale(namespace, messages)`: a plugin's strings in the app's language, overridable with the new `createM3UI({ pluginLocales })`
+- `registerColors()` / `customColorTokens()`: a plugin's colors as M3 custom colors (four roles, light and dark) harmonized with the active palette and regenerated when it changes
 
 ### Fixed
 - `MSwitch` toggles with Enter as well as Space (a native checkbox only takes Space); a held key doesn't repeat it
