@@ -15,7 +15,7 @@ const COLOR_TOKENS = [
   'on-surface-variant', 'surface-container-lowest', 'surface-container-low', 'surface-container',
   'surface-container-high', 'surface-container-highest', 'inverse-surface', 'inverse-on-surface', 'inverse-primary',
   'outline', 'outline-variant', 'shadow', 'scrim',
-  ...['primary', 'secondary', 'tertiary', 'error', 'success', 'warning'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`]),
+  ...['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'info'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`]),
   ...['primary', 'secondary', 'tertiary'].flatMap((c) => [`${c}-fixed`, `${c}-fixed-dim`, `on-${c}-fixed`, `on-${c}-fixed-variant`]),
 ].map((t) => `--color-${t}`)
 

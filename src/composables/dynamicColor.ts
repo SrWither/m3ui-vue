@@ -29,7 +29,7 @@ export interface GeneratedScheme {
 
 /**
  * The `--color-*` roles a generated scheme sets from M3's dynamic colors. The library's status extensions
- * (`success*`, `warning*`) are added on top, harmonized with the seed (see `statusColors`).
+ * (`success*`, `warning*`, `info*`) are added on top, harmonized with the seed (see `statusColors`).
  */
 export const schemeRoles = [
   'primary', 'on-primary', 'primary-container', 'on-primary-container',
@@ -94,7 +94,7 @@ export async function generateScheme(seed: string, options: SeedOptions = {}): P
 }
 
 /** The base colors of the status extensions, before a seed harmonizes them */
-export const statusColors = { success: '#2e7d32', warning: '#ffb300' } as const
+export const statusColors = { success: '#2e7d32', warning: '#ffb300', info: '#0288d1' } as const
 
 /** CSS for a scheme under `[data-palette='<id>']` (light) and `[data-palette='<id>'].dark`, like palettes.css. */
 export function schemeToCss(scheme: GeneratedScheme, id: string): string {

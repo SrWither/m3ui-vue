@@ -65,7 +65,7 @@ const emit = defineEmits<{ select: [item: MeterItem, index: number] }>()
 const t = useLocale()
 const lang = computed(() => props.locale ?? t.lang)
 
-const ROLES = new Set(['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'on-surface', 'on-surface-variant', 'outline', 'inverse-primary', 'primary-container', 'secondary-container', 'tertiary-container'])
+const ROLES = new Set(['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'info', 'on-surface', 'on-surface-variant', 'outline', 'inverse-primary', 'primary-container', 'secondary-container', 'tertiary-container'])
 const CYCLE = ['primary', 'tertiary', 'secondary', 'error', 'success']
 const colorOf = (item: MeterItem, i: number) => {
   const c = item.color ?? CYCLE[i % CYCLE.length]!

@@ -6,7 +6,7 @@ import { generateScheme, schemeRoles, schemeToCss } from '../composables/dynamic
 describe('generateScheme', () => {
   it('builds every role for light and dark, with the official tonal spot values', async () => {
     const scheme = await generateScheme('#6750A4')
-    const status = ['success', 'warning'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`])
+    const status = ['success', 'warning', 'info'].flatMap((c) => [c, `on-${c}`, `${c}-container`, `on-${c}-container`])
     expect(Object.keys(scheme.light)).toEqual([...schemeRoles, ...status])
     expect(Object.keys(scheme.dark)).toEqual([...schemeRoles, ...status])
     // SchemeTonalSpot of the M3 baseline seed (material-color-utilities)

@@ -67,6 +67,13 @@
   --color-warning-container: #ffdeac;
   --color-on-warning-container: #281900;
 
+  /* Info: the third status extension, for neutral notices (MAlert, MResult). The same custom-color tones of
+     light blue #0288d1 */
+  --color-info: #00639a;
+  --color-on-info: #ffffff;
+  --color-info-container: #cee5ff;
+  --color-on-info-container: #001d32;
+
   --color-background: #fffbfe;
   --color-on-background: #1c1b1f;
 
@@ -311,6 +318,11 @@
   --color-on-warning: #432c00;
   --color-warning-container: #604100;
   --color-on-warning-container: #ffdeac;
+
+  --color-info: #96ccff;
+  --color-on-info: #003353;
+  --color-info-container: #004a75;
+  --color-on-info-container: #cee5ff;
 
   --color-background: #141218;
   --color-on-background: #e6e1e5;

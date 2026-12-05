@@ -22,7 +22,7 @@ describe('MAlert', () => {
     const wrapper = mount(MAlert, {
       slots: { default: 'Content' },
     })
-    expect(wrapper.find('[class*="primary"]').exists()).toBe(true)
+    expect(wrapper.find('[class*="bg-info-container"]').exists()).toBe(true)
   })
 
   it('shows close button when closeable', () => {

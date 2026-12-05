@@ -51,7 +51,7 @@ const props = withDefaults(
     /** Image URL (when leading='image') */
     image?: string
     /** Icon container background color (when leading='icon-container') */
-    iconContainerColor?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'
+    iconContainerColor?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'
     /** Trailing icon name */
     trailingIcon?: string
     /** Trailing text label */
@@ -192,6 +192,7 @@ const iconContainerClasses: Record<string, string> = {
   error: 'bg-error-container text-on-error-container',
   success: 'bg-success-container text-on-success-container',
   warning: 'bg-warning-container text-on-warning-container',
+  info: 'bg-info-container text-on-info-container',
 }
 
 const isDense = computed(() => list?.dense.value ?? false)

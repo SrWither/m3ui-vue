@@ -74,7 +74,7 @@ export const mod = (n: number, m: number) => ((n % m) + m) % m
 /** M3 roles a game component accepts as a color name; anything else is used as a CSS color */
 const ROLES = new Set([
   'primary', 'primary-container', 'secondary', 'secondary-container', 'tertiary', 'tertiary-container',
-  'error', 'error-container', 'success', 'success-container', 'warning', 'warning-container',
+  'error', 'error-container', 'success', 'success-container', 'warning', 'warning-container', 'info', 'info-container',
   'surface', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high',
   'surface-container-highest', 'surface-variant', 'inverse-surface', 'inverse-primary',
 ])

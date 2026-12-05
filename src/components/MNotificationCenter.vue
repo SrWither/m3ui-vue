@@ -32,7 +32,7 @@ export interface InboxNotification {
   /** An image URL instead of the icon */
   avatar?: string
   /** The icon's color: a theme role */
-  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'
+  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'
 }
 
 const props = withDefaults(
@@ -190,6 +190,7 @@ const ROLE_BG = {
   error: 'bg-error-container text-on-error-container',
   success: 'bg-success-container text-on-success-container',
   warning: 'bg-warning-container text-on-warning-container',
+  info: 'bg-info-container text-on-info-container',
 } as const
 </script>
 

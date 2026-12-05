@@ -29,7 +29,7 @@ export interface KanbanColumn {
   id: string | number
   title: string
   cards: KanbanCard[]
-  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'
+  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'
   /** Optional WIP limit: the header shows count/limit and turns error-colored when exceeded. */
   limit?: number
 }
@@ -688,6 +688,7 @@ const dotColor: Record<string, string> = {
   error: 'bg-error',
   success: 'bg-success',
   warning: 'bg-warning',
+  info: 'bg-info',
 }
 
 const isLifted = (id: Id) => draggingId.value === id || settlingId.value === id || grabbedId.value === id

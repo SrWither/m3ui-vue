@@ -18,7 +18,7 @@ import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
 import { FAST_EFFECTS, FAST_SPATIAL, useSpring } from '../composables/_useSpring'
 
-const NAMED_TONES = ['neutral', 'primary', 'success', 'warning', 'error', 'tertiary', 'secondary'] as const
+const NAMED_TONES = ['neutral', 'primary', 'success', 'warning', 'info', 'error', 'tertiary', 'secondary'] as const
 type NamedTone = (typeof NAMED_TONES)[number]
 
 const props = withDefaults(
@@ -101,6 +101,7 @@ const toneClasses = computed(() => {
     secondary: 'border border-transparent bg-secondary-container text-on-secondary-container',
     success:   'border border-transparent bg-success-container text-on-success-container',
     warning:   'border border-transparent bg-warning-container text-on-warning-container',
+    info:      'border border-transparent bg-info-container text-on-info-container',
     error:     'border border-transparent bg-error-container text-on-error-container',
     tertiary:  'border border-transparent bg-tertiary-container text-on-tertiary-container',
   }

@@ -34,8 +34,8 @@ const emit = defineEmits<{ close: [] }>()
 const config = {
   info: {
     icon: 'info',
-    container: 'bg-primary-container text-on-primary-container',
-    iconColor: 'text-primary',
+    container: 'bg-info-container text-on-info-container',
+    iconColor: 'text-info',
   },
   success: {
     icon: 'check_circle',

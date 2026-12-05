@@ -18,6 +18,7 @@ const M3_BG_CLASSES = [
   'bg-error-container',
   'bg-success-container',
   'bg-warning-container',
+  'bg-info-container',
   'bg-primary-fixed',
   'bg-primary-fixed-dim',
   'bg-secondary-fixed',
@@ -30,6 +31,7 @@ const M3_BG_CLASSES = [
   'bg-error',
   'bg-success',
   'bg-warning',
+  'bg-info',
 ] as const
 
 function findM3BgVar(el: HTMLElement): string | null {

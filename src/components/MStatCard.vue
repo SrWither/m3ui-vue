@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
   /** Text next to the trend indicator (e.g. "vs last month") */
   trendLabel?: string
   /** Icon container color */
-  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'
+  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info'
   /** Show a skeleton placeholder instead of the value */
   loading?: boolean
 }>(), { color: 'primary' })
@@ -32,6 +32,7 @@ const iconBg: Record<string, string> = {
   error:     'bg-error-container text-on-error-container',
   success:   'bg-success-container text-on-success-container',
   warning:   'bg-warning-container text-on-warning-container',
+  info:      'bg-info-container text-on-info-container',
 }
 
 const trendColor = computed(() => {
