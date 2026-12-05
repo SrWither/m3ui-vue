@@ -176,10 +176,11 @@ defineExpose({
         class="pointer-events-none absolute inset-0 rounded-full"
         :class="(hasError ? 'bg-error' : modelValue || indeterminate ? checkedBgClasses[color]! : 'bg-on-surface').replace('bg-', 'text-')"
       />
-      <!-- Keyboard-focus ring (FocusIndicatorColor = secondary) -->
+      <!-- Keyboard-focus ring (FocusIndicatorColor = secondary) around the 18px box, 2px out: around the 40px state
+           layer it would run into the label, which starts inside that circle -->
       <span
         v-if="!isDisabled"
-        class="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:outline-3 peer-focus-visible:outline-solid peer-focus-visible:outline-secondary peer-focus-visible:outline-offset-0"
+        class="pointer-events-none absolute inset-[11px] rounded-[2px] peer-focus-visible:outline-3 peer-focus-visible:outline-solid peer-focus-visible:outline-secondary peer-focus-visible:outline-offset-2"
       />
 
       <span

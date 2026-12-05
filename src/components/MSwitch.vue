@@ -298,7 +298,7 @@ defineExpose({
         />
         <span
           v-if="!isDisabled"
-          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full peer-focus-visible:outline-3 peer-focus-visible:outline-solid peer-focus-visible:outline-secondary peer-focus-visible:outline-offset-0"
+          class="pointer-events-none absolute top-1/2 -start-1 h-10 w-10 -translate-y-1/2 rounded-full peer-focus-visible:outline-3 peer-focus-visible:outline-solid peer-focus-visible:outline-secondary peer-focus-visible:-outline-offset-3"
           :style="stateLayerStyle"
         />
 
