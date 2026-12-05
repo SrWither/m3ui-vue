@@ -57,6 +57,14 @@ const props = withDefaults(
 
 const emit = defineEmits<{ 'update:modelValue': [boolean]; blur: [FocusEvent] }>()
 
+// A native checkbox toggles only with Space; a switch also takes Enter (WAI-ARIA's switch pattern allows it, and
+// it's what people try). Held keys don't repeat it, and the Enter doesn't go on to submit a form
+function onEnter(e: KeyboardEvent) {
+  e.preventDefault()
+  if (e.repeat || isDisabled.value) return
+  emit('update:modelValue', !props.modelValue)
+}
+
 const inputEl = ref<HTMLInputElement | null>(null)
 // The press ripple's layer: the 40dp circle that follows the thumb (Compose: an unbounded ripple, radius 20dp)
 const rippleEl = ref<HTMLElement | null>(null)
@@ -278,6 +286,7 @@ defineExpose({
           :aria-invalid="hasError || undefined"
           :aria-describedby="describedBy()"
           @change="emit('update:modelValue', !modelValue)"
+          @keydown.enter="onEnter"
           @blur="validation.onBlur(); emit('blur', $event)"
         />
 

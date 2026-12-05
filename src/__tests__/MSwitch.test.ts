@@ -80,4 +80,16 @@ describe('MSwitch', () => {
     await drag(track, -15)
     expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
   })
+
+  it('toggles with Enter as well as Space, once per press', async () => {
+    const w = mount(MSwitch, { props: { modelValue: false } })
+    const input = w.find('input')
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')).toEqual([[true]])
+    await input.trigger('keydown', { key: 'Enter', repeat: true })
+    expect(w.emitted('update:modelValue')).toHaveLength(1)
+    await w.setProps({ disabled: true })
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(w.emitted('update:modelValue')).toHaveLength(1)
+  })
 })
