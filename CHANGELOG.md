@@ -5,11 +5,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.13.1] - Unreleased
+## [1.13.1] - 2026-12-05
+
+### Changed
+- **`MCopyButton` and `MExportButton` take their default labels from the locale** (`copy`, `copied`, `export`), instead of English in every app
+- **A plural's `#` in locale messages is formatted with the locale's number grouping** (`12.000 archivos` in Spanish)
 
 ### Fixed
 - Overlays teleported to `<body>` from inside an `MScheme` (`MDialog`, menus, tooltips, sheets, select dropdowns, pickers, `v-tooltip`…) keep its colors instead of showing the app's palette
 - A light/dark switch also transitions the colors of an `MScheme`, instead of snapping them
+- Built-in text that skipped the app's locale: `MStepper`'s "Optional", `MCodeEditor`'s plain-text label, `MShader`'s unsupported message, `MBar`'s window buttons, `MBreadcrumbs`' and `MSignaturePad`'s accessible names, `MMarkdown`'s code copy button, the PDF note label, `MFlow`'s role description, `MPdfSigner`'s signing date and `MVirtualTable`'s footer counts. New locale strings `optional`, `copy`, `copied`, `export`, `breadcrumb`, `signaturePad`, `plainText`, `shaderUnsupported`, `showingRange` and `flowRoleDescription` in every locale
 
 ## [1.13.0] - 2026-12-05
 
