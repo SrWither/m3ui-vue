@@ -5,6 +5,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.13.2] - Unreleased
+
+### Changed
+- **Default text that was English in every app now follows the locale**: `MRichTextEditor`'s placeholder, `MPasswordMeter`'s labels, `MFloorPlan`'s default table statuses. New locale strings `pinDigit`, `editorPlaceholder`, `passwordVeryWeak`, `passwordWeak`, `passwordFair`, `passwordGood`, `passwordStrong`, `floorFree`, `floorOccupied`, `floorBillRequested`, `floorReserved` and `ratingValue` in every locale
+- **Percentages and decimals are formatted for the locale** (`0,125 %` in Spanish) in `MOrderBook`'s spread, `MCandlestickChart`'s change, `MMortgageCalculator`'s down payment, `MFileUpload`'s file sizes and `MFloorPlan`'s measurements
+- **`useSpring` jumps to its target and `MTransition` only cross-fades when `shouldReduceMotion()` is true**
+
+### Fixed
+- `MPinInput`'s boxes and `MRating`'s value are announced in the app's language
+
 ## [1.13.1] - 2026-12-05
 
 ### Changed
