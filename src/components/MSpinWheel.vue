@@ -59,8 +59,16 @@ const props = withDefaults(
     disabled?: boolean
     /** Accessible name of the wheel (defaults to the locale's) */
     label?: string
+    /**
+     * How labels sit on the slices: `'upright'` (icon at the rim, label across the slice under it, in up to two
+     * lines), `'radial'` (along the slice, hub to rim) or `'auto'` (upright where labels fit that way: all slices
+     * together when they're equal, each on its own with `sizeByWeight`)
+     */
+    labels?: 'auto' | 'upright' | 'radial'
+    /** After a spin, dim the other slices so the result stands out (until the next spin) */
+    highlightResult?: boolean
   }>(),
-  { segments: () => [], duration: 5000, turns: 5, pointer: 'top', sizeByWeight: false, centerButton: true, landSpread: 0.7, disabled: false },
+  { segments: () => [], duration: 5000, turns: 5, pointer: 'top', sizeByWeight: false, centerButton: true, landSpread: 0.7, disabled: false, labels: 'auto', highlightResult: true },
 )
 
 const emit = defineEmits<{
@@ -73,6 +81,8 @@ const locale = useLocale()
 const disc = ref<SVGGElement>()
 const flapper = ref<HTMLElement>()
 const spinning = ref(false)
+/** The last result, highlighted until the next spin (-1: none) */
+const winner = ref(-1)
 const announcement = ref('')
 
 const DEFAULT_COLORS = ['primary-container', 'secondary-container', 'tertiary-container', 'surface-container-highest']
@@ -95,27 +105,101 @@ const slices = computed(() => {
   })
 })
 
-const R = 100
-const point = (deg: number, r: number) => {
-  const a = (deg * Math.PI) / 180
-  return `${(r * Math.sin(a)).toFixed(3)} ${(-r * Math.cos(a)).toFixed(3)}`
+// Geometry in viewBox units (the wheel is 208 across): a tonal rim, slices with rounded corners and a gap
+// between them, starting clear of the hub
+const R = 95, RIM = 103, PEG_R = 99, GAP = 1.6, CORNER = 4
+const r0 = computed(() => (props.centerButton ? 34 : 14))
+const rad = (deg: number) => (deg * Math.PI) / 180
+const deg = (r: number) => (r * 180) / Math.PI
+const fx = (n: number) => n.toFixed(3)
+const point = (a: number, r: number) => `${fx(r * Math.sin(rad(a)))} ${fx(-r * Math.cos(rad(a)))}`
+/** A point on the radial edge at angle `a`, shifted sideways by `off` (clockwise positive), `t` from the center */
+const edge = (a: number, off: number, t: number) => {
+  const A = rad(a)
+  return `${fx(t * Math.sin(A) + off * Math.cos(A))} ${fx(-t * Math.cos(A) + off * Math.sin(A))}`
 }
-const slicePath = (start: number, end: number) =>
-  end - start >= 359.999
-    ? `M 0 ${-R} A ${R} ${R} 0 1 1 0 ${R} A ${R} ${R} 0 1 1 0 ${-R} Z`
-    : `M 0 0 L ${point(start, R)} A ${R} ${R} 0 ${end - start > 180 ? 1 : 0} 1 ${point(end, R)} Z`
-const fontSize = computed(() => {
-  const n = Math.max(1, props.segments.length)
-  return Math.max(5, Math.min(11, 70 / n + 3))
+function slicePath(start: number, end: number) {
+  const ri = r0.value
+  if (end - start >= 359.999) return `M 0 ${-R} A ${R} ${R} 0 1 1 0 ${R} A ${R} ${R} 0 1 1 0 ${-R} Z M 0 ${-ri} A ${ri} ${ri} 0 1 0 0 ${ri} A ${ri} ${ri} 0 1 0 0 ${-ri} Z`
+  const d = GAP / 2
+  const outSpan = end - start - 2 * deg(Math.asin(d / R)), inSpan = end - start - 2 * deg(Math.asin(Math.min(1, d / ri)))
+  // Corners shrink on thin slices so the rounding never runs past the slice's own arc or edge
+  const co = Math.max(0, Math.min(CORNER, (rad(outSpan) * R) / 2.2, (R - ri) / 3))
+  const ci = Math.max(0, Math.min(CORNER * 0.75, (rad(Math.max(0, inSpan)) * ri) / 2.2, (R - ri) / 3))
+  const tO = Math.sqrt(R * R - d * d), tI = Math.sqrt(Math.max(0, ri * ri - d * d))
+  const a1o = start + deg(Math.asin(d / R)), a2o = end - deg(Math.asin(d / R))
+  const a1i = start + deg(Math.asin(Math.min(1, d / ri))), a2i = end - deg(Math.asin(Math.min(1, d / ri)))
+  const large = (span: number) => (span > 180 ? 1 : 0)
+  return [
+    `M ${edge(start, d, tO - co)}`,
+    `Q ${edge(start, d, tO)} ${point(a1o + deg(co / R), R)}`,
+    `A ${R} ${R} 0 ${large(outSpan)} 1 ${point(a2o - deg(co / R), R)}`,
+    `Q ${edge(end, -d, tO)} ${edge(end, -d, tO - co)}`,
+    `L ${edge(end, -d, tI + ci)}`,
+    inSpan > 0
+      ? `Q ${edge(end, -d, tI)} ${point(a2i - deg(ci / ri), ri)} A ${ri} ${ri} 0 ${large(inSpan)} 0 ${point(a1i + deg(ci / ri), ri)} Q ${edge(start, d, tI)} ${edge(start, d, tI + ci)}`
+      : `L ${edge(start, d, tI + ci)}`,
+    'Z',
+  ].join(' ')
+}
+
+// Labels. Upright: icon at the rim and the label under it, across the slice (one or two lines), like most prize
+// wheels. Radial: along the slice, from the hub to the rim, for wheels with too many slices for that
+const CHAR = 0.56, MAX_FONT = 10, MIN_UPRIGHT = 5.5
+const textWidth = (t: string, fs: number) => [...t].length * CHAR * fs
+interface Upright { fs: number; icon: number; iconY: number; lines: { text: string; y: number }[] }
+function uprightLayout(s: { seg: SpinWheelSegment; sweep: number }): Upright {
+  const half = rad(Math.min(s.sweep, 180) / 2)
+  const width = (r: number) => Math.min(72, Math.max(0, 2 * (r * Math.sin(half) - GAP / 2) - 6))
+  const top = R - 7
+  const icon = s.seg.icon ? Math.max(7, Math.min(14, width(top - 6) * 0.55)) : 0
+  const below = top - icon - (icon ? 3 : 0)
+  const fit = (lines: string[]) => {
+    // Tall enough to stay clear of the hub, and as wide as the slice where its lowest line sits (the narrowest)
+    let fs = Math.min(MAX_FONT, (below - r0.value - 4) / (lines.length * 1.15))
+    for (let k = 0; k < 3; k++) {
+      const rLow = below - fs * (lines.length - 0.5) * 1.15
+      fs = Math.min(fs, ...lines.map((l) => width(rLow) / Math.max(1, textWidth(l, 1))))
+    }
+    return Math.max(0, fs)
+  }
+  const words = s.seg.label.split(/\s+/).filter(Boolean)
+  let lines = [s.seg.label]
+  let fs = fit(lines)
+  if (words.length > 1 && fs < MAX_FONT) {
+    // Best two-line split: the one with the shorter longer line
+    let best: string[] = []
+    for (let i = 1; i < words.length; i++) {
+      const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
+      if (!best.length || Math.max(...pair.map((l) => l.length)) < Math.max(...best.map((l) => l.length))) best = pair
+    }
+    const fs2 = fit(best)
+    if (fs2 > fs * 1.15) { lines = best; fs = fs2 }
+  }
+  return {
+    fs, icon, iconY: -(top - icon / 2),
+    lines: lines.map((text, i) => ({ text, y: -(below - fs * (i + 0.5) * 1.15) })),
+  }
+}
+// Radial: shrink a label that wouldn't fit its length, or its slice's width
+function radialSize(s: { seg: SpinWheelSegment; sweep: number }) {
+  const chars = [...s.seg.label].length * CHAR + (s.seg.icon ? 1.6 : 0)
+  const byLength = (R - 8 - r0.value - 4) / Math.max(1, chars)
+  const byWidth = 2 * (R * 0.62) * Math.sin(rad(Math.min(s.sweep, 180) / 2)) * 0.75
+  return Math.max(3.5, Math.min(MAX_FONT, byLength, byWidth))
+}
+const layout = computed(() => {
+  const up = slices.value.map(uprightLayout)
+  const fits = up.map((l) => l.fs >= MIN_UPRIGHT)
+  // Equal slices decide together (one long label doesn't turn only its own slice); slices of different sizes
+  // each decide, so a thin one goes radial without shrinking the big ones' labels
+  const equal = slices.value.every((s) => Math.abs(s.sweep - slices.value[0]!.sweep) < 0.01)
+  const upright = props.labels === 'auto'
+    ? (equal ? fits.map(() => fits.every(Boolean)) : fits)
+    : fits.map(() => props.labels === 'upright')
+  return { upright, up, radial: slices.value.map(radialSize) }
 })
-// Labels run from near the center to the rim: shrink one that wouldn't fit its length, or its slice's width
-const LABEL_IN = 0.36, LABEL_OUT = 0.92
-function labelSize(s: { seg: SpinWheelSegment; sweep: number }) {
-  const chars = [...s.seg.label].length * 0.56 + (s.seg.icon ? 1.7 : 0)
-  const byLength = ((LABEL_OUT - LABEL_IN) * R) / Math.max(1, chars)
-  const byWidth = 2 * R * 0.62 * Math.sin((Math.min(s.sweep, 180) * Math.PI) / 360) * 0.75
-  return Math.max(3.5, Math.min(fontSize.value, byLength, byWidth))
-}
+const ICON_FONT = "'Material Symbols Outlined'"
 
 // Rotation in degrees (clockwise); kept between spins so the next starts from where this one stopped
 let rotation = 0
@@ -136,8 +220,8 @@ function sliceAt(rot: number) {
 
 function flap() {
   flapper.value?.animate?.(
-    [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-18deg)', offset: 0.25 }, { transform: 'rotate(0deg)' }],
-    { duration: 140, easing: 'ease-out' },
+    [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-16deg)', offset: 0.2 }, { transform: 'rotate(0deg)' }],
+    { duration: 160, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
   )
 }
 
@@ -159,6 +243,7 @@ function spin(index?: number): Promise<number> {
   const samples = easeSamples(from, to === from ? from + 360 : to, reduce ? 500 : props.duration)
   rotation = samples[samples.length - 1]!
   spinning.value = true
+  winner.value = -1
   announcement.value = locale.gameSpinning
   emit('spin-start', target)
   write()
@@ -180,6 +265,7 @@ function spin(index?: number): Promise<number> {
     anim = null
     spinning.value = false
     current = null
+    winner.value = target
     announcement.value = formatMessage(locale.gameResult, { result: slice.seg.label }, locale.lang)
     emit('end', target, slice.seg)
     return target
@@ -193,6 +279,7 @@ function reset() {
   stopFollow()
   rotation = 0
   write()
+  winner.value = -1
   spinning.value = false
   current = null
 }
@@ -213,50 +300,99 @@ const pointerRotation = computed(() => POINTER_ANGLE[props.pointer])
     :style="size ? { width: `${size}px` } : undefined"
   >
     <svg viewBox="-104 -104 208 208" class="block size-full overflow-visible" aria-hidden="true">
-      <circle r="103" class="fill-surface-container-highest" />
+      <circle :r="RIM" class="m3-spin-wheel-rim fill-surface-container-high" />
       <g ref="disc">
-        <g v-for="s in slices" :key="s.i">
-          <path :d="slicePath(s.start, s.end)" :style="{ fill: s.fill }" class="stroke-surface" stroke-width="0.8" />
+        <g
+          v-for="(s, k) in slices"
+          :key="s.i"
+          class="m3-spin-wheel-slice"
+          :class="{ 'm3-spin-wheel-dim': highlightResult && winner >= 0 && winner !== s.i }"
+        >
+          <path :d="slicePath(s.start, s.end)" :style="{ fill: s.fill }" />
+          <g v-if="layout.upright[k]" :transform="`rotate(${s.mid})`" :style="{ fill: s.text }">
+            <text
+              v-if="s.seg.icon"
+              :y="layout.up[k]!.iconY"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="m3-spin-wheel-icon"
+              :style="{ fontFamily: ICON_FONT, fontSize: `${layout.up[k]!.icon}px` }"
+            >{{ s.seg.icon }}</text>
+            <text
+              v-for="line in layout.up[k]!.lines"
+              :key="line.y"
+              :y="line.y"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="font-medium"
+              :style="{ fontSize: `${layout.up[k]!.fs}px` }"
+            >{{ line.text }}</text>
+          </g>
           <text
-            :transform="`rotate(${s.mid - 90}) translate(${R * LABEL_OUT} 0)`"
+            v-else
+            :transform="`rotate(${s.mid - 90}) translate(${R - 7} 0)`"
             text-anchor="end"
             dominant-baseline="central"
-            :font-size="labelSize(s)"
-            :style="{ fill: s.text }"
             class="font-medium"
+            :style="{ fill: s.text, fontSize: `${layout.radial[k]}px` }"
           >
-            <tspan v-if="s.seg.icon" class="material-symbols-outlined" :font-size="labelSize(s) * 1.3">{{ s.seg.icon }}</tspan>
-            <tspan :dx="s.seg.icon ? 2 : 0">{{ s.seg.label }}</tspan>
+            <tspan>{{ s.seg.label }}</tspan>
+            <tspan
+              v-if="s.seg.icon"
+              dx="2"
+              class="m3-spin-wheel-icon"
+              :style="{ fontFamily: ICON_FONT, fontSize: `${layout.radial[k]! * 1.25}px` }"
+            >{{ s.seg.icon }}</tspan>
           </text>
         </g>
+        <!-- Pegs on the rim, one per slice boundary: what the pointer flaps against -->
+        <circle
+          v-for="s in slices.length > 1 ? slices : []"
+          :key="`peg${s.i}`"
+          :cx="PEG_R * Math.sin(rad(s.start))"
+          :cy="-PEG_R * Math.cos(rad(s.start))"
+          r="1.6"
+          class="fill-outline"
+        />
       </g>
-      <circle r="100" fill="none" class="stroke-outline-variant" stroke-width="1.5" />
+      <template v-if="!centerButton">
+        <circle r="10" class="fill-surface-container-high" />
+        <circle r="3.5" class="fill-outline" />
+      </template>
     </svg>
 
     <div class="m3-spin-wheel-pointer pointer-events-none absolute inset-0" :style="{ transform: `rotate(${pointerRotation}deg)` }">
-      <div ref="flapper" class="absolute start-1/2 top-0 -ms-3 origin-[50%_30%]" style="margin-top: -6px">
+      <div ref="flapper" class="absolute start-1/2 top-0 -ms-3.5 origin-[50%_25%]" style="margin-top: -8px">
         <slot name="pointer">
-          <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true" class="drop-shadow-sm">
-            <path d="M12 30 L1 6 A11 11 0 1 1 23 6 Z" class="fill-error" />
-            <circle cx="12" cy="9" r="4" class="fill-on-error" />
+          <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true" class="m3-spin-wheel-pointer-shape block overflow-visible">
+            <path
+              d="M7 3 H21 Q26.5 3 24 8 L16.4 27 Q14 31 11.6 27 L4 8 Q1.5 3 7 3 Z"
+              class="fill-primary stroke-surface-container-high"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              paint-order="stroke"
+            />
+            <circle cx="14" cy="9.5" r="3" class="fill-on-primary" />
           </svg>
         </slot>
       </div>
     </div>
 
-    <div v-if="centerButton" class="absolute inset-0 flex items-center justify-center">
-      <button
-        type="button"
-        class="relative flex aspect-square w-[22%] min-w-12 items-center justify-center overflow-hidden rounded-full bg-primary text-label-large font-medium text-on-primary shadow-elevation-2 outline-offset-2 transition-[transform,box-shadow] duration-200 enabled:hover:shadow-elevation-3 enabled:active:scale-95 disabled:opacity-80 focus-visible:outline-2 focus-visible:outline-secondary"
-        :disabled="disabled || spinning"
-        :aria-label="locale.gameSpin"
-        @click="spin()"
-      >
-        <slot name="center" :spinning="spinning">
-          <MIcon v-if="spinning" name="autorenew" :size="22" class="animate-spin" />
-          <span v-else>{{ locale.gameSpin }}</span>
-        </slot>
-      </button>
+    <div v-if="centerButton" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="flex aspect-square w-[31%] min-w-14 items-center justify-center rounded-full bg-surface-container-high">
+        <button
+          type="button"
+          class="pointer-events-auto relative flex aspect-square w-[80%] min-w-12 items-center justify-center overflow-hidden rounded-full bg-primary text-label-large font-medium text-on-primary shadow-elevation-1 outline-offset-2 transition-[transform,box-shadow,opacity] duration-200 enabled:hover:shadow-elevation-2 enabled:active:scale-95 disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-secondary"
+          :disabled="disabled || spinning"
+          :aria-label="locale.gameSpin"
+          @click="spin()"
+        >
+          <slot name="center" :spinning="spinning">
+            <MIcon v-if="spinning" name="autorenew" :size="22" class="animate-spin" />
+            <span v-else>{{ locale.gameSpin }}</span>
+          </slot>
+        </button>
+      </div>
     </div>
 
     <span class="sr-only" aria-live="polite">{{ announcement }}</span>
@@ -273,5 +409,22 @@ const pointerRotation = computed(() => POINTER_ANGLE[props.pointer])
     max-width: 100%;
     aspect-ratio: 1;
   }
+}
+.m3-spin-wheel-rim {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.15));
+}
+.m3-spin-wheel-slice {
+  transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.m3-spin-wheel-dim {
+  opacity: 0.38;
+}
+.m3-spin-wheel-icon {
+  font-weight: normal;
+  font-variation-settings: 'FILL' 1, 'wght' 500;
+  font-feature-settings: 'liga';
+}
+.m3-spin-wheel-pointer-shape {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
 }
 </style>

@@ -85,6 +85,39 @@ describe('MSpinWheel', () => {
     expect(w.emitted('spin-start')).toBeUndefined()
   })
 
+  it('dims the other slices after a spin, until the next one', async () => {
+    const w = mount(MSpinWheel, { props: { segments }, attachTo: document.body })
+    const p = (w.vm as any).spin(1)
+    await finishAll(w.element)
+    await p
+    const slices = w.findAll('.m3-spin-wheel-slice')
+    expect(slices.map((s) => s.classes('m3-spin-wheel-dim'))).toEqual([true, false, true, true])
+    ;(w.vm as any).spin(0)
+    await flushPromises()
+    expect(w.findAll('.m3-spin-wheel-dim')).toHaveLength(0)
+    w.unmount()
+  })
+
+  it('icons get their computed size, not the icon font class 24px', () => {
+    const w = mount(MSpinWheel, { props: { segments: segments.map((s) => ({ ...s, icon: 'star' })) } })
+    const icon = w.find('.m3-spin-wheel-icon')
+    expect(icon.classes()).not.toContain('material-symbols-outlined')
+    expect(parseFloat((icon.element as SVGElement).style.fontSize)).toBeLessThanOrEqual(14)
+  })
+
+  it('labels go upright when they fit, radial when slices are too thin', () => {
+    const few = mount(MSpinWheel, { props: { segments } })
+    expect(few.findAll('text').some((t) => t.attributes('transform')?.includes('translate'))).toBe(false)
+    const many = mount(MSpinWheel, { props: { segments: Array.from({ length: 40 }, (_, i) => ({ label: `Prize number ${i}` })) } })
+    expect(many.findAll('text').every((t) => t.attributes('transform')?.includes('translate'))).toBe(true)
+    // Different sizes: the thin slice goes radial on its own
+    const mixed = mount(MSpinWheel, { props: { sizeByWeight: true, segments: [{ label: 'Common', weight: 97 }, { label: 'Legendary', weight: 3 }] } })
+    expect(mixed.findAll('text').map((t) => !!t.attributes('transform')?.includes('translate'))).toEqual([false, true])
+    const forced = mount(MSpinWheel, { props: { segments, labels: 'radial' } })
+    expect(forced.findAll('text')).toHaveLength(4)
+    expect(forced.find('text').attributes('transform')).toContain('translate')
+  })
+
   it('weights decide the result when none is given', async () => {
     const w = mount(MSpinWheel, { props: { segments: [{ label: 'never', weight: 0 }, { label: 'always' }] } })
     const p = (w.vm as any).spin()

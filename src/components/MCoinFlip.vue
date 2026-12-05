@@ -56,6 +56,14 @@ const flipping = ref(false)
 const announcement = ref('')
 const colors = computed(() => resolveColor(props.color)!)
 const sideName = (s: CoinSide) => (s === 'heads' ? locale.coinHeads : locale.coinTails)
+// Thickness: the faces sit at ±half of it, with discs stacked between them (under 1px apart, so they read as one
+// solid edge) for the rim seen while it turns
+const thickness = computed(() => Math.max(3, props.size * 0.08))
+const edgeLayers = computed(() => {
+  const t = thickness.value
+  const n = Math.min(24, Math.ceil(t / 0.75))
+  return Array.from({ length: n - 1 }, (_, i) => ({ z: -t / 2 + ((i + 1) * t) / n, shade: 62 + Math.round(10 * Math.sin(((i + 1) / n) * Math.PI)) }))
+})
 
 let angle = props.modelValue === 'tails' ? 180 : 0
 const write = () => { if (coin.value) coin.value.style.transform = `rotateX(${angle}deg)` }
@@ -134,11 +142,17 @@ defineExpose({ flip, flipping })
     <span ref="air" class="block size-full">
       <span ref="coin" class="relative block size-full" style="transform-style: preserve-3d">
         <span
+          v-for="(l, k) in edgeLayers"
+          :key="`edge${k}`"
+          class="absolute inset-0 rounded-full"
+          :style="{ transform: `translateZ(${l.z}px)`, background: `color-mix(in srgb, ${colors.fill} ${l.shade}%, black)` }"
+        />
+        <span
           v-for="face in (['heads', 'tails'] as const)"
           :key="face"
           class="absolute inset-0 flex flex-col items-center justify-center rounded-full"
           :style="{
-            transform: face === 'tails' ? 'rotateX(180deg)' : undefined,
+            transform: `${face === 'tails' ? 'rotateX(180deg) ' : ''}translateZ(${thickness / 2}px)`,
             backfaceVisibility: 'hidden',
             background: `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${colors.fill} 60%, white), ${colors.fill} 55%, color-mix(in srgb, ${colors.fill} 75%, black))`,
             color: colors.text,
