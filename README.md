@@ -337,6 +337,10 @@ import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'
 import { MParticles, useParticles } from '@m3ui-vue/m3ui-vue/particles'
 ```
 
+### Plugins
+
+Packages of your own components that follow the theme, palettes, locale and direction like the library's: build them with `@m3ui-vue/m3ui-vue/kit` (`defineM3Plugin`, `usePluginLocale`, `registerColors`, springs, RTL and overlay helpers) and install them with `createM3UI({ plugins: [boats] })`. See [Plugins](https://m3ui.dev/getting-started/plugins).
+
 ### API reference for AI agents
 
 The package ships `dist/API.md`: every component's props (types, defaults), events, slots, exposed methods and

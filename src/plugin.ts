@@ -6,6 +6,8 @@ import type { SeedOptions } from './composables/dynamicColor'
 import { syncThemeColor } from './composables/_themeColor'
 import type { M3Locale } from './composables/useLocale'
 import { M3_LOCALE_KEY, __setAppLocale } from './composables/useLocale'
+import { M3_PLUGIN_LOCALES_KEY, __setAppPluginLocales, type PluginLocales } from './composables/pluginLocale'
+import type { Plugin } from 'vue'
 import { vRipple } from './directives/vRipple'
 import { vReveal } from './directives/vReveal'
 import { vStateLayer } from './directives/vStateLayer'
@@ -57,6 +59,17 @@ export interface M3UIOptions {
    */
   contrast?: ContrastLevel
   locale?: MaybeRef<Partial<M3Locale>>
+  /**
+   * Strings of plugins (packages made with `@m3ui-vue/m3ui-vue/kit`) in the app's language, by the plugin's
+   * namespace: `{ boats: { anchor: 'Fondear' } }`. Changes any of a plugin's strings, or translates it to a
+   * language it doesn't ship. A ref switches them live with the app's locale.
+   */
+  pluginLocales?: MaybeRef<PluginLocales>
+  /**
+   * Plugins to install with the library: `defineM3Plugin()` packages (or any Vue plugin), each given to
+   * `app.use()`. A `[plugin, options]` pair passes options to it.
+   */
+  plugins?: (Plugin | [Plugin, unknown])[]
   /**
    * Keep `<meta name="theme-color">` (the color phones give the browser bar and status bar) in sync with a color
    * role of the active palette, following palette, seed and dark mode changes. `'surface'` matches a top app
@@ -207,6 +220,14 @@ export function createM3UI(options: M3UIOptions = {}) {
       if (options.locale) {
         app.provide(M3_LOCALE_KEY, options.locale)
         __setAppLocale(options.locale)
+      }
+      if (options.pluginLocales) {
+        app.provide(M3_PLUGIN_LOCALES_KEY, options.pluginLocales)
+        __setAppPluginLocales(options.pluginLocales)
+      }
+      for (const entry of options.plugins ?? []) {
+        if (Array.isArray(entry)) app.use(entry[0], entry[1])
+        else app.use(entry)
       }
     },
   }

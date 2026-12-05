@@ -102,6 +102,9 @@ function write(key: string, value: unknown) {
 const current = ref(read<string>(PALETTE_KEY) ?? 'purple')
 const activeSeed = ref<ActiveSeed | null>(read<ActiveSeed>(SEED_KEY))
 
+/** Internal: the live palette id and seed, for modules that follow them outside components (pluginColors) */
+export const __paletteState = { current, activeSeed }
+
 // ── Contrast ─────────────────────────────────────────────────────────────────────────────────────
 /**
  * M3's contrast levels. `system` follows the OS (`prefers-contrast: more` → high). Built-in palettes need

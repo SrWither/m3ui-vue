@@ -43,6 +43,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/m3ui.js"
     },
+    "./kit": {
+      "types": "./dist/kit.d.ts",
+      "import": "./dist/kit.js"
+    },
     "./chart": {
       "types": "./dist/chart.d.ts",
       "import": "./dist/chart.js"

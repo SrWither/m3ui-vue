@@ -8,6 +8,7 @@ export default defineConfig({
     lib: {
       entry: {
         m3ui: resolve(import.meta.dirname, 'src/index.ts'),
+        kit: resolve(import.meta.dirname, 'src/kit.ts'),
         chart: resolve(import.meta.dirname, 'src/chart.ts'),
         'code-editor': resolve(import.meta.dirname, 'src/code-editor.ts'),
         markdown: resolve(import.meta.dirname, 'src/markdown.ts'),

@@ -36,6 +36,7 @@ const entries = [
   ['src/qrcode.ts', `${PKG}/qrcode`],
   ['src/barcode.ts', `${PKG}/barcode`],
   ['src/particles.ts', `${PKG}/particles`],
+  ['src/kit.ts', `${PKG}/kit`],
   ['src/map.ts', `${PKG}/map`],
   ['src/media.ts', `${PKG}/media`],
   ['src/pdf.ts', `${PKG}/pdf`],
