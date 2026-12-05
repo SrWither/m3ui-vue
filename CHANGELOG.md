@@ -5,6 +5,20 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.12.0] - Unreleased
+
+### Added
+- Games family, from the main entry point with no dependencies. Each component animates to a result you pass (`spin(index)`, `roll([3, 5])`, `flip('tails')`, from your server for anything with money on it) and only draws one itself, with `crypto.getRandomValues`, when you don't. Results are announced to screen readers in the app's language
+  - `MSpinWheel`: a prize wheel with labels, icons and role or CSS colors per slice, `weight` for the odds (`sizeByWeight` to make them visible), a friction-like stop inside the winning slice and a pointer that flaps at each slice (`tick`)
+  - `MRoulette`: a European or American wheel in the real pocket order; the ball runs the other way, drops, bounces, lands in its pocket and rides it
+  - `MRouletteTable`: the betting layout (straight, split, street, trio, corner, first four / top line, line, columns, dozens and even-money bets) as a `v-model` of `RouletteBet`, with chips, `highlight` for the winning number, long press or right click to take a chip back, and a vertical layout for phones
+  - Roulette rules exported for client and server: `EUROPEAN_WHEEL`, `AMERICAN_WHEEL`, `rouletteColor()`, `outsideNumbers()`, `roulettePayoutRate()`, `rouletteBetKey()` and `settleRoulette()` (standard payouts)
+  - `MSlotMachine`: reels of emoji, icons or images that stop one after another with an overshoot, weighted symbols, a payline and `highlight` for the winning reels
+  - `MDice` (six-sided dice in 3D, opposite faces adding up to 7), `MCoinFlip` (a 3D toss with faces of your own) and `MScratchCard` (a scratch-off cover over any content that dissolves past a threshold, with a reveal button for keyboard and screen readers)
+  - `MPlayingCard`: a French-suited card with real pip layouts, court cards, a joker, a 3D flip to a role-colored or custom back, and selection; named in the app's language ("Reina de corazones", "Herz-Dame")
+  - `MBetChip`: a casino chip colored by denomination, single or stacked, selectable for a chip rack
+  - 41 locale strings for them in every locale
+
 ## [1.11.1] - 2026-12-04
 
 ### Fixed
