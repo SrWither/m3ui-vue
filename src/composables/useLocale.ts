@@ -216,6 +216,10 @@ export interface M3Locale {
   windowMinimize: string
   windowMaximize: string
   windowRestore: string
+  /** MMenuBar's accessible name */
+  menuBarLabel: string
+  /** Accessible name of a single button that holds an app's menus (MTitleBar's compact menus) */
+  appMenuLabel: string
   // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)
   paginationRange: string
   paginationPage: string
@@ -1182,6 +1186,8 @@ export const defaultLocale: M3Locale = {
   windowMinimize: 'Minimize',
   windowMaximize: 'Maximize',
   windowRestore: 'Restore',
+  menuBarLabel: 'Menu bar',
+  appMenuLabel: 'Application menu',
   // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)
   paginationRange: '{from}–{to} of {total}',
   paginationPage: 'Page {page} of {pages}',

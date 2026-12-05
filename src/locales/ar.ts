@@ -201,6 +201,8 @@ export const arLocale: M3Locale = {
   windowMinimize: 'تصغير',
   windowMaximize: 'تكبير',
   windowRestore: 'استعادة',
+  menuBarLabel: 'شريط القوائم',
+  appMenuLabel: 'قائمة التطبيق',
   // MPagination
   paginationRange: '{from}–{to} من {total}',
   paginationPage: 'الصفحة {page} من {pages}',

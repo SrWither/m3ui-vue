@@ -187,6 +187,8 @@ export const plLocale: M3Locale = {
   windowMinimize: 'Minimalizuj',
   windowMaximize: 'Maksymalizuj',
   windowRestore: 'Przywróć',
+  menuBarLabel: 'Pasek menu',
+  appMenuLabel: 'Menu aplikacji',
   // MPagination
   paginationRange: '{from}–{to} z {total}',
   paginationPage: 'Strona {page} z {pages}',

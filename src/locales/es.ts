@@ -197,6 +197,8 @@ export const esLocale: M3Locale = {
   windowMinimize: 'Minimizar',
   windowMaximize: 'Maximizar',
   windowRestore: 'Restaurar',
+  menuBarLabel: 'Barra de menús',
+  appMenuLabel: 'Menú de la aplicación',
   // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)
   paginationRange: '{from}–{to} de {total}',
   paginationPage: 'Página {page} de {pages}',
