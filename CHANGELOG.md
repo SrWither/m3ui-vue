@@ -13,6 +13,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `defineM3Plugin({ name, colors, install })`, installed with `app.use()` or the new `createM3UI({ plugins })`
 - `usePluginLocale(namespace, messages)`: a plugin's strings in the app's language, overridable with the new `createM3UI({ pluginLocales })`
 - `registerColors()` / `customColorTokens()`: a plugin's colors as M3 custom colors (four roles, light and dark) harmonized with the active palette and regenerated when it changes
+- Docs: `pnpm create @m3ui-vue` (the new `@m3ui-vue/create` package) starts a Vue + Vite, Nuxt, Electron, Tauri or plugin project; a Community page lists plugins added by pull request
 
 ### Fixed
 - `MSwitch` toggles with Enter as well as Space (a native checkbox only takes Space); a held key doesn't repeat it
