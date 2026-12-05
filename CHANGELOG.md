@@ -8,10 +8,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [1.13.2] - Unreleased
 
 ### Added
+- An `info` color role (`--color-info`, `on-info`, `info-container`, `on-info-container`; M3 custom-color tones of light blue `#0288d1`), harmonized with a seed like `success` and `warning`. `MChip`'s `tone`, `MStatCard`'s and `MKanban`'s `color`, `MListItem`'s `iconContainerColor` and `MNotificationCenter`'s `color` take `'info'`
 - `MTextField`: `density` (`comfortable` 48px, `compact` 40px) for dense forms, toolbars and table filters; M3's 56px stays the default
 - `MDataTable`: a column's `render` draws its cells from code (text or VNodes made with `h()`); a `cell-<key>` slot still wins
 
 ### Changed
+- **`MAlert`'s `info` type (its default) and `MResult`'s `info` status use the new `info` colors instead of `primary-container`**
+- **The ready-made palettes in `palettes.css` set `success`, `warning` and `info`, harmonized with each palette's seed**, instead of every palette sharing the baseline's green and amber (`monochrome` keeps them)
 - **Default text that was English in every app now follows the locale**: `MRichTextEditor`'s placeholder, `MPasswordMeter`'s labels, `MFloorPlan`'s default table statuses. New locale strings `pinDigit`, `editorPlaceholder`, `passwordVeryWeak`, `passwordWeak`, `passwordFair`, `passwordGood`, `passwordStrong`, `floorFree`, `floorOccupied`, `floorBillRequested`, `floorReserved` and `ratingValue` in every locale
 - **Percentages and decimals are formatted for the locale** (`0,125 %` in Spanish) in `MOrderBook`'s spread, `MCandlestickChart`'s change, `MMortgageCalculator`'s down payment, `MFileUpload`'s file sizes and `MFloorPlan`'s measurements
 - **`useSpring` jumps to its target and `MTransition` only cross-fades when `shouldReduceMotion()` is true**
