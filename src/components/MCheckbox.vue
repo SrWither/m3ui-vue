@@ -179,7 +179,7 @@ defineExpose({
       <!-- Keyboard-focus ring (FocusIndicatorColor = secondary) -->
       <span
         v-if="!isDisabled"
-        class="pointer-events-none absolute inset-0 rounded-full ring-0 ring-secondary transition-[box-shadow] duration-150 peer-focus-visible:ring-2"
+        class="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:outline-3 peer-focus-visible:outline-solid peer-focus-visible:outline-secondary peer-focus-visible:outline-offset-0"
       />
 
       <span

@@ -140,7 +140,7 @@ function onRowSpace(e: KeyboardEvent, value: Value) {
           :key="item.value"
           class="group relative cursor-pointer select-none"
           :class="bare
-            ? 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+            ? 'rounded-md outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2'
             : ['flex min-h-14 items-center gap-4 px-4 py-2 transition-colors duration-150', checked.has(item.value) ? 'bg-secondary-container' : '']"
           :tabindex="bare ? 0 : undefined"
           :role="bare ? 'checkbox' : undefined"

@@ -299,7 +299,7 @@ onUnmounted(() => {
       <div class="flex h-12 shrink-0 justify-center">
         <button
           type="button"
-          class="flex h-12 w-16 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          class="flex h-12 w-16 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
           :aria-label="handleLabel"
           :aria-expanded="settled === 'expanded'"
           @click="onHandleClick"

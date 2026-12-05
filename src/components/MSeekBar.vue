@@ -553,7 +553,7 @@ onBeforeUnmount(() => {
       />
 
       <div
-        class="pointer-events-none absolute top-1/2 transition-transform duration-75 group-focus-visible:ring-2 group-focus-visible:ring-secondary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface"
+        class="pointer-events-none absolute top-1/2 transition-transform duration-75 group-focus-visible:outline-3 group-focus-visible:outline-solid group-focus-visible:outline-secondary group-focus-visible:outline-offset-2"
         :style="thumbStyle"
       />
 
@@ -576,7 +576,7 @@ onBeforeUnmount(() => {
       <span>{{ startText }}</span>
       <button
         type="button"
-        class="cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        class="cursor-pointer rounded-sm outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
         :aria-label="showRemaining ? locale.seekBarShowDuration : locale.seekBarShowRemaining"
         @click="toggleRemaining"
       >{{ endText }}</button>
@@ -584,7 +584,7 @@ onBeforeUnmount(() => {
     <button
       v-else-if="time === 'sides'"
       type="button"
-      class="min-w-[4ch] shrink-0 cursor-pointer rounded-sm text-left text-label-medium tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+      class="min-w-[4ch] shrink-0 cursor-pointer rounded-sm text-left text-label-medium tabular-nums outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
       :class="!timeColor && 'text-on-surface-variant'"
       :style="timeStyle"
       :aria-label="showRemaining ? locale.seekBarShowDuration : locale.seekBarShowRemaining"

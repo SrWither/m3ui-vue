@@ -382,7 +382,7 @@ const pointerRotation = computed(() => POINTER_ANGLE[props.pointer])
       <div class="flex aspect-square w-[31%] min-w-14 items-center justify-center rounded-full bg-surface-container-high">
         <button
           type="button"
-          class="pointer-events-auto relative flex aspect-square w-[80%] min-w-12 items-center justify-center overflow-hidden rounded-full bg-primary text-label-large font-medium text-on-primary shadow-elevation-1 outline-offset-2 transition-[transform,box-shadow,opacity] duration-200 enabled:hover:shadow-elevation-2 enabled:active:scale-95 disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-secondary"
+          class="pointer-events-auto relative flex aspect-square w-[80%] min-w-12 items-center justify-center overflow-hidden rounded-full bg-primary text-label-large font-medium text-on-primary shadow-elevation-1 outline-offset-2 transition-[transform,box-shadow,opacity] duration-200 enabled:hover:shadow-elevation-2 enabled:active:scale-95 disabled:opacity-90 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
           :disabled="disabled || spinning"
           :aria-label="locale.gameSpin"
           @click="spin()"

@@ -247,7 +247,7 @@ const squareCorners = computed(() => props.squareCornersWhenFull && isExpanded.v
           <!-- Drag handle -->
           <div
             data-sheet-handle
-            class="flex h-12 shrink-0 cursor-grab touch-none select-none items-center justify-center outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+            class="flex h-12 shrink-0 cursor-grab touch-none select-none items-center justify-center outline-none active:cursor-grabbing focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
             :role="hasPartial ? 'button' : undefined"
             :tabindex="hasPartial ? 0 : undefined"
             :aria-label="hasPartial ? (isExpanded ? locale.sheetCollapse : locale.sheetExpand) : undefined"

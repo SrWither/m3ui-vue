@@ -375,7 +375,7 @@ function handleTrailingToggle() {
       :aria-expanded="isExpanded"
       :aria-controls="childrenId"
       :aria-disabled="disabled || undefined"
-      class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+      class="focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
       :class="containerClasses"
       @click="handleClick"
       @keydown="onHeaderKeyDown"

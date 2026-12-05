@@ -344,7 +344,7 @@ onUnmounted(() => {
               <!-- Back: a header row in the menu's own item metrics, labelled like an M3 menu group, then a divider -->
               <button
                 type="button"
-                class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+                class="flex w-full items-center gap-3 px-4 py-2.5 text-start text-label-large outline-none transition-colors focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
                 :class="color === 'vibrant' ? 'text-on-tertiary-container hover:bg-on-tertiary-container/8' : 'text-on-surface-variant hover:bg-on-surface/8'"
                 @click="popNav"
               >

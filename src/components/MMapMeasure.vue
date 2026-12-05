@@ -441,7 +441,7 @@ defineExpose({ start, finish, clear, remove })
         <button
           v-if="label.m !== undefined"
           type="button"
-          class="pointer-events-auto grid size-5 cursor-pointer place-items-center rounded-full hover:bg-on-primary/8 focus-visible:outline-2 focus-visible:outline-on-primary"
+          class="pointer-events-auto grid size-5 cursor-pointer place-items-center rounded-full hover:bg-on-primary/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-on-primary"
           :aria-label="t.mapDeleteMeasurement"
           v-tooltip="t.mapDeleteMeasurement"
           @click.stop="remove(label.m)"

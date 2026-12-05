@@ -247,7 +247,7 @@ function onSubPointerLeave(e: PointerEvent) {
       :type="to ? undefined : 'button'"
       :role="selectable ? (checkable ? 'menuitemcheckbox' : 'menuitemradio') : undefined"
       :aria-checked="selectable ? on : undefined"
-      class="group flex items-center gap-3 py-2.5 text-start text-body-large transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary"
+      class="group flex items-center gap-3 py-2.5 text-start text-body-large transition-colors outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
       :class="selectable
         ? [
           'relative mx-1 w-[calc(100%-0.5rem)] px-3 duration-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 before:transition-opacity',

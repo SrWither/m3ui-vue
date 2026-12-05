@@ -88,7 +88,7 @@ const fs = (k: number) => `${props.width * k}px`
     :aria-pressed="asButton ? String(selected) : undefined"
     :role="asButton ? undefined : 'img'"
     :aria-label="ariaLabel"
-    class="m3-playing-card rounded-[7%/5%] outline-offset-2 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-secondary"
+    class="m3-playing-card rounded-[7%/5%] outline-offset-2 transition-transform duration-200 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
     :class="[selected && '-translate-y-3', asButton && !disabled && 'cursor-pointer', disabled && 'opacity-38']"
     :style="{ width: `${width}px`, height: `${height}px`, perspective: `${width * 8}px` }"
   >

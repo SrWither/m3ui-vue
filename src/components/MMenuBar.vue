@@ -162,7 +162,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKey))
           :tabindex="i === focusIndex ? 0 : -1"
           :aria-label="menu.icon ? menu.label : undefined"
           :title="menu.icon ? menu.label : undefined"
-          class="flex items-center justify-center rounded-full text-label-large outline-none transition-colors focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-38"
+          class="flex items-center justify-center rounded-full text-label-large outline-none transition-colors focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 disabled:opacity-38"
           :class="open ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface-variant enabled:hover:bg-on-surface/8 enabled:hover:text-on-surface'"
           :style="menu.icon ? { height: `${height}px`, minWidth: `${height}px` } : { height: `${height}px`, paddingInline: '12px' }"
           @pointerenter="onHover(i)"

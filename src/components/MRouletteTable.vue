@@ -188,7 +188,7 @@ const chipSize = 26
         v-for="s in spots"
         :key="s.key"
         type="button"
-        class="absolute flex items-center justify-center outline-offset-[-2px] focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-white"
+        class="absolute flex items-center justify-center outline-offset-[-2px] focus-visible:z-20 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-white"
         :class="[
           s.zone
             ? 'z-10 rounded-full hover:bg-white/30'

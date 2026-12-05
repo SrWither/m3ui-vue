@@ -1381,7 +1381,7 @@ defineExpose(context)
               :aria-expanded="r.parent ? !foldedSet.has(r.task.id) : undefined"
               :aria-selected="selectedSet.has(r.task.id)"
               :tabindex="tabStop === r.task.id ? 0 : -1"
-              class="m3-gantt-row absolute inset-x-0 flex items-center text-body-medium outline-none select-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-inset"
+              class="m3-gantt-row absolute inset-x-0 flex items-center text-body-medium outline-none select-none focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
               :class="[
                 selectedSet.has(r.task.id) ? 'bg-secondary-container text-on-secondary-container' : 'hover:bg-on-surface/8',
                 dragging?.taskId === r.task.id && !dragging?.part.startsWith('link') && rowDrop ? 'opacity-50' : '',

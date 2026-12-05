@@ -88,7 +88,7 @@ const chipLabel = (r: Reaction) => formatMessage(t.reactionCount, { emoji: r.emo
         v-ripple="{ disabled: readonly }"
         v-tooltip="r.label"
         type="button"
-        class="relative inline-flex shrink-0 items-center gap-1 rounded-full border text-label-large tabular-nums transition-colors outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        class="relative inline-flex shrink-0 items-center gap-1 rounded-full border text-label-large tabular-nums transition-colors outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
         :class="[
           size === 'small' ? 'h-6 px-2 text-label-medium' : 'h-8 px-3',
           r.reacted
@@ -112,7 +112,7 @@ const chipLabel = (r: Reaction) => formatMessage(t.reactionCount, { emoji: r.emo
           v-ripple
           v-tooltip="t.reactionAdd"
           type="button"
-          class="relative inline-flex shrink-0 items-center justify-center rounded-full border border-outline-variant text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary active:bg-on-surface/10"
+          class="relative inline-flex shrink-0 items-center justify-center rounded-full border border-outline-variant text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 active:bg-on-surface/10"
           :class="size === 'small' ? 'h-6 w-8' : 'h-8 w-10'"
           :aria-label="t.reactionAdd"
         >
@@ -126,7 +126,7 @@ const chipLabel = (r: Reaction) => formatMessage(t.reactionCount, { emoji: r.emo
             :key="e"
             v-ripple
             type="button"
-            class="relative flex h-11 w-11 items-center justify-center rounded-full text-2xl transition-transform outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary active:scale-90"
+            class="relative flex h-11 w-11 items-center justify-center rounded-full text-2xl transition-transform outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 active:scale-90"
             :class="list.find((r) => r.emoji === e)?.reacted && 'bg-secondary-container'"
             :aria-label="e"
             @click="pick(e)"

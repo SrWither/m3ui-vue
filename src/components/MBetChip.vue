@@ -67,7 +67,7 @@ const ariaLabel = computed(() => new Intl.NumberFormat(locale.lang).format(props
     :aria-pressed="asButton && selected ? 'true' : asButton ? 'false' : undefined"
     :aria-label="ariaLabel"
     :role="asButton ? undefined : 'img'"
-    class="m3-bet-chip rounded-full outline-offset-2 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-secondary"
+    class="m3-bet-chip rounded-full outline-offset-2 transition-transform duration-200 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
     :class="[
       selected && '-translate-y-1',
       asButton && !disabled && 'cursor-pointer hover:-translate-y-0.5 active:translate-y-0',

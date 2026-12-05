@@ -109,7 +109,7 @@ function go(p: number) {
         <button
           v-else
           type="button"
-          class="m3-pagination-page relative flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full px-2 text-label-large tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-secondary"
+          class="m3-pagination-page relative flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full px-2 text-label-large tabular-nums outline-none transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
           :class="
             item === page
               ? 'bg-secondary-container text-on-secondary-container'

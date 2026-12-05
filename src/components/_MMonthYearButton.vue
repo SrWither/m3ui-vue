@@ -24,7 +24,7 @@ defineExpose({ focus: () => el.value?.focus() })
   <button
     ref="el"
     type="button"
-    class="flex h-10 cursor-pointer items-center gap-1 rounded-full pe-2 ps-3 text-title-small font-medium capitalize text-on-surface-variant outline-none transition-colors hover:bg-on-surface-variant/8 focus-visible:ring-2 focus-visible:ring-secondary active:bg-on-surface-variant/10"
+    class="flex h-10 cursor-pointer items-center gap-1 rounded-full pe-2 ps-3 text-title-small font-medium capitalize text-on-surface-variant outline-none transition-colors hover:bg-on-surface-variant/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 active:bg-on-surface-variant/10"
     :aria-label="`${label}, ${action}`"
     :aria-expanded="expanded"
     aria-live="polite"

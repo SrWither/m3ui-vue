@@ -187,7 +187,7 @@ const lit = (r: number) => props.highlight === true || (Array.isArray(props.high
     <button
       v-if="spinButton"
       type="button"
-      class="mt-3 h-12 w-full rounded-full bg-primary px-6 text-label-large font-medium text-on-primary shadow-elevation-1 outline-offset-2 transition-[box-shadow,transform] enabled:hover:shadow-elevation-2 enabled:active:scale-[0.98] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-secondary"
+      class="mt-3 h-12 w-full rounded-full bg-primary px-6 text-label-large font-medium text-on-primary shadow-elevation-1 outline-offset-2 transition-[box-shadow,transform] enabled:hover:shadow-elevation-2 enabled:active:scale-[0.98] disabled:opacity-60 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
       :disabled="disabled || spinning"
       @click="spin()"
     >

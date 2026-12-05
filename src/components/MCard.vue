@@ -99,8 +99,8 @@ const containerClasses = computed(() => {
  * separate ring on top of the border it already has.
  */
 const clickableClasses: Record<string, string> = {
-  elevated: 'hover:shadow-elevation-2 active:shadow-elevation-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
-  filled: 'hover:shadow-elevation-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary',
+  elevated: 'hover:shadow-elevation-2 active:shadow-elevation-1 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2',
+  filled: 'hover:shadow-elevation-1 active:shadow-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2',
   outlined: 'hover:shadow-elevation-1 active:shadow-none focus-visible:outline-none focus-visible:border-on-surface',
 }
 

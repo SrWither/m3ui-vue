@@ -147,7 +147,7 @@ const label = computed(() => formatMessage(locale.diceShowing, { values: values.
   <component
     :is="rollOnClick ? 'button' : 'div'"
     :type="rollOnClick ? 'button' : undefined"
-    class="m3-dice rounded-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-secondary"
+    class="m3-dice rounded-md outline-offset-4 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
     :class="rollOnClick && !disabled && 'cursor-pointer'"
     :disabled="rollOnClick && (disabled || rolling) ? true : undefined"
     :aria-label="rollOnClick ? `${locale.diceRoll}. ${label}` : label"

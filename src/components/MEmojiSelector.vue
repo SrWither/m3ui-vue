@@ -458,7 +458,7 @@ defineExpose({ focus: () => (searchEl.value ?? buttons()[0])?.focus() })
             :data-key="keyOf(s.id, emoji)"
             :tabindex="rovingKey === keyOf(s.id, emoji) ? 0 : -1"
             :aria-label="nameOf(baseOf(emoji)) || emoji"
-            class="relative flex cursor-pointer items-center justify-center rounded-lg leading-none transition-transform duration-75 select-none hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-secondary active:scale-90"
+            class="relative flex cursor-pointer items-center justify-center rounded-lg leading-none transition-transform duration-75 select-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-secondary active:scale-90"
             :style="{ fontSize: `${emojiSize}px`, height: `${emojiSize + 12}px` }"
             @click="onEmojiClick(show(emoji))"
             @contextmenu="onEmojiContextMenu($event, baseOf(emoji))"
@@ -527,7 +527,7 @@ defineExpose({ focus: () => (searchEl.value ?? buttons()[0])?.focus() })
         data-tone-option
         :aria-checked="tone === i"
         :aria-label="label"
-        class="flex cursor-pointer items-center justify-center rounded-full leading-none hover:bg-on-surface/8 focus-visible:outline-2 focus-visible:outline-secondary"
+        class="flex cursor-pointer items-center justify-center rounded-full leading-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-secondary"
         :class="tone === i ? 'bg-secondary-container' : ''"
         :style="{ fontSize: `${emojiSize}px`, width: `${emojiSize + 12}px`, height: `${emojiSize + 12}px` }"
         @click="chooseTone(i)"

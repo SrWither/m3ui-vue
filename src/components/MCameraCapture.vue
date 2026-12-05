@@ -138,7 +138,7 @@ defineExpose({
       <span v-else class="size-10" />
       <button
         type="button"
-        class="grid size-16 cursor-pointer place-items-center rounded-full border-4 border-[#fff] transition-transform active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fff]"
+        class="grid size-16 cursor-pointer place-items-center rounded-full border-4 border-[#fff] transition-transform active:scale-90 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#fff]"
         :aria-label="t.cameraCapture"
         @click="capture"
       >

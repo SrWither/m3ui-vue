@@ -349,7 +349,7 @@ const stackOrder = computed(() => [...items.value].sort((a, b) => a.y - b.y || a
         v-for="item in items"
         :key="item.id"
         :ref="setEl(item.id)"
-        class="m3-dashboard-grid__item absolute left-0 top-0 min-w-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        class="m3-dashboard-grid__item absolute left-0 top-0 min-w-0 rounded-lg outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
         :class="[
           dragging === item.id || resizing === item.id ? 'z-10 shadow-elevation-4' : '',
           grabbed === item.id ? 'ring-2 ring-primary' : '',

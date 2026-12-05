@@ -770,7 +770,7 @@ onBeforeUnmount(() => {
           role="listitem"
           tabindex="0"
           :aria-grabbed="grabbedId === card.id"
-          class="group relative cursor-grab touch-manipulation select-none rounded-md bg-surface-container-low p-4 outline-none [-webkit-touch-callout:none] transition-shadow duration-150 focus-visible:ring-2 focus-visible:ring-secondary"
+          class="group relative cursor-grab touch-manipulation select-none rounded-md bg-surface-container-low p-4 outline-none [-webkit-touch-callout:none] transition-shadow duration-150 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
           :class="[
             isLifted(card.id) ? 'shadow-elevation-4' : 'shadow-elevation-1 hover:shadow-elevation-2',
             draggingId === card.id ? 'cursor-grabbing' : '',

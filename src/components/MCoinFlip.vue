@@ -131,7 +131,7 @@ defineExpose({ flip, flipping })
   <component
     :is="flipOnClick ? 'button' : 'div'"
     :type="flipOnClick ? 'button' : undefined"
-    class="m3-coin-flip rounded-full outline-offset-4 focus-visible:outline-2 focus-visible:outline-secondary"
+    class="m3-coin-flip rounded-full outline-offset-4 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary"
     :class="flipOnClick && !disabled && 'cursor-pointer'"
     :disabled="flipOnClick && (disabled || flipping) ? true : undefined"
     :aria-label="flipOnClick ? `${locale.coinFlip}. ${sideName(side)}` : sideName(side)"

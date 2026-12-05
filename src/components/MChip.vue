@@ -191,14 +191,14 @@ const interactiveClasses =
   "relative cursor-pointer before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] " +
   'before:bg-current before:opacity-0 before:transition-opacity before:duration-150 ' +
   'hover:before:opacity-[0.08] focus-visible:before:opacity-[0.1] active:before:opacity-[0.1] ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary'
+  'focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3'
 </script>
 
 <template>
   <span
     v-if="type"
     ref="typedEl"
-    class="relative inline-flex h-8 items-center align-middle text-label-large transition-[background-color,box-shadow,color] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-inset has-[button:focus-visible]:ring-secondary"
+    class="relative inline-flex h-8 items-center align-middle text-label-large transition-[background-color,box-shadow,color] has-[button:focus-visible]:outline-3 has-[button:focus-visible]:outline-solid has-[button:focus-visible]:outline-secondary has-[button:focus-visible]:-outline-offset-3"
     :class="[typedContainer, type === 'assist' || type === 'suggestion' ? 'rounded-sm' : 'rounded-md']"
   >
     <!-- Typed chip: the container is a span so an input chip's remove button can sit beside (not inside) the
@@ -230,7 +230,7 @@ const interactiveClasses =
     <button
       v-if="type === 'input' && removable"
       type="button"
-      class="relative -ms-1 me-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+      class="relative -ms-1 me-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
       :class="disabled ? 'cursor-not-allowed' : 'cursor-pointer'"
       :aria-label="locale.remove"
       :disabled="disabled"

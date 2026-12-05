@@ -225,7 +225,7 @@ defineExpose({
       :aria-disabled="isDisabled || undefined"
       :aria-invalid="hasError || undefined"
       :aria-describedby="errorMessage ? messageId : undefined"
-      class="relative flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-6 outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-secondary"
+      class="relative flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-6 outline-none transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
       :class="[
         isDisabled
           ? 'cursor-not-allowed border-outline-variant/50 bg-surface-container/30 opacity-60'

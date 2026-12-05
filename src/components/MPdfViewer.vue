@@ -950,7 +950,7 @@ const TOOLS = computed(() => [
                 @click="pickFromPanel(n)"
               >
                 <span
-                  class="block w-30 overflow-hidden rounded-sm bg-white shadow-elevation-1 ring-offset-2 ring-offset-surface-container transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-secondary"
+                  class="block w-30 overflow-hidden rounded-sm bg-white shadow-elevation-1 ring-offset-2 ring-offset-surface-container transition-shadow group-focus-visible:outline-3 group-focus-visible:outline-solid group-focus-visible:outline-secondary group-focus-visible:outline-offset-2"
                   :class="n === currentPage && 'ring-3 ring-primary'"
                   :style="{ aspectRatio: `${sizes[n - 1]?.width ?? 3} / ${sizes[n - 1]?.height ?? 4}` }"
                 >
@@ -1088,7 +1088,7 @@ const TOOLS = computed(() => [
           <button
             v-if="annotate && pdf.doc.value && !editing"
             type="button"
-            class="absolute right-4 bottom-4 flex size-14 cursor-pointer items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-elevation-3 transition-shadow outline-none hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-secondary"
+            class="absolute right-4 bottom-4 flex size-14 cursor-pointer items-center justify-center rounded-lg bg-primary-container text-on-primary-container shadow-elevation-3 transition-shadow outline-none hover:shadow-elevation-4 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
             :aria-label="locale.pdfAnnotate"
             @click="openEditing"
           ><MIcon name="edit" :size="24" /></button>
@@ -1110,7 +1110,7 @@ const TOOLS = computed(() => [
                 v-for="c in colors"
                 :key="c"
                 type="button"
-                class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
                 :aria-label="`${locale.pdfColor} ${c}`"
                 :aria-pressed="color === c"
                 @click="color = c"
@@ -1125,7 +1125,7 @@ const TOOLS = computed(() => [
                   v-for="w in inkWidths"
                   :key="w"
                   type="button"
-                  class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+                  class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
                   :class="inkWidth === w && 'bg-secondary-container'"
                   :aria-label="formatMessage(locale.pdfInkWidth, { n: String(w) }, locale.lang)"
                   :aria-pressed="inkWidth === w"
@@ -1171,7 +1171,7 @@ const TOOLS = computed(() => [
             v-for="c in colors"
             :key="c"
             type="button"
-            class="flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            class="flex size-8 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
             :aria-label="`${locale.pdfColor} ${c}`"
             :aria-pressed="selectedAnnotation.color === c"
             @click="update(selectedAnnotation!.id, { color: c })"

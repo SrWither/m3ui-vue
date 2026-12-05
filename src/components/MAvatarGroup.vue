@@ -107,7 +107,7 @@ const moreLabel = computed(() => formatMessage(t.avatarGroupMore, { count: Strin
       v-if="rest.length"
       v-tooltip="rest.map((r) => r.name).join(', ')"
       type="button"
-      class="m3-avatar-group-item relative inline-flex shrink-0 items-center justify-center rounded-full bg-surface-container-highest font-medium text-on-surface-variant outline-none hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-secondary"
+      class="m3-avatar-group-item relative inline-flex shrink-0 items-center justify-center rounded-full bg-surface-container-highest font-medium text-on-surface-variant outline-none hover:bg-surface-container-high focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
       :style="{ width: `${size}px`, height: `${size}px`, fontSize: `${Math.round(size * 0.35)}px`, zIndex: 1 }"
       :aria-label="moreLabel"
       @click="emit('more', rest)"

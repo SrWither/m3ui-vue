@@ -493,8 +493,8 @@ onBeforeUnmount(() => {
           ? [
               'cursor-grab touch-pan-y select-none [-webkit-touch-callout:none]',
               bare
-                ? 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary'
-                : 'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-secondary',
+                ? 'focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-secondary'
+                : 'focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3',
             ]
           : '',
         draggingId === item.id ? 'cursor-grabbing' : '',
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
         v-if="handle && !bare"
         type="button"
         data-drag-handle
-        class="relative -ms-2 flex h-10 w-10 shrink-0 touch-none items-center justify-center rounded-full text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+        class="relative -ms-2 flex h-10 w-10 shrink-0 touch-none items-center justify-center rounded-full text-on-surface-variant outline-none transition-colors hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
         :class="disabled ? 'cursor-default' : draggingId === item.id ? 'cursor-grabbing' : 'cursor-grab'"
         :aria-label="t.reorderHandle"
         :aria-pressed="grabbedId === item.id"

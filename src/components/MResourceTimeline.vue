@@ -916,7 +916,7 @@ defineExpose(context)
               <button
                 v-if="r.kind === 'group'"
                 type="button"
-                class="absolute inset-x-0 flex items-center gap-1 border-b border-outline-variant/60 bg-surface-container-low px-2 text-left text-title-small text-on-surface outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-inset"
+                class="absolute inset-x-0 flex items-center gap-1 border-b border-outline-variant/60 bg-surface-container-low px-2 text-left text-title-small text-on-surface outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:-outline-offset-3"
                 :style="{ top: `${r.top}px`, height: `${r.height}px` }"
                 :aria-expanded="!foldedSet.has(r.group)"
                 @click="toggleGroup(r.group)"
@@ -1003,7 +1003,7 @@ defineExpose(context)
                 tabindex="0"
                 :aria-label="`${ev.title}, ${resourceById.get(ev.resourceId)?.name ?? ''}, ${timeRange(ev)}`"
                 :aria-pressed="selectedSet.has(ev.id)"
-                class="group absolute inset-0 flex items-stretch overflow-hidden rounded-sm text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1"
+                class="group absolute inset-0 flex items-stretch overflow-hidden rounded-sm text-left outline-none select-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
                 :class="[
                   TONES[toneOf(ev)],
                   selectedSet.has(ev.id) ? 'ring-2 ring-on-surface ring-offset-1 ring-offset-surface' : '',

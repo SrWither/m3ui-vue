@@ -71,7 +71,7 @@ function onKey(e: KeyboardEvent) {
         :aria-checked="y === viewYear"
         :disabled="disabled"
         :tabindex="y === tabStop ? 0 : -1"
-        class="flex h-9 w-[72px] items-center justify-center rounded-full text-body-large outline-none transition-colors focus-visible:ring-2 focus-visible:ring-secondary"
+        class="flex h-9 w-[72px] items-center justify-center rounded-full text-body-large outline-none transition-colors focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
         :class="
           y === viewYear
             ? disabled ? 'bg-primary/38 text-on-primary' : 'cursor-pointer bg-primary text-on-primary'

@@ -425,7 +425,7 @@ defineExpose({
       <button
         ref="buttonEl"
         type="button"
-        class="m3-phone-country ms-1 flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full pe-1 ps-3 text-body-large text-on-surface outline-none transition-colors hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary disabled:cursor-not-allowed disabled:text-on-surface/38"
+        class="m3-phone-country ms-1 flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full pe-1 ps-3 text-body-large text-on-surface outline-none transition-colors hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-on-surface/38"
         :class="variant === 'filled' && '-mb-1'"
         :disabled="isDisabled"
         :aria-label="`${t.phoneCountry}: ${nameOf(country.iso2)} +${country.dial}`"

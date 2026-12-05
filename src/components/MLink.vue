@@ -131,7 +131,7 @@ function onClick(e: MouseEvent) {
   <component
     :is="tag"
     v-bind="linkAttrs"
-    class="m3-link rounded-[2px] underline-offset-[0.2em] decoration-[0.08em] transition-colors duration-150 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-secondary"
+    class="m3-link rounded-[2px] underline-offset-[0.2em] decoration-[0.08em] transition-colors duration-150 outline-none focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-secondary"
     :class="disabled ? 'cursor-not-allowed text-on-surface/38 no-underline' : [colorClass[color], underlineClass[underline], 'cursor-pointer']"
     @click="onClick"
   >

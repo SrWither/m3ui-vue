@@ -787,8 +787,8 @@ defineExpose({
         <!-- Thumb(s). Standard/centered: the track is the slider and its focus rings the thumb. Range: each thumb
              is a slider of its own (Compose's two semantics nodes), focusable, with its own keys and ring. -->
         <template v-if="!isRange">
-          <MIcon v-if="thumbIcon" :name="thumbIcon" :size="s.thumbIconSize" class="pointer-events-none rounded-full group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface" :style="thumbIconPos(pctLo)" />
-          <div v-else class="pointer-events-none group-focus-visible:ring-2 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface" :style="thumbPos(pctLo)" />
+          <MIcon v-if="thumbIcon" :name="thumbIcon" :size="s.thumbIconSize" class="pointer-events-none rounded-full group-focus-visible:outline-3 group-focus-visible:outline-solid group-focus-visible:outline-secondary group-focus-visible:outline-offset-2" :style="thumbIconPos(pctLo)" />
+          <div v-else class="pointer-events-none group-focus-visible:outline-3 group-focus-visible:outline-solid group-focus-visible:outline-secondary group-focus-visible:outline-offset-2" :style="thumbPos(pctLo)" />
         </template>
         <template v-else>
           <div

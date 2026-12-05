@@ -221,7 +221,7 @@ defineExpose({
   <div
     ref="rootEl"
     v-bind="$attrs"
-    class="inline-flex select-none items-center gap-0.5 rounded-full outline-none ring-secondary focus-visible:ring-2"
+    class="inline-flex select-none items-center gap-0.5 rounded-full outline-none ring-secondary focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2"
     :class="interactive ? 'cursor-pointer touch-pan-y' : 'cursor-default'"
     :role="readonly ? 'img' : 'slider'"
     :tabindex="interactive ? 0 : undefined"

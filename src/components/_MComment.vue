@@ -100,7 +100,7 @@ function startReply() {
           v-if="ctx.replies.value"
           v-ripple
           type="button"
-          class="relative -ms-2 rounded-full px-2 py-1 text-label-large text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary active:bg-on-surface/10"
+          class="relative -ms-2 rounded-full px-2 py-1 text-label-large text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 active:bg-on-surface/10"
           @click="startReply"
         >{{ t.commentReply }}</button>
         <MReactions
@@ -127,7 +127,7 @@ function startReply() {
         <button
           v-ripple
           type="button"
-          class="relative -ms-2 mt-1 inline-flex items-center gap-1 rounded-full px-2 py-1 text-label-large text-primary outline-none hover:bg-primary/8 focus-visible:ring-2 focus-visible:ring-secondary active:bg-primary/10"
+          class="relative -ms-2 mt-1 inline-flex items-center gap-1 rounded-full px-2 py-1 text-label-large text-primary outline-none hover:bg-primary/8 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-secondary focus-visible:outline-offset-2 active:bg-primary/10"
           :aria-expanded="expanded"
           @click="expanded = !expanded"
         >
