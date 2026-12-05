@@ -944,6 +944,58 @@ export interface M3Locale {
   certPresentedTo: string
   certDate: string
   certId: string
+  // Games
+  /** Spin button of the game components (MSpinWheel, MSlotMachine) */
+  gameSpin: string
+  gameSpinning: string
+  /** Announced when a game stops, `{result}` */
+  gameResult: string
+  spinWheelLabel: string
+  rouletteLabel: string
+  /** Announced when the ball rests: `{number}`, `{color}` */
+  rouletteResult: string
+  rouletteRed: string
+  rouletteBlack: string
+  rouletteGreen: string
+  rouletteTableLabel: string
+  /** Column bet box */
+  rouletteColumn: string
+  rouletteDozen1: string
+  rouletteDozen2: string
+  rouletteDozen3: string
+  /** Low (1–18) box */
+  rouletteLow: string
+  /** High (19–36) box */
+  rouletteHigh: string
+  rouletteEven: string
+  rouletteOdd: string
+  /** A betting spot's chips, `{amount}` */
+  rouletteOnSpot: string
+  slotMachineLabel: string
+  diceRoll: string
+  diceRolling: string
+  /** Announced after a roll: `{values}`, `{total}` */
+  diceResult: string
+  /** Dice's accessible name, `{values}` */
+  diceShowing: string
+  coinFlip: string
+  coinFlipping: string
+  coinHeads: string
+  coinTails: string
+  scratchHint: string
+  scratchReveal: string
+  playingCardAce: string
+  playingCardJack: string
+  playingCardQueen: string
+  playingCardKing: string
+  playingCardJoker: string
+  playingCardSpades: string
+  playingCardHearts: string
+  playingCardDiamonds: string
+  playingCardClubs: string
+  /** A card's accessible name: `{rank}`, `{suit}` */
+  playingCardName: string
+  playingCardFaceDown: string
 }
 
 export const defaultLocale: M3Locale = {
@@ -1747,6 +1799,48 @@ export const defaultLocale: M3Locale = {
   certPresentedTo: 'This certifies that',
   certDate: 'Date',
   certId: 'Certificate ID',
+  // Games (MSpinWheel, MRoulette, MRouletteTable, MSlotMachine, MDice, MCoinFlip, MScratchCard, MPlayingCard)
+  gameSpin: 'Spin',
+  gameSpinning: 'Spinning…',
+  gameResult: 'Result: {result}',
+  spinWheelLabel: 'Prize wheel',
+  rouletteLabel: 'Roulette wheel',
+  rouletteResult: '{number} {color}',
+  rouletteRed: 'Red',
+  rouletteBlack: 'Black',
+  rouletteGreen: 'Green',
+  rouletteTableLabel: 'Roulette table',
+  rouletteColumn: '2 to 1',
+  rouletteDozen1: '1st 12',
+  rouletteDozen2: '2nd 12',
+  rouletteDozen3: '3rd 12',
+  rouletteLow: '1–18',
+  rouletteHigh: '19–36',
+  rouletteEven: 'Even',
+  rouletteOdd: 'Odd',
+  rouletteOnSpot: '{amount} on it',
+  slotMachineLabel: 'Slot machine',
+  diceRoll: 'Roll the dice',
+  diceRolling: 'Rolling…',
+  diceResult: 'Rolled {values} (total {total})',
+  diceShowing: 'Dice showing {values}',
+  coinFlip: 'Flip the coin',
+  coinFlipping: 'Flipping…',
+  coinHeads: 'Heads',
+  coinTails: 'Tails',
+  scratchHint: 'Scratch here',
+  scratchReveal: 'Reveal',
+  playingCardAce: 'Ace',
+  playingCardJack: 'Jack',
+  playingCardQueen: 'Queen',
+  playingCardKing: 'King',
+  playingCardJoker: 'Joker',
+  playingCardSpades: 'spades',
+  playingCardHearts: 'hearts',
+  playingCardDiamonds: 'diamonds',
+  playingCardClubs: 'clubs',
+  playingCardName: '{rank} of {suit}',
+  playingCardFaceDown: 'Face-down card',
 }
 
 export const M3_LOCALE_KEY: InjectionKey<MaybeRef<Partial<M3Locale>>> = Symbol('m3-locale')
