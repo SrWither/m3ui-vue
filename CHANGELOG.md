@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.11.1] - 2026-12-04
+
+### Fixed
+- **Count labels follow the locale's plural rules**: `MDataTable`'s selected badge and records footer and `MTable`'s selected badge appended an English "s" to the locale word ("3 selecteds", "3 seleccionadoss", "3 Datensatzs", "3 件s"), and `MJsonViewer`'s collapsed nodes read "1 elements". The `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` locale strings are now templates with `{count}` and plural forms (`'{count, plural, one {# record} other {# records}}'`) in all 9 locales (Polish and Arabic with their own forms). **A bare word passed to those keys or to `selectedText` / `recordsText` / `labels` is still shown after the number, but no longer gets an "s" added**: pass the plural yourself or a template
+
 ## [1.11.0] - 2026-12-04
 
 ### Added
