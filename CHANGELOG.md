@@ -8,6 +8,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [1.13.2] - Unreleased
 
 ### Added
+- `MTextField`: `density` (`comfortable` 48px, `compact` 40px) for dense forms, toolbars and table filters; M3's 56px stays the default
 - `MDataTable`: a column's `render` draws its cells from code (text or VNodes made with `h()`); a `cell-<key>` slot still wins
 
 ### Changed
@@ -16,6 +17,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`useSpring` jumps to its target and `MTransition` only cross-fades when `shouldReduceMotion()` is true**
 
 ### Fixed
+- Checkboxes, radios, chips (clickable ones and the four M3 types), `MButtonGroup` and `MSegmentedButton` segments take a 48px tap on touch screens (M3's minimum touch target), as `MButton` and `MIconButton` already did. Nothing changes with a mouse
 - `MPinInput`'s boxes and `MRating`'s value are announced in the app's language
 
 ## [1.13.1] - 2026-12-05
