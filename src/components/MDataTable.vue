@@ -16,7 +16,7 @@
  * @event update:expanded Emitted with the open rows' keys when one is toggled — powers v-model:expanded
  * @event update:hiddenColumns Emitted when the column menu hides or shows one — powers v-model:hidden-columns
  */
-import { computed, ref, useSlots, watch, onMounted } from 'vue'
+import { computed, ref, useSlots, watch, onMounted, type FunctionalComponent, type VNodeChild } from 'vue'
 import MCheckbox from './MCheckbox.vue'
 import MIcon from './MIcon.vue'
 import MIconButton from './MIconButton.vue'
@@ -39,6 +39,11 @@ export interface DataTableColumn {
   pinned?: 'left' | 'right'
   /** Starts hidden; the column menu (`columnToggle`) can show it */
   hidden?: boolean
+  /**
+   * Draws the cell instead of the raw value: return text or VNodes (`h(...)`), e.g.
+   * `(v) => h(MChip, { label: v })`. A `cell-<key>` slot still wins over it.
+   */
+  render?: (value: any, row: Record<string, any>, column: DataTableColumn) => VNodeChild
 }
 
 /** The table's sort: a column key and its direction, or `null` for the rows' own order */
@@ -48,6 +53,10 @@ export interface DataTableGroup {
   key: string
   label: string
 }
+
+// A column's `render`, as a component so it can return VNodes as well as text
+const RenderCell: FunctionalComponent<{ col: DataTableColumn; row: Record<string, any> }> = ({ col, row }) =>
+  col.render!(row[col.key], row, col) as ReturnType<FunctionalComponent>
 
 const SKEL = [65, 80, 50, 75, 90, 55, 70, 85, 60, 78]
 
@@ -605,7 +614,8 @@ function colStyle(col: DataTableColumn) {
                   :class="['text-body-medium text-on-surface', alignClass(col.align), dense ? 'px-3 py-1.5' : 'px-4 py-3']"
                 >
                   <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]" :col="col">
-                    {{ row[col.key] ?? '—' }}
+                    <RenderCell v-if="col.render" :col="col" :row="row" />
+                    <template v-else>{{ row[col.key] ?? '—' }}</template>
                   </slot>
                 </td>
                 <td v-if="hasActions()" class="text-end" :class="dense ? 'px-4 py-1' : 'px-4 py-3'" @click.stop>
