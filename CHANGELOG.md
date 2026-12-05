@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.15.0] - 2026-12-05
+
+### Added
+- `speed` prop on `MMenu` and `MContextMenu`: plays the panel's M3 spring faster or slower (same curve), default 1
+
+### Changed
+- **`MMenuBar` opens and closes its menus at 1.5× (new `speed` prop, 1 for M3's own pace), quicker as desktop menus are; `MTitleBar` (Electron, Tauri) gets it too**
+
 ## [1.14.0] - 2026-12-05
 
 ### Added
