@@ -44,8 +44,10 @@ const props = withDefaults(
      * tertiary. Vibrant menus stand out more, so use them sparingly
      */
     color?: 'standard' | 'vibrant'
+    /** How fast the panel opens and closes, as a multiple of M3's spring (the same curve, played faster or slower). Default 1 */
+    speed?: number
   }>(),
-  { submenuMode: 'flyout', variant: 'standard', color: 'standard' },
+  { submenuMode: 'flyout', variant: 'standard', color: 'standard', speed: 1 },
 )
 
 const slots = useSlots()
@@ -176,12 +178,13 @@ function playTrajectory(el: Element, done: () => void, opening: boolean) {
     done()
   }
   if (frames.length < 2 || typeof htmlEl.animate !== 'function') return complete()
-  const anim = htmlEl.animate(frames.map(style), { duration: (frames.length - 1) * trajectoryStep * 1000, easing: 'linear' })
+  const speed = props.speed > 0 ? props.speed : 1
+  const anim = htmlEl.animate(frames.map(style), { duration: ((frames.length - 1) * trajectoryStep * 1000) / speed, easing: 'linear' })
   anim.finished.catch(() => {})
   anim.onfinish = complete
   cancelActive = () => {
     // Remember where it got to, so the reversal continues from there
-    const t = Number(anim.currentTime ?? 0) / (trajectoryStep * 1000)
+    const t = (Number(anim.currentTime ?? 0) * speed) / (trajectoryStep * 1000)
     currentIdx = Math.max(0, Math.min(last, from + step * t))
     ended = true
     anim.cancel()

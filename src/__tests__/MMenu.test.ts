@@ -337,3 +337,36 @@ describe('MMenu vertical side', () => {
     wrapper.unmount()
   })
 })
+
+describe('MMenu speed', () => {
+  // The open plays M3's spring as one Web Animation: `speed` scales its duration, not its curve
+  async function openDuration(speed?: number) {
+    document.body.innerHTML = ''
+    const wrapper = mount(
+      defineComponent({
+        setup: () => () =>
+          h(MMenu, speed === undefined ? {} : { speed }, {
+            trigger: () => h('button', { class: 'trigger' }, 'open'),
+            default: () => h(MMenuItem, null, () => 'Item'),
+          }),
+      }),
+      { attachTo: document.body, global: { stubs: { transition: false } } },
+    )
+    document.querySelector<HTMLElement>('.trigger')!.click()
+    await nextTick()
+    await nextTick()
+    const anims = [...document.querySelectorAll<HTMLElement>('[role="menu"], [role="menu"] *, body > *')]
+      .flatMap((el) => el.getAnimations())
+      .filter((a) => a.playState === 'running')
+    const duration = Number(anims[0]?.effect?.getTiming().duration)
+    wrapper.unmount()
+    return duration
+  }
+
+  it('plays faster with a higher speed', async () => {
+    const normal = await openDuration()
+    const fast = await openDuration(2)
+    expect(normal).toBeGreaterThan(100)
+    expect(fast).toBeCloseTo(normal / 2, 0)
+  })
+})

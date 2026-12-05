@@ -57,8 +57,10 @@ const props = withDefaults(
     height?: number
     /** Accessible name of the bar (defaults to the locale's) */
     label?: string
+    /** How fast menus open and close, as a multiple of M3's spring (MMenu's `speed`). Default 1.5, desktop-quick */
+    speed?: number
   }>(),
-  { menus: () => [], height: 32 },
+  { menus: () => [], height: 32, speed: 1.5 },
 )
 
 const emit = defineEmits<{ select: [item: MenuBarItem, menu: number] }>()
@@ -150,6 +152,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKey))
       :key="i"
       ref="menuRefs"
       align="start"
+      :speed="speed"
     >
       <template #trigger="{ open }">
         <button

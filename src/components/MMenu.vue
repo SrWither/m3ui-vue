@@ -51,8 +51,13 @@ const props = withDefaults(
     color?: 'standard' | 'vibrant'
     /** Tallest the panel gets before it scrolls, in px (Compose's 400dp); it also stays inside the window */
     maxHeight?: number
+    /**
+     * How fast the panel opens and closes, as a multiple of M3's spring (the same curve, played faster or slower).
+     * Default 1; desktop-style menus feel right around 1.5 (MMenuBar's default)
+     */
+    speed?: number
   }>(),
-  { align: 'end', submenuMode: 'flyout', variant: 'standard', color: 'standard', maxHeight: 400 },
+  { align: 'end', submenuMode: 'flyout', variant: 'standard', color: 'standard', maxHeight: 400, speed: 1 },
 )
 
 const slots = useSlots()
@@ -164,12 +169,13 @@ function playTrajectory(el: Element, done: () => void, opening: boolean) {
     done()
   }
   if (frames.length < 2 || typeof htmlEl.animate !== 'function') return complete()
-  const anim = htmlEl.animate(frames.map(style), { duration: (frames.length - 1) * trajectoryStep * 1000, easing: 'linear' })
+  const speed = props.speed > 0 ? props.speed : 1
+  const anim = htmlEl.animate(frames.map(style), { duration: ((frames.length - 1) * trajectoryStep * 1000) / speed, easing: 'linear' })
   anim.finished.catch(() => {})
   anim.onfinish = complete
   cancelActive = () => {
     // Remember where it got to, so the reversal continues from there
-    const t = Number(anim.currentTime ?? 0) / (trajectoryStep * 1000)
+    const t = (Number(anim.currentTime ?? 0) * speed) / (trajectoryStep * 1000)
     currentIdx = Math.max(0, Math.min(last, from + step * t))
     ended = true
     anim.cancel()
