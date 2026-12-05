@@ -48,6 +48,8 @@ export interface FieldLabelOptions {
   floated: boolean | 'peer'
   /** Color classes (they depend on each component's notion of focus / error / disabled) */
   color: string
+  /** A shorter box (MTextField's `density`): a floated filled label sits higher. Default 56px */
+  density?: 'default' | 'comfortable' | 'compact'
 }
 
 export function fieldLabelClasses(o: FieldLabelOptions): string {
@@ -64,8 +66,14 @@ export function fieldLabelClasses(o: FieldLabelOptions): string {
           'peer-[&:not(:placeholder-shown)]:-top-2.5 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small peer-[&:not(:placeholder-shown)]:end-auto peer-[&:not(:placeholder-shown)]:max-w-[calc(100%-3.5rem)] peer-[&:not(:placeholder-shown)]:bg-[var(--field-bg)] peer-[&:not(:placeholder-shown)]:px-1'
         : 'peer-focus:-top-2.5 peer-focus:translate-y-0 peer-focus:text-label-small peer-focus:end-auto peer-focus:max-w-[calc(100%-1.5rem)] peer-focus:bg-[var(--field-bg)] peer-focus:px-1 ' +
           'peer-[&:not(:placeholder-shown)]:-top-2.5 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small peer-[&:not(:placeholder-shown)]:end-auto peer-[&:not(:placeholder-shown)]:max-w-[calc(100%-1.5rem)] peer-[&:not(:placeholder-shown)]:bg-[var(--field-bg)] peer-[&:not(:placeholder-shown)]:px-1'
-      : 'peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-label-small ' +
-        'peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small'
+      : o.density === 'compact'
+        ? 'peer-focus:top-0.5 peer-focus:translate-y-0 peer-focus:text-label-small ' +
+          'peer-[&:not(:placeholder-shown)]:top-0.5 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small'
+        : o.density === 'comfortable'
+          ? 'peer-focus:top-1 peer-focus:translate-y-0 peer-focus:text-label-small ' +
+            'peer-[&:not(:placeholder-shown)]:top-1 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small'
+          : 'peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-label-small ' +
+            'peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:translate-y-0 peer-[&:not(:placeholder-shown)]:text-label-small'
     return [...base, rest, floatedPeer, o.color].join(' ')
   }
 

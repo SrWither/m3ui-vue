@@ -83,6 +83,11 @@ const props = withDefaults(
     fieldBg?: string;
     /** Delay (ms) before firing the @debounced event. v-model always updates immediately */
     debounce?: number;
+    /**
+     * Height of a single-line field: `default` 56px (M3's), `comfortable` 48px, `compact` 40px, for dense forms,
+     * toolbars and tables. M3 itself has only the 56px field; multiline fields ignore it
+     */
+    density?: "default" | "comfortable" | "compact";
   }>(),
   {
     type: "text",
@@ -90,6 +95,7 @@ const props = withDefaults(
     rows: 3,
     clearable: false,
     debounce: 0,
+    density: "default",
   },
 );
 
@@ -144,7 +150,10 @@ const rightInset = computed<FieldEndInset>(() => (slots.trailing || props.cleara
 const inputClasses = computed(() => {
   const pl = props.leadingIcon ? "ps-12" : "ps-4";
   const pr = FIELD_PADDING_END[rightInset.value];
-  const size = props.multiline ? (props.autoGrow ? "resize-none min-h-[56px]" : "resize-y min-h-[56px]") : "h-14";
+  const dense = !props.multiline && props.density !== "default";
+  const size = props.multiline
+    ? (props.autoGrow ? "resize-none min-h-[56px]" : "resize-y min-h-[56px]")
+    : props.density === "compact" ? "h-10" : props.density === "comfortable" ? "h-12" : "h-14";
   const base = [
     "peer block w-full text-body-large text-on-surface outline-none placeholder:text-transparent",
     props.placeholder ? "focus:placeholder:text-on-surface-variant" : "",
@@ -159,7 +168,8 @@ const inputClasses = computed(() => {
   if (props.variant === "outlined") {
     return [
       ...base,
-      "rounded-xs border bg-transparent py-4",
+      // A dense box is too short for 16px padding: the input centers its own line
+      dense ? "rounded-xs border bg-transparent py-0" : "rounded-xs border bg-transparent py-4",
       hasError.value
         ? "border-error focus:border-2 focus:border-error"
         : "border-outline hover:border-on-surface focus:border-2 focus:border-primary",
@@ -173,7 +183,11 @@ const inputClasses = computed(() => {
     // clipped below the label (at the padding box) instead of running behind it; the background still fills it
     props.multiline
       ? "rounded-t-xs bg-surface-container-highest border-b border-t-24 border-t-transparent pb-2"
-      : "rounded-t-xs bg-surface-container-highest border-b pt-6 pb-2",
+      : props.density === "compact"
+        ? "rounded-t-xs bg-surface-container-highest border-b pt-4 pb-0"
+        : props.density === "comfortable"
+          ? "rounded-t-xs bg-surface-container-highest border-b pt-5 pb-1"
+          : "rounded-t-xs bg-surface-container-highest border-b pt-6 pb-2",
     hasError.value
       ? "border-b-error focus:border-b-2 focus:border-b-error"
       : "border-b-on-surface-variant hover:border-b-on-surface focus:border-b-2 focus:border-b-primary",
@@ -187,6 +201,7 @@ const labelClasses = computed(() =>
     leading: !!props.leadingIcon,
     right: rightInset.value,
     floated: 'peer',
+    density: props.multiline ? 'default' : props.density,
     color: [
       hasError.value ? 'text-error peer-focus:text-error' : 'text-on-surface-variant peer-focus:text-primary',
       'peer-disabled:text-on-surface/38',
@@ -240,7 +255,7 @@ defineExpose({
         v-if="leadingIcon"
         class="pointer-events-none absolute start-3.5"
         :class="[
-          multiline ? 'top-[55%] -translate-y-1/2' : variant === 'filled' ? 'top-4.5' : 'top-4',
+          multiline ? 'top-[55%] -translate-y-1/2' : density !== 'default' ? 'top-1/2 -translate-y-1/2' : variant === 'filled' ? 'top-4.5' : 'top-4',
           isDisabled ? 'text-on-surface/38' : 'text-on-surface-variant',
         ]"
       >
