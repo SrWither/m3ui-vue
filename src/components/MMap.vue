@@ -471,7 +471,7 @@ defineExpose({
   color: var(--color-on-primary-container);
 }
 .m3-map .maplibregl-ctrl:not(.m3-map-control-panel) button:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-secondary);
+  box-shadow: inset 0 0 0 3px var(--color-secondary);
 }
 .m3-map .maplibregl-ctrl:not(.m3-map-control-panel) button:disabled {
   color: color-mix(in srgb, var(--color-on-surface) 38%, transparent);
@@ -537,7 +537,7 @@ defineExpose({
 }
 .m3-map .m3-map-attrib-button:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-secondary);
+  box-shadow: inset 0 0 0 3px var(--color-secondary);
 }
 .m3-map .m3-map-attrib-open .m3-map-attrib-button {
   color: var(--color-primary);

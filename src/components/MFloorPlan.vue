@@ -2326,8 +2326,8 @@ const gridStyle = computed(() => {
     background: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
   }
   .m3-floor-zoom-btn:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: -2px;
+    outline: 3px solid var(--color-secondary);
+    outline-offset: -3px;
   }
   .m3-floor-zoom-btn:disabled {
     color: color-mix(in srgb, var(--color-on-surface) 38%, transparent);

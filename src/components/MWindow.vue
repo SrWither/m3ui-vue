@@ -710,7 +710,8 @@ const resizeHandles: { dir: ResizeDirection; class: string; cursor: string }[] =
   background-color: color-mix(in srgb, var(--color-on-surface-variant) 10%, transparent);
 }
 .m3-window-btn:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-secondary);
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
 }
 .m3-window-btn-close:hover {
   color: var(--color-error);

@@ -454,7 +454,7 @@ defineExpose({ focus: () => areaEl.value?.focus({ preventScroll: true }) })
   width: 4px;
 }
 .group:focus-visible .m3-cp-handle {
-  outline: 2px solid var(--color-primary);
+  outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
 }
 .m3-cp-field {

@@ -340,7 +340,7 @@ const step = computed(() => props.cellSize + props.gap)
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-surface) 38%, transparent);
 }
 .m3-heatmap-cell:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-secondary);
+  box-shadow: 0 0 0 3px var(--color-secondary);
 }
 .m3-heatmap-selected,
 .m3-heatmap-selected:hover {

@@ -278,8 +278,8 @@ function pick(r: Row, side: 'bid' | 'ask') {
   background-color: color-mix(in srgb, var(--color-on-surface) 8%, transparent);
 }
 .m3-ob-row:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: -2px;
+  outline: 3px solid var(--color-secondary);
+  outline-offset: -3px;
 }
 @media (prefers-reduced-motion: reduce) {
   .m3-ob-flash { animation: none; }

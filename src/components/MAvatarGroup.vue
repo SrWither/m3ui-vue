@@ -131,7 +131,7 @@ const moreLabel = computed(() => formatMessage(t.avatarGroupMore, { count: Strin
   margin-inline-start: calc(var(--m3-avatar-overlap) * -1);
 }
 .m3-avatar-group-item:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
 }
 @media (hover: hover) {
