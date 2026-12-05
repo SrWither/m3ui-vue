@@ -4,11 +4,12 @@
  * slides the new view in from the side as the old one slides out (use `reverse` when going back), and
  * `fade-through` fades the old view out and the new one in with a slight scale, for destinations without a
  * spatial relationship such as navigation bar tabs. Wrap content that changes its `key` (or a `v-if`/`v-else`
- * pair, or a `<RouterView>` slot's component); both views overlap while they animate.
+ * pair, or a `<RouterView>` slot's component); both views overlap while they animate. With reduced motion
+ * (`shouldReduceMotion()`) they only cross-fade.
  *
  * @slot default The current view; give it a `key` that changes with it
  */
-import { sampleSpring, playSamples } from '../composables/_springAnimation'
+import { sampleSpring, playSamples, prefersReducedMotion } from '../composables/_springAnimation'
 import { isRtl } from '../composables/_rtl'
 
 const props = withDefaults(defineProps<{
@@ -43,11 +44,11 @@ interface Motion {
 const running = new WeakMap<Element, () => void>()
 
 // Played as Web Animations (see _springAnimation.ts), which the compositor runs, so the entering view mounting
-// (the busiest moment of a navigation) doesn't jank the transition
+// (the busiest moment of a navigation) doesn't jank the transition. With reduced motion the views only cross-fade.
 function run(el: HTMLElement, m: Motion, done: () => void) {
   running.get(el)?.()
-  const samples = sampleSpring(m.from, m.to, 0, SPRING, 0.001)
-  const move = playSamples(el, samples, (v) => ({ transform: m.transform(v) }))
+  const reduce = prefersReducedMotion()
+  const move = reduce ? null : playSamples(el, sampleSpring(m.from, m.to, 0, SPRING, 0.001), (v) => ({ transform: m.transform(v) }))
   const fade = typeof el.animate === 'function'
     ? el.animate([{ opacity: String(m.fade.from) }, { opacity: String(m.fade.to) }], {
         duration: m.fade.duration,
@@ -59,7 +60,7 @@ function run(el: HTMLElement, m: Motion, done: () => void) {
     : null
   fade?.finished.catch(() => {})
   // The end state goes inline underneath
-  el.style.transform = m.transform(m.to)
+  if (!reduce) el.style.transform = m.transform(m.to)
   el.style.opacity = String(m.fade.to)
   let ended = false
   const finish = () => {

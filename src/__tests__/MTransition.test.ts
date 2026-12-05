@@ -36,4 +36,24 @@ describe('MTransition', () => {
     const slide = entering.getAnimations().find((a) => 'transform' in (a.effect as KeyframeEffect).getKeyframes()[0]!)
     expect((slide!.effect as KeyframeEffect).getKeyframes()[0]!.transform).toBe('translateX(20%)')
   })
+
+  it('only cross-fades with reduced motion', async () => {
+    document.documentElement.dataset.m3Motion = 'reduce'
+    try {
+      const page = ref('a')
+      wrapper = mount(defineComponent({
+        setup: () => () => h(MTransition, null, () => h('div', { key: page.value, class: 'page' }, page.value)),
+      }), { attachTo: document.body, global: { stubs: { transition: false } } })
+      page.value = 'b'
+      await nextTick()
+      const entering = wrapper.findAll('.page')[1]!.element as HTMLElement
+      const frames = entering.getAnimations().map((a) => (a.effect as KeyframeEffect).getKeyframes()[0]!)
+      expect(frames.some((f) => 'transform' in f)).toBe(false)
+      expect(frames.some((f) => 'opacity' in f)).toBe(true)
+      expect(entering.style.transform).toBe('')
+    } finally {
+      delete document.documentElement.dataset.m3Motion
+    }
+  })
 })
+

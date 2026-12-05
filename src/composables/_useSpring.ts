@@ -3,7 +3,7 @@
 // substeps so a stiff spring stays stable on a dropped frame. `useSpring` is public (index.ts, with the
 // motion tokens); the constants below are the library's internal shorthands for the app's scheme.
 import { onMounted, onUnmounted, watch } from 'vue'
-import { appSprings, cubicBezier, type SpringSpec } from './motion'
+import { appSprings, cubicBezier, shouldReduceMotion, type SpringSpec } from './motion'
 
 export type { SpringSpec }
 
@@ -24,6 +24,10 @@ export const DEFAULT_SPATIAL: SpringSpec = live('defaultSpatial')
 
 const SUBSTEP = 0.004
 
+/**
+ * Springs a set of numbers toward `target()`, calling `apply` once per frame. Jumps straight to the target when
+ * `shouldReduceMotion()` is true. Returns `{ snap }` to jump without animating.
+ */
 export function useSpring(
   target: () => number[],
   apply: (values: readonly number[]) => void,
@@ -62,6 +66,8 @@ export function useSpring(
   }
 
   function start() {
+    // Reduced motion (the user's setting or createM3UI({ reducedMotion })): straight to the target
+    if (shouldReduceMotion()) return snap()
     if (raf) return
     last = performance.now()
     raf = requestAnimationFrame(frame)
