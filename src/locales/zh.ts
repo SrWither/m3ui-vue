@@ -19,8 +19,8 @@ export const zhLocale: M3Locale = {
   more: '更多',
 
   // Tables
-  selectedCount: '已选择',
-  recordCount: '条记录',
+  selectedCount: '已选择 {count} 项',
+  recordCount: '{count} 条记录',
   expand: '展开',
   collapse: '收起',
   clear: '清除',
@@ -158,8 +158,8 @@ export const zhLocale: M3Locale = {
   jsonMinify: '压缩',
 
   // JSON viewer
-  jsonElements: '个元素',
-  jsonFields: '个字段',
+  jsonElements: '{count} 个元素',
+  jsonFields: '{count} 个字段',
 
   // Result
   resultSuccessTitle: '操作成功',

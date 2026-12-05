@@ -20,7 +20,9 @@ export interface M3Locale {
   more: string
 
   // Tables
+  /** Selected rows with their count, `{count}` (plural block allowed): '{count} selected' */
   selectedCount: string
+  /** Total rows with their count, `{count}` (plural block allowed): '{count, plural, one {# record} other {# records}}' */
   recordCount: string
   expand: string
   /** Collapses an expanded item (the opposite of `expand`) */
@@ -172,7 +174,9 @@ export interface M3Locale {
   jsonMinify: string
 
   // JSON viewer
+  /** A collapsed JSON array's size, `{count}` (plural block allowed) */
   jsonElements: string
+  /** A collapsed JSON object's size, `{count}` (plural block allowed) */
   jsonFields: string
 
   // Result
@@ -958,8 +962,8 @@ export const defaultLocale: M3Locale = {
   today: 'Today',
   more: 'more',
 
-  selectedCount: 'selected',
-  recordCount: 'record',
+  selectedCount: '{count} selected',
+  recordCount: '{count, plural, one {# record} other {# records}}',
   expand: 'Expand',
   collapse: 'Collapse',
   clear: 'Clear',
@@ -1087,8 +1091,8 @@ export const defaultLocale: M3Locale = {
   jsonFormat: 'Format',
   jsonMinify: 'Minify',
 
-  jsonElements: 'elements',
-  jsonFields: 'fields',
+  jsonElements: '{count, plural, one {# element} other {# elements}}',
+  jsonFields: '{count, plural, one {# field} other {# fields}}',
 
   // Result
   resultSuccessTitle: 'Success',

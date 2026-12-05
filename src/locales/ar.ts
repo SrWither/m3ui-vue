@@ -23,8 +23,8 @@ export const arLocale: M3Locale = {
   more: 'المزيد',
 
   // Tables
-  selectedCount: 'محدد',
-  recordCount: 'سجل',
+  selectedCount: 'تم تحديد {count}',
+  recordCount: '{count, plural, one {سجل واحد} two {سجلان} few {# سجلات} many {# سجلًا} other {# سجل}}',
   expand: 'توسيع',
   collapse: 'طي',
   clear: 'مسح',
@@ -162,8 +162,8 @@ export const arLocale: M3Locale = {
   jsonMinify: 'تصغير',
 
   // JSON viewer
-  jsonElements: 'عناصر',
-  jsonFields: 'حقول',
+  jsonElements: '{count, plural, one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}',
+  jsonFields: '{count, plural, one {حقل واحد} two {حقلان} few {# حقول} many {# حقلًا} other {# حقل}}',
 
   // Result
   resultSuccessTitle: 'تم بنجاح',

@@ -5,9 +5,12 @@
 import { ref, computed } from 'vue'
 import MIcon from './MIcon.vue'
 import { useLocale } from '../composables/useLocale'
+import { countLabel } from '../composables/_countLabel'
 
 export interface JsonViewerLabels {
+  /** An array's size: a template with `{count}` (plural blocks allowed, see `formatMessage`), or a bare word shown after the number */
   elements?: string
+  /** An object's size, same format as `elements` */
   fields?: string
 }
 
@@ -95,7 +98,7 @@ function formatValue(val: unknown) {
         <span v-if="_depth === 0 || rootName" class="text-tertiary">{{ _depth === 0 ? rootName : '' }}</span>
         <span class="text-on-surface-variant">{{ bracketOpen }}</span>
         <span v-if="!expanded" class="text-on-surface-variant/60">
-          {{ childCount }} {{ dataType === 'array' ? l.elements : l.fields }}
+          {{ countLabel(dataType === 'array' ? l.elements : l.fields, childCount, locale.lang) }}
         </span>
         <span v-if="!expanded" class="text-on-surface-variant">{{ bracketClose }}</span>
       </button>

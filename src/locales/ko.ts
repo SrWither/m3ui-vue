@@ -19,8 +19,8 @@ export const koLocale: M3Locale = {
   more: '더보기',
 
   // Tables
-  selectedCount: '선택됨',
-  recordCount: '개 레코드',
+  selectedCount: '{count}개 선택됨',
+  recordCount: '{count}개 레코드',
   expand: '펼치기',
   collapse: '접기',
   clear: '지우기',
@@ -158,8 +158,8 @@ export const koLocale: M3Locale = {
   jsonMinify: '압축',
 
   // JSON viewer
-  jsonElements: '요소',
-  jsonFields: '필드',
+  jsonElements: '{count}개 요소',
+  jsonFields: '{count}개 필드',
 
   // Result
   resultSuccessTitle: '작업 완료',

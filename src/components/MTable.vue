@@ -17,6 +17,7 @@ import MCheckbox from './MCheckbox.vue'
 import MIcon from './MIcon.vue'
 import MPagination from './MPagination.vue'
 import { useLocale } from '../composables/useLocale'
+import { countLabel } from '../composables/_countLabel'
 
 const locale = useLocale()
 
@@ -81,7 +82,7 @@ const props = withDefaults(
     page?: number
     /** Placeholder for search input (defaults to the locale string) */
     searchPlaceholder?: string
-    /** Text for selected count badge, pluralized with 's' (defaults to the locale string) */
+    /** Text for the selected count badge: a template with `{count}` (plural blocks allowed, see `formatMessage`), or a bare word shown after the number (defaults to the locale string) */
     selectedText?: string
   }>(),
   {
@@ -306,7 +307,7 @@ const hasActions = computed(() => !!slots['row-actions'])
           v-if="selectable && selected.length > 0"
           class="rounded-full bg-primary/12 px-3 py-1 text-label-small font-medium text-primary"
         >
-          {{ selected.length }} {{ selectedText ?? locale.selectedCount }}{{ selected.length !== 1 ? 's' : '' }}
+          {{ countLabel(selectedText ?? locale.selectedCount, selected.length, locale.lang) }}
         </span>
       </Transition>
     </div>

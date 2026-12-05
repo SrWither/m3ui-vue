@@ -19,8 +19,8 @@ export const deLocale: M3Locale = {
   more: 'mehr',
 
   // Tables
-  selectedCount: 'ausgewählt',
-  recordCount: 'Datensatz',
+  selectedCount: '{count} ausgewählt',
+  recordCount: '{count, plural, one {# Datensatz} other {# Datensätze}}',
   expand: 'Erweitern',
   collapse: 'Einklappen',
   clear: 'Löschen',
@@ -158,8 +158,8 @@ export const deLocale: M3Locale = {
   jsonMinify: 'Minimieren',
 
   // JSON viewer
-  jsonElements: 'Elemente',
-  jsonFields: 'Felder',
+  jsonElements: '{count, plural, one {# Element} other {# Elemente}}',
+  jsonFields: '{count, plural, one {# Feld} other {# Felder}}',
 
   // Result
   resultSuccessTitle: 'Erfolgreich',

@@ -19,8 +19,8 @@ export const jaLocale: M3Locale = {
   more: '件',
 
   // Tables
-  selectedCount: '件選択中',
-  recordCount: '件',
+  selectedCount: '{count}件選択中',
+  recordCount: '{count}件',
   expand: '展開',
   collapse: '折りたたむ',
   clear: 'クリア',
@@ -158,8 +158,8 @@ export const jaLocale: M3Locale = {
   jsonMinify: '圧縮',
 
   // JSON viewer
-  jsonElements: '要素',
-  jsonFields: 'フィールド',
+  jsonElements: '{count}個の要素',
+  jsonFields: '{count}個のフィールド',
 
   // Result
   resultSuccessTitle: '完了しました',

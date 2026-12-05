@@ -19,8 +19,8 @@ export const plLocale: M3Locale = {
   today: 'Dziś',
   more: 'więcej',
 
-  selectedCount: 'zaznaczone',
-  recordCount: 'rekordy',
+  selectedCount: 'Zaznaczono: {count}',
+  recordCount: '{count, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}}',
   expand: 'Rozwiń',
   collapse: 'Zwiń',
   clear: 'Wyczyść',
@@ -148,8 +148,8 @@ export const plLocale: M3Locale = {
   jsonFormat: 'Formatuj',
   jsonMinify: 'Minifikuj',
 
-  jsonElements: 'elementy',
-  jsonFields: 'pola',
+  jsonElements: '{count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}',
+  jsonFields: '{count, plural, one {# pole} few {# pola} many {# pól} other {# pola}}',
 
   // Result
   resultSuccessTitle: 'Gotowe',

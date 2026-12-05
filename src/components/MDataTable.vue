@@ -23,6 +23,7 @@ import MIconButton from './MIconButton.vue'
 import MPagination from './MPagination.vue'
 import MChip from './MChip.vue'
 import { useLocale } from '../composables/useLocale'
+import { countLabel } from '../composables/_countLabel'
 
 const locale = useLocale()
 
@@ -121,9 +122,9 @@ const props = withDefaults(defineProps<{
   page?: number
   /** Placeholder for search input (defaults to the locale string) */
   searchPlaceholder?: string
-  /** Text for selected count badge (defaults to the locale string) */
+  /** Text for the selected count badge: a template with `{count}` (plural blocks allowed, see `formatMessage`), or a bare word shown after the number (defaults to the locale string) */
   selectedText?: string
-  /** Text for total records count (defaults to the locale string) */
+  /** Text for the total records count: a template with `{count}` (plural blocks allowed, see `formatMessage`), or a bare word shown after the number (defaults to the locale string) */
   recordsText?: string
   /** Aria label for the expand button (defaults to the locale string) */
   expandLabel?: string
@@ -475,7 +476,7 @@ function colStyle(col: DataTableColumn) {
 
       <Transition enter-active-class="transition-[opacity,transform] duration-150" enter-from-class="opacity-0 scale-90" leave-active-class="transition-[opacity,transform] duration-100" leave-to-class="opacity-0 scale-90">
         <span v-if="selectable && selected.length > 0" class="rounded-full bg-primary/12 px-3 py-1 text-label-small font-medium text-primary">
-          {{ selected.length }} {{ selectedText ?? locale.selectedCount }}{{ selected.length !== 1 ? 's' : '' }}
+          {{ countLabel(selectedText ?? locale.selectedCount, selected.length, locale.lang) }}
         </span>
       </Transition>
 
@@ -632,7 +633,7 @@ function colStyle(col: DataTableColumn) {
     <!-- Footer -->
     <div class="flex items-center justify-between gap-4 border-t border-outline-variant bg-surface-container-lowest px-4 py-2">
       <span class="text-label-small text-on-surface-variant">
-        {{ totalCount }} {{ recordsText ?? locale.recordCount }}{{ totalCount !== 1 ? 's' : '' }}
+        {{ countLabel(recordsText ?? locale.recordCount, totalCount, locale.lang) }}
       </span>
       <MPagination :page="currentPage" :per-page="perPage" :total="totalCount" @update:page="currentPage = $event" />
     </div>
