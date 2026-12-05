@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.13.2] - Unreleased
+## [1.13.2] - 2026-12-05
 
 ### Added
 - `seedPaletteCss(seed, seedOptions)` and `themeInitScript({ seedCss })`: a server generates a `seed` default's CSS once and the theme script applies it before the first paint, so a first visit shows the seed palette too
